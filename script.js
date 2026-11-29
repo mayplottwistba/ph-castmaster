@@ -290,8 +290,10 @@
     currentFilm = pickFilm();
 
     if (!currentFilm) {
-      return endGame('No more films in the database.');
+        return endGame('No more films in the database.');
     }
+
+    console.log('CURRENT FILM:', currentFilm);
 
     answered = false;
     selectedCast = null;
@@ -301,32 +303,22 @@
     ui.submit.disabled = true;
     ui.pass.disabled = false;
 
-    ui.poster.src = currentFilm.poster || FALLBACK_POSTER;
-
-    ui.poster.onerror = () => {
-      ui.poster.onerror = null;
-      ui.poster.src = FALLBACK_POSTER;
-    };
-
     ui.type.textContent =
-      currentFilm.type === 'tv' ? 'TV' :
-      currentFilm.type === 'tv_movie' ? 'TV MOVIE' :
-      'FILM';
+        currentFilm.type === 'tv' ? 'TV' :
+        currentFilm.type === 'tv_movie' ? 'TV MOVIE' :
+        'FILM';
 
     ui.year.textContent = currentFilm.year || 'YEAR UNKNOWN';
     ui.origin.textContent = 'PHILIPPINES';
     ui.title.textContent = currentFilm.title;
 
-    setFeedback(
-      'Start typing a cast member. Choose a name from the dropdown.'
-    );
+    setFeedback('Start typing a cast member. Choose a name from the dropdown.');
 
     hideSuggestions();
-
     startClock();
 
     ui.input.focus({ preventScroll: true });
-  }
+}
 
   // START GAME
   function startGame() {

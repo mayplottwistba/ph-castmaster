@@ -1000,3 +1000,22 @@ button:focus-visible {
   }
 
 }
+
+/* =========================================
+   ANSWER RESULT — FILM TITLE PANEL
+   ========================================= */
+
+.film-title-panel {
+  transition: background-color 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.film-title-panel.correct {
+  background: #244b32;
+  border-top-color: #65d98b;
+}
+
+.film-title-panel.wrong {
+  background: #652b2b;
+  border-top-color: #ff4949;
+}

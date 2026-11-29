@@ -769,7 +769,7 @@
       };
 
       ui.start.disabled = false;
-      ui.start.textContent = 'START NAMING';
+      ui.start.textContent = 'Magsimula sa laro';
 
       setFeedback(
         `Database loaded: ${films.length} eligible films. Mainstream: ${categoryCounts.mainstream} | Independent: ${categoryCounts.independent} | Unclassified: ${categoryCounts.unclassified}.`

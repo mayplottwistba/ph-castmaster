@@ -2,15 +2,29 @@
 (() => {
   'use strict';
 
+  // HulaWho? — weighted random film selection.
   const GAME_SECONDS = 15;
   const BASE_POINTS = 100;
   const MULTIPLIER_START = 1.5;
   const MULTIPLIER_FLOOR = 1.0;
   const MULTIPLIER_STEP_SECONDS = 1;
   const BEST_KEY = 'ffs-best-score-v1';
-  const FALLBACK_POSTER = 'assets/default-poster.svg';
+  const MAX_SUGGESTIONS = 10;
 
-  const $ = (id) => document.getElementById(id);
+  // CATEGORY WEIGHTS
+  const CATEGORY_WEIGHTS = {
+    mainstream: 70,
+    independent: 10,
+    unclassified: 20
+  };
+
+  // FILM ELIGIBILITY FILTERS
+  const MIN_RUNTIME = 60;
+  const MIN_YEAR = 1970;
+  const MIN_RATING = 4;
+  const MIN_POPULARITY = 0.5;
+
+  const $ = id => document.getElementById(id);
 
   const screens = {
     intro: $('introScreen'),
@@ -24,40 +38,42 @@
     again: $('playAgainButton'),
     home: $('homeButton'),
     pass: $('passButton'),
+
     score: $('scoreValue'),
     rounds: $('roundValue'),
     strikes: $('strikeIcons'),
-    poster: $('filmPoster'),
+
     type: $('filmType'),
     year: $('filmYear'),
     origin: $('filmOrigin'),
     title: $('filmTitle'),
+
     input: $('castInput'),
     suggestions: $('suggestions'),
     form: $('answerForm'),
     submit: $('submitButton'),
+
     feedback: $('feedback'),
     timer: $('timerValue'),
     timerBar: $('timerBar'),
     multiplier: $('multiplierValue'),
     multiplierBar: $('multiplierBar'),
+
     finalScore: $('finalScore'),
     finalRounds: $('finalRounds'),
     best: $('bestScore')
   };
 
-  // DATABASE
   let films = [];
-  let pool = [];
-
-  // GLOBAL CAST DATABASE
   let allCast = [];
-
+  let pool = [];
   let currentFilm = null;
+
   let score = 0;
   let rounds = 0;
   let strikes = 0;
   let remaining = GAME_SECONDS;
+
   let timerId = null;
   let deadline = 0;
   let selectedCast = null;
@@ -65,15 +81,24 @@
   let activeSuggestion = -1;
   let answered = false;
   let loading = false;
+  let transitionId = null;
 
-  // SCREEN MANAGEMENT
+  // BASIC HELPERS
+
   function showScreen(name) {
     Object.entries(screens).forEach(([key, el]) => {
-      el.classList.toggle('hidden', key !== name);
+      if (el) {
+        el.classList.toggle('hidden', key !== name);
+      }
+    });
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant'
     });
   }
 
-  // NORMALIZE TEXT
   function normalize(value) {
     return String(value || '')
       .normalize('NFD')
@@ -83,43 +108,157 @@
       .trim();
   }
 
-  // SHUFFLE ARRAY
   function shuffle(array) {
     const copy = array.slice();
 
     for (let i = copy.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
+
+      [copy[i], copy[j]] = [
+        copy[j],
+        copy[i]
+      ];
     }
 
     return copy;
   }
 
-  // RANDOM FILM ERA
-  function pickByEra(list) {
-    const roll = Math.random() * 100;
-
-    const era =
-      roll < 80 ? 'modern' :
-      roll < 90 ? 'classic' :
-      'vintage';
-
-    const yearOf = (film) => Number(film.year) || 0;
-
-    let choices = list.filter(f =>
-      era === 'modern'
-        ? yearOf(f) >= 2000
-        : era === 'classic'
-          ? yearOf(f) >= 1970 && yearOf(f) < 2000
-          : yearOf(f) > 0 && yearOf(f) < 1970
-    );
-
-    if (!choices.length) choices = list;
-
-    return choices[Math.floor(Math.random() * choices.length)];
+  function randomItem(array) {
+    return array[Math.floor(Math.random() * array.length)];
   }
 
-  // UPDATE GAME STATS
+  // CATEGORY CLASSIFICATION
+
+  function filmCategory(film) {
+    const value = normalize(
+      film.category ||
+      film.classification ||
+      film.market ||
+      ''
+    );
+
+    if (
+      ['independent', 'indie', 'festival', 'arthouse', 'art house']
+        .includes(value)
+    ) {
+      return 'independent';
+    }
+
+    if (
+      ['mainstream', 'commercial', 'studio']
+        .includes(value)
+    ) {
+      return 'mainstream';
+    }
+
+    return 'unclassified';
+  }
+
+  // FILM ELIGIBILITY
+
+  function isEligibleFeature(film) {
+    const source = normalize(film.source || '');
+    const type = normalize(film.type || '');
+
+    const year = Number(film.year || 0);
+    const runtime = Number(film.runtime || 0);
+    const rating = Number(film.rating || 0);
+    const popularity = Number(film.popularity || 0);
+
+    const isTv =
+      /\b(tv|television|series|episode|show)\b/.test(source) ||
+      /\b(tv|television|series|episode|show)\b/.test(type);
+
+    const isMovie =
+      !type ||
+      ['movie', 'film'].includes(type);
+
+    if (isTv || !isMovie) return false;
+
+    // Strictly greater than 60 minutes.
+    if (runtime <= MIN_RUNTIME) return false;
+
+    // Strictly after 1970.
+    if (year <= MIN_YEAR) return false;
+
+    // At least 4.0 out of 10.
+    if (rating < MIN_RATING) return false;
+
+    // Strictly greater than 0.5.
+    if (popularity <= MIN_POPULARITY) return false;
+
+    return true;
+  }
+
+  // WEIGHTED CATEGORY SELECTION
+
+  function chooseWeightedFilm(available) {
+    if (!available.length) return null;
+
+    const categories = {
+      mainstream: available.filter(
+        film => film.category === 'mainstream'
+      ),
+
+      independent: available.filter(
+        film => film.category === 'independent'
+      ),
+
+      unclassified: available.filter(
+        film => film.category === 'unclassified'
+      )
+    };
+
+    const availableCategories = Object.keys(categories)
+      .filter(category => categories[category].length > 0);
+
+    if (!availableCategories.length) {
+      return randomItem(available);
+    }
+
+    // Redistribute weights if a category runs out.
+    const totalWeight = availableCategories.reduce(
+      (total, category) => total + CATEGORY_WEIGHTS[category],
+      0
+    );
+
+    let roll = Math.random() * totalWeight;
+
+    for (const category of availableCategories) {
+      roll -= CATEGORY_WEIGHTS[category];
+
+      if (roll < 0) {
+        return randomItem(categories[category]);
+      }
+    }
+
+    const lastCategory =
+      availableCategories[availableCategories.length - 1];
+
+    return randomItem(categories[lastCategory]);
+  }
+
+  // PICK A FILM WITHOUT REPEATING
+
+  function pickFilm() {
+    if (!pool.length) return null;
+
+    const selected = chooseWeightedFilm(pool);
+
+    if (!selected) return null;
+
+    pool = pool.filter(film =>
+      !(
+        film.id === selected.id &&
+        film.source === selected.source
+      )
+    );
+
+    return selected;
+  }
+
+  // GAME STATS
+
   function updateStats() {
     ui.score.textContent = score.toLocaleString();
     ui.rounds.textContent = rounds.toLocaleString();
@@ -129,15 +268,17 @@
     });
   }
 
-  // FEEDBACK
   function setFeedback(message, type = '') {
     ui.feedback.textContent = message;
     ui.feedback.className = `feedback ${type}`.trim();
   }
 
-  // MULTIPLIER
+  // SCORING MULTIPLIER
+
   function getMultiplier(elapsed) {
-    const drops = Math.floor(elapsed / MULTIPLIER_STEP_SECONDS);
+    const drops = Math.floor(
+      Math.max(0, elapsed) / MULTIPLIER_STEP_SECONDS
+    );
 
     return Math.max(
       MULTIPLIER_FLOOR,
@@ -145,40 +286,56 @@
     );
   }
 
-  // GAME CLOCK
+  // TIMER
+
   function updateClock() {
     if (answered || !currentFilm) return;
 
-    remaining = Math.max(0, (deadline - Date.now()) / 1000);
+    remaining = Math.max(
+      0,
+      (deadline - Date.now()) / 1000
+    );
 
     const elapsed = GAME_SECONDS - remaining;
     const multiplier = getMultiplier(elapsed);
     const points = Math.round(BASE_POINTS * multiplier);
 
     ui.timer.textContent = remaining.toFixed(1);
-    ui.timerBar.style.width = `${(remaining / GAME_SECONDS) * 100}%`;
 
-    ui.timerBar.classList.toggle('warning', remaining <= 3);
-    ui.timer.classList.toggle('warning', remaining <= 3);
+    ui.timerBar.style.width =
+      `${(remaining / GAME_SECONDS) * 100}%`;
 
-    ui.multiplier.textContent = `${multiplier.toFixed(1)}×`;
+    ui.timerBar.classList.toggle(
+      'warning',
+      remaining <= 3
+    );
 
-    const small = document.createElement('small');
-    small.textContent = `${points} PTS`;
+    ui.timer.classList.toggle(
+      'warning',
+      remaining <= 3
+    );
 
-    ui.multiplier.appendChild(small);
+    ui.multiplier.textContent =
+      `${multiplier.toFixed(1)}× ${points} PTS`;
 
     ui.multiplierBar.style.width =
       `${((multiplier - MULTIPLIER_FLOOR) /
-      (MULTIPLIER_START - MULTIPLIER_FLOOR)) * 100}%`;
+        (MULTIPLIER_START - MULTIPLIER_FLOOR)) * 100}%`;
 
     if (remaining <= 0) {
-      resolveAnswer(false, 'TIMEOUT! The clock ran out.', null);
+      resolveAnswer(
+        false,
+        'TIMEOUT! The clock ran out.',
+        null
+      );
     }
   }
 
   function stopClock() {
-    if (timerId) clearInterval(timerId);
+    if (timerId) {
+      clearInterval(timerId);
+    }
+
     timerId = null;
   }
 
@@ -193,7 +350,8 @@
     timerId = setInterval(updateClock, 50);
   }
 
-  // HIDE DROPDOWN
+  // GLOBAL CAST AUTOCOMPLETE
+
   function hideSuggestions() {
     ui.suggestions.classList.add('hidden');
     ui.suggestions.replaceChildren();
@@ -202,24 +360,19 @@
     activeSuggestion = -1;
   }
 
-  // GLOBAL CAST AUTOCOMPLETE
   function renderSuggestions() {
     const query = normalize(ui.input.value);
 
     selectedCast = null;
     ui.submit.disabled = true;
 
-    if (query.length < 1 || !currentFilm) {
+    if (!query || !currentFilm || answered) {
       return hideSuggestions();
     }
 
-    // Search ALL actors and actresses in the database
-    // Not limited to the currently displayed film
     const matches = allCast
-      .filter(person =>
-        normalize(person.name).includes(query)
-      )
-      .slice(0, 8);
+      .filter(person => person.searchName.includes(query))
+      .slice(0, MAX_SUGGESTIONS);
 
     suggestionItems = matches;
     activeSuggestion = -1;
@@ -235,7 +388,7 @@
 
       button.type = 'button';
       button.className = 'suggestion';
-      button.role = 'option';
+      button.setAttribute('role', 'option');
       button.textContent = person.name;
 
       button.addEventListener('mousedown', event => {
@@ -252,48 +405,29 @@
     ui.suggestions.classList.remove('hidden');
   }
 
-  // SELECT DROPDOWN SUGGESTION
   function chooseSuggestion(index) {
     const person = suggestionItems[index];
 
-    if (!person) return;
+    if (!person || answered) return;
 
     selectedCast = person;
-
     ui.input.value = person.name;
     ui.submit.disabled = false;
 
     hideSuggestions();
-
     ui.input.focus();
   }
 
-  // PICK NEXT FILM
-  function pickFilm() {
-    if (!pool.length) {
-      pool = shuffle(films);
-    }
-
-    const selected = pickByEra(pool);
-
-    if (!selected) return null;
-
-    pool = pool.filter(f =>
-      f.id !== selected.id || f.source !== selected.source
-    );
-
-    return selected;
-  }
-
   // LOAD QUESTION
+
   function loadQuestion() {
     currentFilm = pickFilm();
 
     if (!currentFilm) {
-        return endGame('No more films in the database.');
+      return endGame(
+        'You have completed all eligible films! Start a new game to reset the film pool.'
+      );
     }
-
-    console.log('CURRENT FILM:', currentFilm);
 
     answered = false;
     selectedCast = null;
@@ -303,26 +437,40 @@
     ui.submit.disabled = true;
     ui.pass.disabled = false;
 
-    ui.type.textContent =
-        currentFilm.type === 'tv' ? 'TV' :
-        currentFilm.type === 'tv_movie' ? 'TV MOVIE' :
-        'FILM';
-
+    ui.type.textContent = 'FILM';
     ui.year.textContent = currentFilm.year || 'YEAR UNKNOWN';
     ui.origin.textContent = 'PHILIPPINES';
-    ui.title.textContent = currentFilm.title;
 
-    setFeedback('Start typing a cast member. Choose a name from the dropdown.');
+    // DISPLAY ORIGINAL TITLE FIRST.
+    // Falls back to the regular title if unavailable.
+    ui.title.textContent =
+      currentFilm.originalTitle ||
+      currentFilm.title ||
+      'UNTITLED FILM';
+
+    setFeedback(
+      'Start typing any actor name. Suggestions include actors from all films.'
+    );
 
     hideSuggestions();
     startClock();
 
-    ui.input.focus({ preventScroll: true });
-}
+    ui.input.focus({
+      preventScroll: true
+    });
+  }
 
   // START GAME
+
   function startGame() {
     if (!films.length || loading) return;
+
+    if (transitionId) {
+      clearTimeout(transitionId);
+      transitionId = null;
+    }
+
+    stopClock();
 
     score = 0;
     rounds = 0;
@@ -331,13 +479,28 @@
     pool = shuffle(films);
 
     updateStats();
-
     showScreen('game');
-
     loadQuestion();
   }
 
-  // RESOLVE ANSWER
+  // ANSWER VALIDATION
+
+  function findCurrentFilmCastMatch(person) {
+    if (!person || !currentFilm) return null;
+
+    return currentFilm.cast.find(candidate => {
+      const sameId =
+        candidate.id &&
+        person.id &&
+        String(candidate.id) === String(person.id);
+
+      const sameName =
+        normalize(candidate.name) === normalize(person.name);
+
+      return sameId || sameName;
+    }) || null;
+  }
+
   function resolveAnswer(correct, message, person) {
     if (answered) return;
 
@@ -352,7 +515,8 @@
 
     if (correct) {
       const elapsed =
-        GAME_SECONDS - Math.max(0, (deadline - Date.now()) / 1000);
+        GAME_SECONDS -
+        Math.max(0, (deadline - Date.now()) / 1000);
 
       const multiplier = getMultiplier(elapsed);
       const earned = Math.round(BASE_POINTS * multiplier);
@@ -367,51 +531,48 @@
 
     } else {
       strikes += 1;
-
       setFeedback(message, 'bad');
     }
 
     updateStats();
 
     if (strikes >= 3) {
-      window.setTimeout(endGame, 1050);
+      transitionId = window.setTimeout(endGame, 1050);
     } else {
-      window.setTimeout(loadQuestion, correct ? 650 : 1250);
+      transitionId = window.setTimeout(
+        loadQuestion,
+        correct ? 650 : 1250
+      );
     }
   }
 
-  // SUBMIT ANSWER
   function submitAnswer(event) {
     event.preventDefault();
 
     if (answered || !currentFilm) return;
 
-    const typed = normalize(ui.input.value);
+    if (!selectedCast) {
+      setFeedback(
+        'Choose an actor from the suggestions first.',
+        'bad'
+      );
 
-    // IMPORTANT:
-    // Validate only against the CURRENT FILM'S CAST.
-    // Global suggestions do not automatically mean correct answers.
+      return;
+    }
 
-    const matched = currentFilm.cast.find(person =>
-      normalize(person.name) === typed
-    );
+    const match = findCurrentFilmCastMatch(selectedCast);
 
-    if (selectedCast && matched && selectedCast.id === matched.id) {
-      resolveAnswer(true, '', matched);
-
-    } else if (matched) {
-      resolveAnswer(true, '', matched);
-
+    if (match) {
+      resolveAnswer(true, '', match);
     } else {
       resolveAnswer(
         false,
-        'WRONG ANSWER! That name is not in this title’s cast.',
+        `WRONG ANSWER! ${selectedCast.name} is not in this film's cast.`,
         null
       );
     }
   }
 
-  // PASS QUESTION
   function passQuestion() {
     if (answered) return;
 
@@ -422,7 +583,8 @@
     );
   }
 
-  // END GAME
+  // GAME OVER
+
   function endGame(reason = '') {
     stopClock();
     hideSuggestions();
@@ -431,10 +593,11 @@
       setFeedback(reason);
     }
 
-    const best = Math.max(
-      Number(localStorage.getItem(BEST_KEY) || 0),
-      score
+    const previousBest = Number(
+      localStorage.getItem(BEST_KEY) || 0
     );
+
+    const best = Math.max(previousBest, score);
 
     localStorage.setItem(BEST_KEY, String(best));
 
@@ -445,7 +608,34 @@
     showScreen('over');
   }
 
-  // LOAD FILM DATABASE
+  // BUILD GLOBAL ACTOR INDEX
+
+  function buildGlobalCastIndex(filmList) {
+    const people = new Map();
+
+    filmList.forEach(film => {
+      film.cast.forEach(person => {
+        const key = person.id
+          ? `id:${person.id}`
+          : `name:${normalize(person.name)}`;
+
+        if (!people.has(key)) {
+          people.set(key, {
+            id: person.id,
+            name: person.name,
+            searchName: normalize(person.name)
+          });
+        }
+      });
+    });
+
+    return [...people.values()].sort((a, b) =>
+      a.name.localeCompare(b.name)
+    );
+  }
+
+  // LOAD DATABASE
+
   async function loadDatabase() {
     loading = true;
 
@@ -453,9 +643,10 @@
     ui.start.textContent = 'LOADING FILM DATABASE…';
 
     try {
-      const response = await fetch('data/films.json', {
-        cache: 'no-store'
-      });
+      const response = await fetch(
+        'data/films.json',
+        { cache: 'no-store' }
+      );
 
       if (!response.ok) {
         throw new Error(
@@ -465,74 +656,141 @@
 
       const data = await response.json();
 
-      const source = Array.isArray(data) ? data : data.films;
+      const source = Array.isArray(data)
+        ? data
+        : data.films;
 
-      // LOAD FILMS
-      films = (source || []).map(film => ({
-        id: String(film.id),
-        source: film.source || 'movie',
-        title: String(film.title || '').trim(),
-        year: Number(film.year) || null,
-        type: film.type || 'movie',
-        poster: film.poster || null,
-
-        cast: (film.cast || [])
-          .filter(p => p && p.name)
-          .map(p => ({
-            id: String(p.id || normalize(p.name)),
-            name: String(p.name).trim()
-          }))
-
-      })).filter(f =>
-        f.title && f.cast.length > 0 && f.year
-      );
-
-      if (!films.length) {
+      if (!Array.isArray(source)) {
         throw new Error(
-          'The film database is empty. Run the database builder to generate films.json.'
+          'Invalid database format. Expected an array of films or an object containing a films array.'
         );
       }
 
-      // ==========================================
-      // BUILD GLOBAL CAST DATABASE
-      // ==========================================
+      films = source
+        .map(film => {
+          // Original title can come from either naming convention.
+          const originalTitle = String(
+            film.originalTitle ||
+            film.original_title ||
+            ''
+          ).trim();
 
-      const castMap = new Map();
+          // Keep the regular title as a fallback.
+          const regularTitle = String(
+            film.title || ''
+          ).trim();
 
-      films.forEach(film => {
-        film.cast.forEach(person => {
+          return {
+            id: String(film.id),
 
-          const key = normalize(person.name);
+            source: normalize(film.source || 'movie'),
 
-          // Remove duplicate names across films
-          if (!castMap.has(key)) {
-            castMap.set(key, person);
-          }
+            // Original title is preferred for display.
+            title: originalTitle || regularTitle,
 
-        });
-      });
+            originalTitle: originalTitle,
 
-      // Store unique cast members alphabetically
-      allCast = [...castMap.values()].sort((a, b) =>
-        a.name.localeCompare(b.name)
+            year: Number(film.year) || null,
+
+            runtime: Number(
+              film.runtime ||
+              film.runtimeMinutes ||
+              film.duration ||
+              0
+            ),
+
+            rating: Number(
+              film.rating ??
+              film.vote_average ??
+              0
+            ),
+
+            popularity: Number(
+              film.popularity ?? 0
+            ),
+
+            type: normalize(film.type || 'movie'),
+
+            category: filmCategory(film),
+
+            cast: (film.cast || [])
+              .filter(person => person && person.name)
+              .map(person => ({
+                id: String(
+                  person.id || normalize(person.name)
+                ),
+                name: String(person.name).trim()
+              }))
+          };
+        })
+        .filter(film =>
+          film.title &&
+          film.id &&
+          film.cast.length > 0 &&
+          isEligibleFeature(film)
+        );
+
+      if (!films.length) {
+        throw new Error(
+          'No eligible films found. Check that films.json contains runtime, year, rating, popularity, and cast fields.'
+        );
+      }
+
+      allCast = buildGlobalCastIndex(films);
+
+      if (!allCast.length) {
+        throw new Error(
+          'No cast members were found in the film database.'
+        );
+      }
+
+      const categoryCounts = {
+        mainstream: films.filter(
+          film => film.category === 'mainstream'
+        ).length,
+
+        independent: films.filter(
+          film => film.category === 'independent'
+        ).length,
+
+        unclassified: films.filter(
+          film => film.category === 'unclassified'
+        ).length
+      };
+
+      ui.start.disabled = false;
+      ui.start.textContent = 'START NAMING';
+
+      setFeedback(
+        `Database loaded: ${films.length} eligible films. Mainstream: ${categoryCounts.mainstream} | Independent: ${categoryCounts.independent} | Unclassified: ${categoryCounts.unclassified}.`
       );
 
-      console.log('Films loaded:', films.length);
-      console.log('Unique cast members:', allCast.length);
-
-      // ENABLE START BUTTON
-      ui.start.disabled = false;
-      ui.start.textContent = 'START GAME';
+      console.info('HulaWho database loaded:', {
+        eligibleFilms: films.length,
+        uniqueCastMembers: allCast.length,
+        categories: categoryCounts,
+        filters: {
+          runtimeGreaterThan: MIN_RUNTIME,
+          yearGreaterThan: MIN_YEAR,
+          ratingAtLeast: MIN_RATING,
+          popularityGreaterThan: MIN_POPULARITY
+        },
+        titleDisplayPriority: [
+          'originalTitle',
+          'original_title',
+          'title'
+        ]
+      });
 
     } catch (error) {
-
       ui.start.disabled = true;
       ui.start.textContent = 'DATABASE NOT FOUND';
 
       const note = document.querySelector('.small-note');
 
       if (note) {
-        note.textContent = `${error.message} See README.md for setup.`;
+        note.textContent =
+          `${error.message} See README.md for setup.`;
       }
 
       console.error(error);
@@ -542,20 +800,31 @@
     }
   }
 
-  // ==========================================
-  // EVENT LISTENERS
-  // ==========================================
+  // BUTTON EVENTS
 
   ui.start.addEventListener('click', startGame);
 
   ui.quit.addEventListener('click', () => {
     stopClock();
+
+    if (transitionId) {
+      clearTimeout(transitionId);
+      transitionId = null;
+    }
+
     showScreen('intro');
   });
 
   ui.again.addEventListener('click', startGame);
 
   ui.home.addEventListener('click', () => {
+    stopClock();
+
+    if (transitionId) {
+      clearTimeout(transitionId);
+      transitionId = null;
+    }
+
     showScreen('intro');
   });
 
@@ -563,13 +832,13 @@
 
   ui.pass.addEventListener('click', passQuestion);
 
-  // GLOBAL AUTOCOMPLETE
   ui.input.addEventListener('input', renderSuggestions);
 
-  // KEYBOARD NAVIGATION
   ui.input.addEventListener('keydown', event => {
-
-    if (event.key === 'ArrowDown' && suggestionItems.length) {
+    if (
+      event.key === 'ArrowDown' &&
+      suggestionItems.length
+    ) {
       event.preventDefault();
 
       activeSuggestion = Math.min(
@@ -577,11 +846,17 @@
         suggestionItems.length - 1
       );
 
-      [...ui.suggestions.children].forEach((el, i) => {
-        el.classList.toggle('active', i === activeSuggestion);
+      [...ui.suggestions.children].forEach((el, index) => {
+        el.classList.toggle(
+          'active',
+          index === activeSuggestion
+        );
       });
 
-    } else if (event.key === 'ArrowUp' && suggestionItems.length) {
+    } else if (
+      event.key === 'ArrowUp' &&
+      suggestionItems.length
+    ) {
       event.preventDefault();
 
       activeSuggestion = Math.max(
@@ -589,40 +864,44 @@
         0
       );
 
-      [...ui.suggestions.children].forEach((el, i) => {
-        el.classList.toggle('active', i === activeSuggestion);
+      [...ui.suggestions.children].forEach((el, index) => {
+        el.classList.toggle(
+          'active',
+          index === activeSuggestion
+        );
       });
 
-    } else if (event.key === 'Enter' && activeSuggestion >= 0) {
+    } else if (
+      event.key === 'Enter' &&
+      activeSuggestion >= 0
+    ) {
       event.preventDefault();
-
       chooseSuggestion(activeSuggestion);
 
     } else if (event.key === 'Escape') {
       hideSuggestions();
     }
-
   });
 
-  // HIDE DROPDOWN ON BLUR
   ui.input.addEventListener('blur', () => {
     window.setTimeout(hideSuggestions, 120);
   });
 
-  // ESCAPE TO PASS
   document.addEventListener('keydown', event => {
-
-    if (screens.game.classList.contains('hidden') || answered) {
+    if (
+      screens.game.classList.contains('hidden') ||
+      answered
+    ) {
       return;
     }
 
     if (event.key === 'Escape') {
       passQuestion();
     }
-
   });
 
   // INITIALIZE
+
   loadDatabase();
 
 })();

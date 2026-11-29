@@ -485,7 +485,14 @@
     ui.submit.disabled = true;
     ui.pass.disabled = false;
 
-    ui.companies.textContent = currentFilm.companies;
+    ui.companies.textContent = (currentFilm.companies || [])
+  .map(company =>
+    typeof company === 'string'
+      ? company
+      : company.name || ''
+  )
+  .filter(Boolean)
+  .join(', ');
     ui.year.textContent = currentFilm.year || 'YEAR UNKNOWN';
     ui.origin.textContent = 'PHILIPPINES';
 

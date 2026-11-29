@@ -47,30 +47,76 @@ input:disabled {
   opacity: 0.45;
 }
 
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--pink);
-  outline-offset: 3px;
-}
-
 .hidden {
   display: none !important;
 }
 
-.site-shell,
-main {
+
+/* =====================================
+   TOP NAVIGATION
+===================================== */
+
+.topbar {
+  position: relative;
+  z-index: 20;
   width: 100%;
-  min-height: 100vh;
+  min-height: 65px;
+  padding: 0 5%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: #111111;
+  text-decoration: none;
+  font-family: var(--heading-font);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.brand strong {
+  color: var(--pink);
+}
+
+.back-button {
+  color: #111111;
+  text-decoration: none;
+  font-family: var(--body-font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.back-button:hover {
+  color: var(--pink-dark);
 }
 
 
-/* =========================================
+/* =====================================
+   GLOBAL
+===================================== */
+
+main {
+  width: 100%;
+  min-height: calc(100vh - 65px);
+}
+
+
+/* =====================================
    INTRO SCREEN
-========================================= */
+===================================== */
 
 .intro-screen {
   width: 100%;
-  min-height: 100vh;
+  min-height: calc(100vh - 65px);
   display: flex;
   align-items: center;
   padding: 65px 7%;
@@ -179,9 +225,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    RULES
-========================================= */
+===================================== */
 
 .landing-rules {
   display: flex;
@@ -238,13 +284,13 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    GAME SCREEN
-========================================= */
+===================================== */
 
 .game-screen {
   width: 100%;
-  min-height: 100vh;
+  min-height: calc(100vh - 65px);
   padding: 25px 20px;
   background: #ffffff;
 }
@@ -256,9 +302,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    PROGRESS
-========================================= */
+===================================== */
 
 .progress-dots {
   width: 100%;
@@ -286,9 +332,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    GAME HEADER
-========================================= */
+===================================== */
 
 .game-heading {
   display: flex;
@@ -334,9 +380,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    SCOREBOARD
-========================================= */
+===================================== */
 
 .scoreboard {
   display: grid;
@@ -376,9 +422,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    STRIKES
-========================================= */
+===================================== */
 
 .strike-icons {
   display: flex;
@@ -401,9 +447,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    QUESTION CARD
-========================================= */
+===================================== */
 
 .question-card {
   width: 100%;
@@ -412,9 +458,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    FILM PANEL
-========================================= */
+===================================== */
 
 .film-title-panel {
   min-height: 245px;
@@ -494,7 +540,7 @@ main {
 }
 
 
-/* FILM PANEL FEEDBACK STATES */
+/* FILM PANEL FEEDBACK */
 
 .film-title-panel.correct {
   background: #198754;
@@ -514,9 +560,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    QUESTION CONTENT
-========================================= */
+===================================== */
 
 .question-content {
   padding: 20px 22px;
@@ -532,25 +578,29 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    ANSWER FORM
-   INPUT + SUBMIT + PASS
-========================================= */
+===================================== */
 
 #answerForm {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 125px 75px;
-  align-items: stretch;
-  gap: 7px;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 125px 75px !important;
+  grid-template-rows: 46px !important;
+  align-items: stretch !important;
+  gap: 7px !important;
 }
 
 .autocomplete-wrap {
   position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
   min-width: 0;
 }
 
 #castInput {
   width: 100%;
+  height: 46px;
   min-height: 46px;
   padding: 10px 13px;
 
@@ -577,9 +627,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    AUTOCOMPLETE
-========================================= */
+===================================== */
 
 .suggestions {
   position: absolute;
@@ -636,12 +686,17 @@ main {
 }
 
 
-/* =========================================
-   SUBMIT BUTTON
-========================================= */
+/* =====================================
+   SUBMIT AND PASS
+===================================== */
 
-.submit-button {
-  min-height: 46px;
+#answerForm #submitButton {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 100%;
+  height: 46px;
+  min-width: 0;
+  margin: 0;
   padding: 9px 10px;
 
   display: flex;
@@ -659,32 +714,28 @@ main {
   font-weight: 900;
   letter-spacing: 0.8px;
   white-space: nowrap;
-
   transition: 0.2s;
 }
 
-.submit-button span {
+#answerForm #submitButton span {
   font-size: 17px;
 }
 
-.submit-button:hover:not(:disabled) {
+#answerForm #submitButton:hover:not(:disabled) {
   background: #ffffff;
 }
 
-.submit-button:disabled {
-  opacity: 0.45;
-}
-
-
-/* =========================================
-   PASS BUTTON
-========================================= */
-
-.pass-button {
+#answerForm #passButton {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  width: 100%;
+  height: 46px;
   min-height: 46px;
-  padding: 9px 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
 
-  display: flex;
+  display: flex !important;
   justify-content: center;
   align-items: center;
   gap: 4px;
@@ -699,24 +750,23 @@ main {
   font-weight: 900;
   letter-spacing: 0.8px;
   white-space: nowrap;
-
   transition: 0.2s;
 }
 
-.pass-button span {
+#answerForm #passButton span {
   font-size: 16px;
 }
 
-.pass-button:hover:not(:disabled) {
+#answerForm #passButton:hover:not(:disabled) {
   border-color: var(--pink);
   background: var(--pink);
   color: #111111;
 }
 
 
-/* =========================================
+/* =====================================
    FEEDBACK
-========================================= */
+===================================== */
 
 .feedback {
   min-height: 0;
@@ -745,9 +795,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    TIMER
-========================================= */
+===================================== */
 
 .timer-section,
 .multiplier-section {
@@ -796,9 +846,9 @@ main {
 }
 
 
-/* =========================================
-   FOOTER
-========================================= */
+/* =====================================
+   GAME FOOTER
+===================================== */
 
 .game-footer {
   margin-top: 20px;
@@ -817,13 +867,13 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    GAME OVER
-========================================= */
+===================================== */
 
 .game-over {
   width: 100%;
-  min-height: 100vh;
+  min-height: calc(100vh - 65px);
   padding: 60px 22px;
 
   display: flex;
@@ -977,9 +1027,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    ACCESSIBILITY
-========================================= */
+===================================== */
 
 .sr-only {
   position: absolute;
@@ -994,9 +1044,9 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    TABLET
-========================================= */
+===================================== */
 
 @media (max-width: 850px) {
   .landing-container {
@@ -1026,12 +1076,28 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    MOBILE
-========================================= */
+===================================== */
 
 @media (max-width: 600px) {
+
+  .topbar {
+    min-height: 55px;
+    padding: 0 16px;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .back-button {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
   .intro-screen {
+    min-height: calc(100vh - 55px);
     padding: 45px 20px;
   }
 
@@ -1076,6 +1142,7 @@ main {
   }
 
   .game-screen {
+    min-height: calc(100vh - 55px);
     padding: 15px 12px 20px;
   }
 
@@ -1127,12 +1194,14 @@ main {
   }
 
   #answerForm {
-    grid-template-columns: minmax(0, 1fr) 82px 58px;
-    gap: 5px;
+    grid-template-columns: minmax(0, 1fr) 82px 58px !important;
+    grid-template-rows: 45px !important;
+    gap: 5px !important;
   }
 
   #castInput {
-    min-height: 43px;
+    height: 45px;
+    min-height: 45px;
     padding: 9px;
     font-size: 10px;
   }
@@ -1141,17 +1210,18 @@ main {
     font-size: 10px;
   }
 
-  .submit-button,
-  .pass-button {
-    min-height: 43px;
+  #answerForm #submitButton,
+  #answerForm #passButton {
+    height: 45px;
+    min-height: 45px;
     padding: 7px 3px;
     gap: 3px;
     font-size: 8px;
     letter-spacing: 0.2px;
   }
 
-  .submit-button span,
-  .pass-button span {
+  #answerForm #submitButton span,
+  #answerForm #passButton span {
     font-size: 13px;
   }
 
@@ -1183,6 +1253,7 @@ main {
   }
 
   .game-over {
+    min-height: calc(100vh - 55px);
     padding: 40px 18px;
   }
 
@@ -1192,11 +1263,20 @@ main {
 }
 
 
-/* =========================================
+/* =====================================
    EXTRA SMALL MOBILE
-========================================= */
+===================================== */
 
 @media (max-width: 360px) {
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .back-button {
+    font-size: 7px;
+  }
+
   .landing-brand {
     font-size: 51px;
   }
@@ -1214,67 +1294,12 @@ main {
   }
 
   #answerForm {
-    grid-template-columns: minmax(0, 1fr) 72px 53px;
-    gap: 4px;
-  }
-
-  .submit-button,
-  .pass-button {
-    font-size: 7px;
-  }
-}
-
-
-/* FORCE INPUT, SUBMIT AND PASS ON ONE ROW */
-#answerForm {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) 145px 90px !important;
-  grid-template-rows: 52px !important;
-  gap: 8px !important;
-  align-items: stretch !important;
-}
-
-#answerForm .autocomplete-wrap {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-}
-
-#answerForm #submitButton {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  height: 52px !important;
-  margin: 0 !important;
-}
-
-#answerForm #passButton {
-  grid-column: 3 !important;
-  grid-row: 1 !important;
-  display: flex !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  height: 52px !important;
-  margin: 0 !important;
-  padding: 8px !important;
-  justify-content: center !important;
-  align-items: center !important;
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-  #answerForm {
-    grid-template-columns: minmax(0, 1fr) 82px 58px !important;
-    grid-template-rows: 45px !important;
-    gap: 5px !important;
+    grid-template-columns: minmax(0, 1fr) 72px 53px !important;
+    gap: 4px !important;
   }
 
   #answerForm #submitButton,
   #answerForm #passButton {
-    height: 45px !important;
-    font-size: 8px !important;
+    font-size: 7px;
   }
 }
-

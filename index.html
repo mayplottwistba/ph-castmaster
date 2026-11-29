@@ -1,79 +1,58 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111111">
-  <meta name="description" content="HulaWho? — Guess a cast member from Filipino films.">
-  <title>HulaWho? — A Filipino CastMaster</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="site-shell home-minimal">
-    <main>
-      <section id="introScreen" class="intro-screen">
-        <div class="intro-copy">
-          <h1 class="home-title">HULA <em>WHO?</em></h1>
-          <p class="intro-description">One film, one cast member. 10 seconds. 3 strikes and you're out.</p>
-          <button id="startButton" class="button button-primary button-large">Start</button>
-        </div>
-        <div class="rules-strip">
-          <div><strong>01</strong><span>Identify a cast member. The faster you answer, the more points you get. Each answer is 100 points</span></div>
-          <div><strong>02</strong><span>Beat the 10-second timer</span></div>
-          <div><strong>03</strong><span>Avoid 3 strikes. A pass is a strike</span></div>
-        </div>
-      </section>
 
-      <section id="gameScreen" class="game-screen hidden" aria-live="polite">
-        <div class="game-heading">
-          <div><p class="eyebrow">THE CAST CHALLENGE</p><h2>NAME THE <em>CAST.</em></h2></div>
-          <button id="quitButton" class="text-button">QUIT GAME ×</button>
-        </div>
-        <div class="scoreboard">
-          <div class="stat-block"><span class="stat-label">TOTAL SCORE</span><strong id="scoreValue">0</strong></div>
-          <div class="stat-block round-stat"><span class="stat-label">FILMS SURVIVED</span><strong id="roundValue">0</strong></div>
-          <div class="strikes-block"><span class="stat-label">STRIKES</span><div id="strikeIcons" class="strike-icons"><span>×</span><span>×</span><span>×</span></div></div>
-        </div>
+<section id="introScreen" class="intro-screen">
 
-        <article class="question-card">
-          <div class="film-title-panel">
-            <span id="filmType" class="film-type-label">FILM</span>
-            <h3 id="filmTitle">FILM TITLE</h3>
-            <div class="film-meta"><span id="filmYear">YEAR</span><span class="meta-dot">•</span><span id="filmOrigin">PHILIPPINES</span></div>
-          </div>
-          <div class="question-content">
-            <p class="question-prompt">Name <b>ONE cast member</b> from this film.</p>
-            <form id="answerForm" autocomplete="off">
-              <label class="sr-only" for="castInput">Cast member name</label>
-              <div class="autocomplete-wrap">
-                <input id="castInput" type="text" placeholder="Start typing an actor's name..." autocomplete="off" spellcheck="false" disabled>
-                <div id="suggestions" class="suggestions hidden" role="listbox"></div>
-              </div>
-              <div class="answer-actions"><button id="submitButton" class="button button-primary submit-button" type="submit" disabled>LOCK IN ANSWER <span>→</span></button><button id="passButton" class="pass-button" type="button" disabled>PASS</button></div>
-            </form>
-            <div id="feedback" class="feedback" role="status">The clock starts when the film appears.</div>
-            <div class="timer-row"><span class="stat-label">TIME LEFT</span><strong id="timerValue">10.0</strong></div>
-            <div class="timer-track"><div id="timerBar" class="timer-fill"></div></div>
-            <div class="multiplier-row"><span class="stat-label">POINT MULTIPLIER</span><strong id="multiplierValue">1.5× <small>150 PTS</small></strong></div>
-            <div class="multiplier-track"><div id="multiplierBar" class="multiplier-fill"></div></div>
-          </div>
-        </article>
-        <div class="game-footer"><span>ONE ANSWER PER FILM</span><span>WRONG • PASS • TIMEOUT = STRIKE</span></div>
-      </section>
+  <div class="landing-container">
 
-      <section id="gameOverScreen" class="game-over hidden">
-        <p class="eyebrow">GAME OVER</p>
-        <h2>THREE STRIKES.<br><em>GAME OVER.</em></h2>
-        <div class="final-score"><span>YOUR FINAL SCORE</span><strong id="finalScore">0</strong></div>
-        <div class="results-grid"><div><span>FILMS SURVIVED</span><strong id="finalRounds">0</strong></div><div><span>PERSONAL BEST</span><strong id="bestScore">0</strong></div></div>
-        <button id="playAgainButton" class="button button-primary button-large">PLAY AGAIN <span>→</span></button>
-        <button id="homeButton" class="text-button home-button">BACK TO HOME</button>
-      </section>
-    </main>
+    <!-- LEFT SIDE -->
+    <div class="landing-main">
+
+      <div class="landing-brand">
+        HULA <span>WHO?</span>
+      </div>
+
+      <p class="landing-description">
+        One film, one cast member. 10 seconds.
+        3 strikes and you're out.
+      </p>
+
+      <button id="startButton" class="landing-start">
+        START NAMING <span>→</span>
+      </button>
+
+      <div class="landing-footer">
+        A FILIPINO FILM CAST CHALLENGE
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE: GAME RULES -->
+    <div class="landing-rules">
+
+      <div class="rule-item">
+        <strong>01</strong>
+        <p>
+          Identify a cast member. The faster you answer,
+          the more points you get. Each answer is 100 points.
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <strong>02</strong>
+        <p>
+          Beat the 10-second timer.
+        </p>
+      </div>
+
+      <div class="rule-item">
+        <strong>03</strong>
+        <p>
+          Avoid 3 strikes. A pass is a strike.
+        </p>
+      </div>
+
+    </div>
+
   </div>
-  <script src="script.js?v=3"></script>
-</body>
-</html>
+
+</section>

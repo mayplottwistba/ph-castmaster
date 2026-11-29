@@ -53,6 +53,9 @@
     form: $('answerForm'),
     submit: $('submitButton'),
 
+    title: $('filmTitle'),
+    panel: document.querySelector('.film-title-panel'),
+
     feedback: $('feedback'),
     timer: $('timerValue'),
     timerBar: $('timerBar'),
@@ -433,6 +436,9 @@
   function loadQuestion() {
     currentFilm = pickFilm();
 
+    // Reset title panel to its original appearance.
+    ui.panel.classList.remove('correct', 'wrong');
+
     if (!currentFilm) {
       return endGame(
         'You have completed all eligible films! Start a new game to reset the film pool.'
@@ -515,6 +521,10 @@
     if (answered) return;
 
     answered = true;
+
+    // Change the film panel background based on the answer.
+    ui.panel.classList.remove('correct', 'wrong');
+    ui.panel.classList.add(correct ? 'correct' : 'wrong');
 
     stopClock();
     hideSuggestions();

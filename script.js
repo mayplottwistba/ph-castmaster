@@ -252,31 +252,6 @@
     ui.input.focus();
   }
 
-  function filmCategory(film) {
-    const value = normalize(
-      film.category ||
-      film.classification ||
-      film.market ||
-      ''
-    );
-
-    if (
-      ['independent', 'indie', 'festival', 'arthouse', 'art house']
-        .includes(value)
-    ) {
-      return 'independent';
-    }
-
-    if (
-      ['mainstream', 'commercial', 'studio']
-        .includes(value)
-    ) {
-      return 'mainstream';
-    }
-
-    return 'unclassified';
-  }
-
   // FILTER: Filipino feature films from 1970 onwards.
   // Only movies are accepted. TV shows, series, episodes,
   // television movies, and shorts are excluded.
@@ -301,52 +276,6 @@
 
   return true;
 }
-
-  function chooseWeightedFilm(available) {
-    const mainstream = available.filter(
-      f => f.category === 'mainstream'
-    );
-
-    const independent = available.filter(
-      f => f.category === 'independent'
-    );
-
-    const classified = mainstream.length + independent.length;
-
-    // If categories are not available, use the full eligible pool.
-    if (!classified) {
-      setFeedback(
-        'Database categories not set yet; using all available films.',
-        ''
-      );
-
-      return available[
-        Math.floor(Math.random() * available.length)
-      ];
-    }
-
-    const chooseMainstream =
-      Math.random() < MAINSTREAM_WEIGHT;
-
-    let chosenPool = chooseMainstream
-      ? mainstream
-      : independent;
-
-    // Fallback if one category has no available films.
-    if (!chosenPool.length) {
-      chosenPool = chooseMainstream
-        ? independent
-        : mainstream;
-    }
-
-    if (!chosenPool.length) {
-      chosenPool = available;
-    }
-
-    return chosenPool[
-      Math.floor(Math.random() * chosenPool.length)
-    ];
-  }
 
   function pickFilm() {
     if (!pool.length) {
@@ -596,8 +525,6 @@
 
           type: normalize(film.type || 'movie'),
 
-          category: filmCategory(film),
-
           cast: (film.cast || [])
             .filter(person => person && person.name)
             .map(person => ({
@@ -627,10 +554,6 @@
           'No cast members were found in the film database.'
         );
       }
-
-      const classifiedCount = films.filter(
-        film => film.category !== 'unclassified'
-      ).length;
 
       ui.start.disabled = false;
       ui.start.textContent = 'START NAMING';

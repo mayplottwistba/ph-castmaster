@@ -1223,3 +1223,58 @@ main {
     font-size: 7px;
   }
 }
+
+
+/* FORCE INPUT, SUBMIT AND PASS ON ONE ROW */
+#answerForm {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 145px 90px !important;
+  grid-template-rows: 52px !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+
+#answerForm .autocomplete-wrap {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#answerForm #submitButton {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 52px !important;
+  margin: 0 !important;
+}
+
+#answerForm #passButton {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 52px !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #answerForm {
+    grid-template-columns: minmax(0, 1fr) 82px 58px !important;
+    grid-template-rows: 45px !important;
+    gap: 5px !important;
+  }
+
+  #answerForm #submitButton,
+  #answerForm #passButton {
+    height: 45px !important;
+    font-size: 8px !important;
+  }
+}
+

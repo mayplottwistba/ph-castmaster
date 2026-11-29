@@ -4,17 +4,20 @@
    ========================================= */
 
 :root {
-  --bg: #111111;
-  --panel: #1b1b1b;
-  --panel-light: #242321;
-  --orange: #ff5738;
-  --orange-dark: #d94327;
-  --white: #f5f1eb;
-  --muted: #99958e;
-  --border: #393733;
-  --green: #b8ef62;
-  --yellow: #e8ed65;
-  --red: #ff4949;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-light: #f7f7f7;
+
+  --orange: #FF2BD6;
+  --orange-dark: #E600B8;
+
+  --white: #111111;
+  --muted: #555555;
+  --border: #e2e2e2;
+
+  --green: #75b82a;
+  --yellow: #d1b900;
+  --red: #ed3434;
 }
 
 * {
@@ -1042,3 +1045,207 @@ button:focus-visible {
 .film-type-label:empty {
   display: none;
 }
+
+
+/* =========================================
+   WHITE + NEON PINK THEME OVERRIDES
+========================================= */
+
+html,
+body,
+.site-shell,
+main,
+.intro-screen,
+.game-screen,
+.game-over {
+    background: #ffffff;
+    color: #111111;
+}
+
+/* Panels */
+.scoreboard,
+.question-card,
+.film-title-panel {
+    background: #ffffff;
+    border-color: #e2e2e2;
+}
+
+.question-content {
+    background: #ffffff;
+}
+
+.film-title-panel {
+    background: #f7f7f7;
+}
+
+/* All main text */
+.landing-brand,
+.film-title-panel h3,
+.question-prompt,
+.score-item strong,
+.game-over h2,
+.final-results strong {
+    color: #111111;
+}
+
+/* Neon pink text */
+.landing-brand span,
+.rule-item strong,
+.game-over-label,
+.game-over h2 em,
+.text-button:hover,
+.home-button:hover {
+    color: #FF2BD6;
+}
+
+/* Description text */
+.landing-description,
+.rule-item p,
+.welcome-content p,
+.game-footer {
+    color: #333333;
+}
+
+/* Borders */
+.scoreboard,
+.score-item,
+.question-card,
+.film-title-panel {
+    border-color: #e2e2e2;
+}
+
+/* Film category label */
+.film-title-panel {
+    border-top-color: #FF2BD6;
+}
+
+.film-type-label {
+    background: #FF2BD6;
+    color: #111111;
+}
+
+/* Input */
+#castInput {
+    background: #ffffff;
+    color: #111111;
+    border-color: #cccccc;
+}
+
+#castInput::placeholder {
+    color: #888888;
+}
+
+#castInput:focus {
+    border-color: #FF2BD6;
+    box-shadow: 0 0 0 1px #FF2BD6;
+}
+
+/* Autocomplete */
+.suggestions {
+    background: #ffffff;
+    border-color: #FF2BD6;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.suggestions > * {
+    background: #ffffff;
+    color: #111111;
+    border-bottom-color: #eeeeee;
+}
+
+.suggestions > *:hover,
+.suggestions > *.active {
+    background: #FF2BD6;
+    color: #111111;
+}
+
+/* Scrollbar */
+.suggestions::-webkit-scrollbar-track {
+    background: #eeeeee;
+}
+
+.suggestions::-webkit-scrollbar-thumb {
+    background: #FF2BD6;
+}
+
+/* Buttons */
+.landing-start,
+.submit-button,
+.primary-button {
+    background: #FF2BD6;
+    border-color: #FF2BD6;
+    color: #111111;
+}
+
+.landing-start:hover,
+.submit-button:hover:not(:disabled),
+.primary-button:hover {
+    background: #ffffff;
+    border-color: #FF2BD6;
+    color: #111111;
+}
+
+/* Pass button */
+.pass-button {
+    color: #FF2BD6;
+    border-color: #FF2BD6;
+}
+
+.pass-button:hover:not(:disabled) {
+    background: #FF2BD6;
+    color: #111111;
+}
+
+/* Timer and multiplier */
+#timerValue {
+    color: #FF2BD6;
+}
+
+.timer-track,
+.multiplier-track {
+    background: #eeeeee;
+}
+
+.timer-fill {
+    background: #FF2BD6;
+}
+
+/* Progress */
+.progress-dots span {
+    background: #dddddd;
+}
+
+.progress-dots span.active {
+    background: #FF2BD6;
+}
+
+/* Film metadata */
+.film-meta {
+    color: #FF2BD6;
+}
+
+/* Final score */
+.final-score strong {
+    color: #FF2BD6;
+}
+
+/* Ensure game controls remain visible */
+.text-button,
+.quit-button,
+.home-button {
+    color: #555555;
+}
+
+.quit-button {
+    border-color: #dddddd;
+}
+
+/* Responsive consistency */
+@media (max-width: 600px) {
+    .game-screen,
+    .intro-screen,
+    .game-over {
+        background: #ffffff;
+    }
+}
+

@@ -1249,3 +1249,45 @@ main,
     }
 }
 
+/* =====================================
+   CORRECT / WRONG ANSWER FEEDBACK
+===================================== */
+
+/* CORRECT */
+.feedback.success {
+    background: #198754;
+    color: #ffffff !important;
+    padding: 12px 16px;
+    font-weight: 800;
+    border-left: 4px solid #0f5132;
+}
+
+/* WRONG */
+.feedback.error {
+    background: #dc3545;
+    color: #ffffff !important;
+    padding: 12px 16px;
+    font-weight: 800;
+    border-left: 4px solid #842029;
+}
+
+/* =====================================
+   FILM TITLE
+===================================== */
+
+.film-title-panel {
+    background: #171717;
+}
+
+.film-title-panel h3 {
+    color: #ffffff !important;
+}
+
+/* Film metadata */
+.film-meta {
+    color: #FF2BD6;
+}
+
+.film-type-label {
+    color: #111111;
+}

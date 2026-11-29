@@ -1240,3 +1240,45 @@ input:focus-visible {
   }
 
 }
+
+/* CHANGE BLUE/CYAN TO DARK ORANGE */
+
+:root {
+  --accent: #e0522f;
+  --accent-dark: #b83b22;
+}
+
+/* Timer bar */
+.timer-fill {
+  background: #e0522f !important;
+}
+
+/* Multiplier bar */
+.multiplier-fill {
+  background: #e0522f !important;
+}
+
+/* Input focus border */
+#castInput:focus {
+  border-color: #e0522f !important;
+  outline-color: #e0522f !important;
+  box-shadow: 0 0 0 1px #e0522f !important;
+}
+
+/* Submit button */
+#submitButton {
+  background: #e0522f !important;
+  border-color: #e0522f !important;
+}
+
+/* Other active elements */
+button:focus,
+button:active {
+  outline-color: #e0522f;
+}
+
+/* Selection highlight */
+::selection {
+  background: #e0522f;
+  color: #fff;
+}

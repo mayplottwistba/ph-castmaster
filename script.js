@@ -484,7 +484,7 @@
     ui.submit.disabled = true;
     ui.pass.disabled = false;
 
-    
+    ui.company.textContent = currentFilm.companies;
     ui.year.textContent = currentFilm.year || 'YEAR UNKNOWN';
     ui.origin.textContent = 'PHILIPPINES';
 

@@ -1038,3 +1038,7 @@ button:focus-visible {
   background: #652b2b;
   border-top-color: #ff4949;
 }
+
+.film-type-label:empty {
+  display: none;
+}

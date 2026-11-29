@@ -1301,11 +1301,18 @@ main,
 .speed-bonus,
 .speed-bonus-label,
 .multiplier-caption,
-.timer-caption,
-.high-score {
+.timer-caption{
     font-family: 'DM Sans', sans-serif !important;
     font-size: 20px !important;
     font-weight: 800 !important;
     letter-spacing: 2.5px !important;
     color: #111111 !important;
+}
+
+.high-score {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    color: #555555 !important;
 }

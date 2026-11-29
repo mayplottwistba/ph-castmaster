@@ -198,53 +198,79 @@
   return true;
 }
 
-  // WEIGHTED CATEGORY SELECTION
+  function isVivamaxFilm(film) {
+  const companies = film.companies || [];
+
+  const companyNames = companies.map(company =>
+    typeof company === 'string'
+      ? company
+      : company.name || ''
+  );
+
+  const text = [
+    ...companyNames,
+    film.distributor || '',
+    film.productionCompany || ''
+  ].join(' ').toLowerCase();
+
+  return text.includes('vivamax') || text.includes('viva films');
+}
 
   function chooseWeightedFilm(available) {
-    if (!available.length) return null;
+  if (!available.length) return null;
 
-    const categories = {
-      mainstream: available.filter(
-        film => film.category === 'mainstream'
-      ),
+  const vivamaxFilms = available.filter(isVivamaxFilm);
 
-      independent: available.filter(
-        film => film.category === 'independent'
-      ),
+  const regularFilms = available.filter(
+    film => !isVivamaxFilm(film)
+  );
 
-      unclassified: available.filter(
-        film => film.category === 'unclassified'
-      )
-    };
-
-    const availableCategories = Object.keys(categories)
-      .filter(category => categories[category].length > 0);
-
-    if (!availableCategories.length) {
-      return randomItem(available);
-    }
-
-    // Redistribute weights if a category runs out.
-    const totalWeight = availableCategories.reduce(
-      (total, category) => total + CATEGORY_WEIGHTS[category],
-      0
-    );
-
-    let roll = Math.random() * totalWeight;
-
-    for (const category of availableCategories) {
-      roll -= CATEGORY_WEIGHTS[category];
-
-      if (roll < 0) {
-        return randomItem(categories[category]);
-      }
-    }
-
-    const lastCategory =
-      availableCategories[availableCategories.length - 1];
-
-    return randomItem(categories[lastCategory]);
+  // 10% chance to select a Vivamax film.
+  if (vivamaxFilms.length && Math.random() < 0.05) {
+    return randomItem(vivamaxFilms);
   }
+
+  // If no regular films remain, use Vivamax films.
+  if (!regularFilms.length) {
+    return randomItem(vivamaxFilms);
+  }
+
+  // Existing category weights for non-Vivamax films.
+  const categories = {
+    mainstream: regularFilms.filter(
+      film => film.category === 'mainstream'
+    ),
+    independent: regularFilms.filter(
+      film => film.category === 'independent'
+    ),
+    unclassified: regularFilms.filter(
+      film => film.category === 'unclassified'
+    )
+  };
+
+  const availableCategories = Object.keys(categories)
+    .filter(category => categories[category].length > 0);
+
+  const totalWeight = availableCategories.reduce(
+    (total, category) =>
+      total + CATEGORY_WEIGHTS[category],
+    0
+  );
+
+  let roll = Math.random() * totalWeight;
+
+  for (const category of availableCategories) {
+    roll -= CATEGORY_WEIGHTS[category];
+
+    if (roll < 0) {
+      return randomItem(categories[category]);
+    }
+  }
+
+  return randomItem(
+    categories[availableCategories[availableCategories.length - 1]]
+  );
+}
 
   // PICK A FILM WITHOUT REPEATING
 
@@ -733,6 +759,12 @@
             popularity: Number(
               film.popularity ?? 0
             ),
+
+            companies:
+  film.companies ||
+  film.productionCompanies ||
+  film.production_companies ||
+  [],
 
             type: normalize(film.type || 'movie'),
 

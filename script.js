@@ -284,13 +284,6 @@
   const source = normalize(film.source || '');
   const type = normalize(film.type || '');
 
-  const runtime = Number(
-    film.runtime ||
-    film.runtimeMinutes ||
-    film.duration ||
-    0
-  );
-
   const year = Number(film.year || 0);
 
   // Reject TV shows, series, episodes and television movies.
@@ -305,7 +298,6 @@
 
   if (isTv || !isMovie) return false;
   if (year < 1970) return false;
-  if (runtime <= 60) return false;
 
   return true;
 }
@@ -603,13 +595,6 @@
           year: Number(film.year) || null,
 
           type: normalize(film.type || 'movie'),
-
-          runtime: Number(
-            film.runtime ||
-            film.runtimeMinutes ||
-            film.duration ||
-            0
-          ),
 
           category: filmCategory(film),
 

@@ -7,13 +7,12 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="PelikWHola? — A Pinoy Castmaster. Guess a cast member from Filipino films.">
 
-  <title>PelikWHola? — A Pinoy Castmaster</title>
+  <title>PelikuLARO | PelikWHOla?</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="./style.css">
 </head>
 
@@ -21,21 +20,15 @@
   <div class="site-shell">
     <main>
 
-      <!-- INTRO SCREEN -->
+
       <section id="introScreen" class="intro-screen">
         <div class="landing-container">
 
           <div class="landing-main">
-            <div class="eyebrow">PELIKULARO PRESENTS</div>
 
             <h1 class="landing-brand">
               PELIK<span>WHO</span>LA?
             </h1>
-
-            <p class="landing-description">
-              A Pinoy Castmaster. How well do you know your Filipino films?
-              Name a cast member, beat the clock, and rack up points.
-            </p>
 
             <button id="startButton" class="landing-start" type="button">
               <span>MAGSIMULA SA LARO</span>
@@ -77,27 +70,19 @@
                 <p>Wrong answers and passes count as strikes. Three strikes and the game is over.</p>
               </div>
             </div>
-
-            <div class="landing-footer">
-              A GAME ABOUT FILIPINO CINEMA
-            </div>
           </div>
 
         </div>
       </section>
 
-
-      <!-- GAME SCREEN -->
       <section id="gameScreen" class="game-screen hidden">
 
         <div class="game-container">
-
           <div id="progressDots" class="progress-dots"></div>
 
           <header class="game-heading">
             <div class="game-brand">
               PELIK<span>WHO</span>LA?
-              <small>PINOY CASTMASTER</small>
             </div>
 
             <button id="quitButton" class="text-button quit-button" type="button">
@@ -137,11 +122,6 @@
 
             <div class="film-title-panel">
 
-              <div class="film-panel-top">
-                <span class="film-panel-label">NOW SHOWING</span>
-                <span class="film-panel-mark">PH CINEMA</span>
-              </div>
-
               <div id="companies" class="film-type-label"></div>
 
               <h3 id="filmTitle">FILM TITLE</h3>
@@ -149,14 +129,11 @@
               <div class="film-meta">
                 <span id="filmYear"></span>
                 <span class="meta-divider">/</span>
-                <span id="filmOrigin"></span>
                 <span class="meta-divider">/</span>
                 <span class="castCount"></span>
               </div>
 
               <div class="film-panel-bottom">
-                <span>PELIKULARO ARCHIVE</span>
-                <span>GUESS THE CAST</span>
               </div>
 
             </div>
@@ -164,7 +141,6 @@
 
             <!-- ANSWER AREA -->
             <div class="question-content">
-
               <div class="question-prompt">
                 NAME ONE CAST MEMBER FROM THIS FILM.
               </div>

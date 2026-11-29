@@ -453,7 +453,7 @@
     ui.submit.disabled = true;
     ui.pass.disabled = false;
 
-    ui.type.textContent = 'Pelikula';
+    
     ui.year.textContent = currentFilm.year || 'YEAR UNKNOWN';
     ui.origin.textContent = 'PHILIPPINES';
 

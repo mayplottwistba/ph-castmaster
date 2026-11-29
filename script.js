@@ -406,18 +406,28 @@
   }
 
   function chooseSuggestion(index) {
-    const person = suggestionItems[index];
+  const person = suggestionItems[index];
 
-    if (!person || answered) return;
+  if (!person || answered) return;
 
-    selectedCast = person;
-    ui.input.value = person.name;
-    ui.submit.disabled = false;
+  selectedCast = person;
+  ui.input.value = person.name;
 
-    hideSuggestions();
-    ui.input.focus();
+  hideSuggestions();
+
+  // Automatically submit the selected actor.
+  const match = findCurrentFilmCastMatch(person);
+
+  if (match) {
+    resolveAnswer(true, '', match);
+  } else {
+    resolveAnswer(
+      false,
+      `WRONG ANSWER! ${person.name} is not in this film's cast.`,
+      null
+    );
   }
-
+}
   // LOAD QUESTION
 
   function loadQuestion() {

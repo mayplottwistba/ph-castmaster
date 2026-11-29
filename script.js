@@ -447,7 +447,7 @@
     ui.submit.disabled = true;
     ui.pass.disabled = false;
 
-    ui.type.textContent = 'FILM';
+    ui.type.textContent = 'Pelikula';
     ui.year.textContent = currentFilm.year || 'YEAR UNKNOWN';
     ui.origin.textContent = 'PHILIPPINES';
 
@@ -459,7 +459,7 @@
       'UNTITLED FILM';
 
     setFeedback(
-      'Start typing any actor name. Suggestions include actors from all films.'
+      ' '
     );
 
     hideSuggestions();
@@ -535,7 +535,7 @@
       rounds += 1;
 
       setFeedback(
-        `CORRECT! ${person.name} — +${earned} POINTS (${multiplier.toFixed(1)}×).`,
+        `Tama!! +${earned} points (${multiplier.toFixed(1)}×).`,
         'good'
       );
 

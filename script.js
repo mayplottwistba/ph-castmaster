@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  // HulaWho? — weighted random film selection.
+  // variables, time, scores
   const GAME_SECONDS = 15;
   const BASE_POINTS = 100;
   const MULTIPLIER_START = 1.5;
@@ -11,21 +11,20 @@
   const BEST_KEY = 'ffs-best-score-v1';
   const MAX_SUGGESTIONS = 10;
 
-  // CATEGORY WEIGHTS
+  // random appear weight
   const CATEGORY_WEIGHTS = {
     mainstream: 60,
     independent: 15,
     unclassified: 25
   };
 
-  // FILM ELIGIBILITY FILTERS
+  // filters
   const MIN_RUNTIME = 60;
   const MIN_YEAR = 1970;
   const MIN_RATING = 4;
   const MIN_POPULARITY = 0.7;
 
   const $ = id => document.getElementById(id);
-
   const screens = {
     intro: $('introScreen'),
     game: $('gameScreen'),
@@ -38,31 +37,25 @@
     again: $('playAgainButton'),
     home: $('homeButton'),
     pass: $('passButton'),
-
     score: $('scoreValue'),
     rounds: $('roundValue'),
     strikes: $('strikeIcons'),
-
     type: $('filmType'),
     year: $('filmYear'),
     origin: $('filmOrigin'),
     companies: $('companies'),
     title: $('filmTitle'),
-
     input: $('castInput'),
     suggestions: $('suggestions'),
     form: $('answerForm'),
     submit: $('submitButton'),
-
     title: $('filmTitle'),
     panel: document.querySelector('.film-title-panel'),
-
     feedback: $('feedback'),
     timer: $('timerValue'),
     timerBar: $('timerBar'),
     multiplier: $('multiplierValue'),
     multiplierBar: $('multiplierBar'),
-
     finalScore: $('finalScore'),
     finalRounds: $('finalRounds'),
     best: $('bestScore')
@@ -72,12 +65,10 @@
   let allCast = [];
   let pool = [];
   let currentFilm = null;
-
   let score = 0;
   let rounds = 0;
   let strikes = 0;
   let remaining = GAME_SECONDS;
-
   let timerId = null;
   let deadline = 0;
   let selectedCast = null;
@@ -86,8 +77,6 @@
   let answered = false;
   let loading = false;
   let transitionId = null;
-
-  // BASIC HELPERS
 
   function showScreen(name) {
     Object.entries(screens).forEach(([key, el]) => {
@@ -131,8 +120,8 @@
     return array[Math.floor(Math.random() * array.length)];
   }
 
-  // CATEGORY CLASSIFICATION
-
+// identify if mainstream, unclassified or indie - thanks tmdb lol
+  
   function filmCategory(film) {
     const value = normalize(
       film.category ||
@@ -158,11 +147,8 @@
     return 'unclassified';
   }
 
-  // FILM ELIGIBILITY
-
   function isEligibleFeature(film) {
   const type = normalize(film.type || '');
-
   const year = Number(film.year || 0);
   const runtime = Number(film.runtime || 0);
   const rating = Number(film.rating ?? film.vote_average ?? 0);
@@ -171,17 +157,16 @@
 
   const category = filmCategory(film);
 
-  // MOVIES ONLY — exclude entries without a movie type.
+  // films only. excludes tv show
   if (!['movie', 'film'].includes(type)) return false;
 
-  // Runtime must be above 60 minutes.
+  // full-length
   if (runtime <= MIN_RUNTIME) return false;
 
-  // Year must be after 1970.
+  // 1970 onwards
   if (year <= MIN_YEAR) return false;
 
-  // UNCLASSIFIED EXCEPTION:
-  // Rating = 0, Vote Count = 0, Popularity >= 4.
+  // logic: if unclassified, okay lang 0 rating if 0 reviews and can be 0.4 popularity. god please kasi ang random ng ibang films 
   if (category === 'unclassified') {
     if (
       rating === 0 &&
@@ -192,13 +177,14 @@
     }
   }
 
-  // NORMAL REQUIREMENTS
+// normal filter
   if (rating < MIN_RATING) return false;
   if (popularity <= MIN_POPULARITY) return false;
 
   return true;
 }
 
+  /* filter vmax cause too often */
   function isVivamaxFilm(film) {
   const companies = film.companies || [];
 
@@ -226,17 +212,14 @@
     film => !isVivamaxFilm(film)
   );
 
-  // 10% chance to select a Vivamax film.
   if (vivamaxFilms.length && Math.random() < 0.05) {
     return randomItem(vivamaxFilms);
   }
 
-  // If no regular films remain, use Vivamax films.
   if (!regularFilms.length) {
     return randomItem(vivamaxFilms);
   }
 
-  // Existing category weights for non-Vivamax films.
   const categories = {
     mainstream: regularFilms.filter(
       film => film.category === 'mainstream'
@@ -273,8 +256,6 @@
   );
 }
 
-  // PICK A FILM WITHOUT REPEATING
-
   function pickFilm() {
     if (!pool.length) return null;
 
@@ -292,8 +273,6 @@
     return selected;
   }
 
-  // GAME STATS
-
   function updateStats() {
     ui.score.textContent = score.toLocaleString();
     ui.rounds.textContent = rounds.toLocaleString();
@@ -308,8 +287,6 @@
     ui.feedback.className = `feedback ${type}`.trim();
   }
 
-  // SCORING MULTIPLIER
-
   function getMultiplier(elapsed) {
     const drops = Math.floor(
       Math.max(0, elapsed) / MULTIPLIER_STEP_SECONDS
@@ -320,8 +297,6 @@
       MULTIPLIER_START - drops * 0.1
     );
   }
-
-  // TIMER
 
   function updateClock() {
     if (answered || !currentFilm) return;
@@ -384,8 +359,6 @@
 
     timerId = setInterval(updateClock, 50);
   }
-
-  // GLOBAL CAST AUTOCOMPLETE
 
   function hideSuggestions() {
     ui.suggestions.classList.add('hidden');
@@ -450,7 +423,6 @@
 
   hideSuggestions();
 
-  // Automatically submit the selected actor.
   const match = findCurrentFilmCastMatch(person);
 
   if (match) {
@@ -463,19 +435,11 @@
     );
   }
 }
-  // LOAD QUESTION
 
   function loadQuestion() {
     currentFilm = pickFilm();
 
-    // Reset title panel to its original appearance.
     ui.panel.classList.remove('correct', 'wrong');
-
-    if (!currentFilm) {
-      return endGame(
-        'You have completed all eligible films! Start a new game to reset the film pool.'
-      );
-    }
 
     answered = false;
     selectedCast = null;
@@ -497,7 +461,6 @@
     ui.origin.textContent = 'PHILIPPINES';
 
     // DISPLAY ORIGINAL TITLE FIRST.
-    // Falls back to the regular title if unavailable.
     ui.title.textContent =
       currentFilm.originalTitle ||
       currentFilm.title ||
@@ -515,8 +478,7 @@
     });
   }
 
-  // START GAME
-
+  /* start of game */
   function startGame() {
     if (!films.length || loading) return;
 
@@ -526,7 +488,6 @@
     }
 
     stopClock();
-
     score = 0;
     rounds = 0;
     strikes = 0;
@@ -537,8 +498,6 @@
     showScreen('game');
     loadQuestion();
   }
-
-  // ANSWER VALIDATION
 
   function findCurrentFilmCastMatch(person) {
     if (!person || !currentFilm) return null;
@@ -562,6 +521,7 @@
     answered = true;
 
     // Change the film panel background based on the answer.
+    
     ui.panel.classList.remove('correct', 'wrong');
     ui.panel.classList.add(correct ? 'correct' : 'wrong');
 
@@ -642,8 +602,6 @@
     );
   }
 
-  // GAME OVER
-
   function endGame(reason = '') {
     stopClock();
     hideSuggestions();
@@ -667,8 +625,7 @@
     showScreen('over');
   }
 
-  // BUILD GLOBAL ACTOR INDEX
-
+/* actor dropdown */
   function buildGlobalCastIndex(filmList) {
     const people = new Map();
 
@@ -694,7 +651,6 @@
   }
 
   // LOAD DATABASE
-
   async function loadDatabase() {
     loading = true;
 
@@ -865,10 +821,9 @@
     }
   }
 
-  // BUTTON EVENTS
+
 
   ui.start.addEventListener('click', startGame);
-
   ui.quit.addEventListener('click', () => {
     stopClock();
 
@@ -894,11 +849,8 @@
   });
 
   ui.form.addEventListener('submit', submitAnswer);
-
   ui.pass.addEventListener('click', passQuestion);
-
   ui.input.addEventListener('input', renderSuggestions);
-
   ui.input.addEventListener('keydown', event => {
     if (
       event.key === 'ArrowDown' &&
@@ -964,8 +916,6 @@
       passQuestion();
     }
   });
-
-  // INITIALIZE
 
   loadDatabase();
 

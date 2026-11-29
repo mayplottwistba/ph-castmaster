@@ -423,7 +423,7 @@
   } else {
     resolveAnswer(
       false,
-      `WRONG ANSWER! ${person.name} is not in this film's cast.`,
+      ` `,
       null
     );
   }
@@ -588,7 +588,7 @@
 
     resolveAnswer(
       false,
-      'PASSED! That counts as a strike.',
+      ' ',
       null
     );
   }

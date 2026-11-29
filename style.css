@@ -1299,7 +1299,10 @@ main,
 .score-item p,
 .timer-label,
 .speed-bonus,
-.speed-bonus-label {
+.speed-bonus-label,
+.multiplier-caption,
+.timer-caption,
+.high-score {
     font-family: 'DM Sans', sans-serif !important;
     font-size: 20px !important;
     font-weight: 800 !important;

@@ -281,40 +281,34 @@
   // Only movies are accepted. TV shows, series, episodes,
   // television movies, and shorts are excluded.
   function isEligibleFeature(film) {
-    const source = normalize(film.source || 'movie');
-    const type = normalize(film.type || 'movie');
+  const source = normalize(film.source || '');
+  const type = normalize(film.type || '');
 
-    const runtime = Number(
-      film.runtime ||
-      film.runtimeMinutes ||
-      film.duration ||
-      0
-    );
+  const runtime = Number(
+    film.runtime ||
+    film.runtimeMinutes ||
+    film.duration ||
+    0
+  );
 
-    const year = Number(film.year || 0);
+  const year = Number(film.year || 0);
 
-    // Explicitly reject TV-related sources and types.
-    const isTv =
-      /\b(tv|television|series|episode|show)\b/.test(source) ||
-      /\b(tv|television|series|episode|show)\b/.test(type);
+  // Reject TV shows, series, episodes and television movies.
+  const isTv =
+    /\b(tv|television|series|episode|show)\b/.test(source) ||
+    /\b(tv|television|series|episode|show)\b/.test(type);
 
-    // Only accept movie records.
-    const isMovie =
-      source === 'movie' &&
-      type === 'movie';
+  // Accept movie and film records, including manual/TMDB sources.
+  const isMovie =
+    !type ||
+    ['movie', 'film'].includes(type);
 
-    if (!isMovie) return false;
-    if (isTv) return false;
+  if (isTv || !isMovie) return false;
+  if (year < 1970) return false;
+  if (runtime <= 60) return false;
 
-    // 1970 is included.
-    if (!year || year < 1970) return false;
-
-    // Exclude shorts and films with missing runtime.
-    // Must be strictly greater than 60 minutes.
-    if (!runtime || runtime <= 60) return false;
-
-    return true;
-  }
+  return true;
+}
 
   function chooseWeightedFilm(available) {
     const mainstream = available.filter(

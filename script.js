@@ -160,38 +160,43 @@
   // FILM ELIGIBILITY
 
   function isEligibleFeature(film) {
-    const source = normalize(film.source || '');
-    const type = normalize(film.type || '');
+  const type = normalize(film.type || '');
 
-    const year = Number(film.year || 0);
-    const runtime = Number(film.runtime || 0);
-    const rating = Number(film.rating || 0);
-    const popularity = Number(film.popularity || 0);
+  const year = Number(film.year || 0);
+  const runtime = Number(film.runtime || 0);
+  const rating = Number(film.rating ?? film.vote_average ?? 0);
+  const voteCount = Number(film.voteCount ?? film.vote_count ?? 0);
+  const popularity = Number(film.popularity || 0);
 
-    const isTv =
-      /\b(tv|television|series|episode|show)\b/.test(source) ||
-      /\b(tv|television|series|episode|show)\b/.test(type);
+  const category = filmCategory(film);
 
-    const isMovie =
-      !type ||
-      ['movie', 'film'].includes(type);
+  // MOVIES ONLY — exclude entries without a movie type.
+  if (!['movie', 'film'].includes(type)) return false;
 
-    if (isTv || !isMovie) return false;
+  // Runtime must be above 60 minutes.
+  if (runtime <= MIN_RUNTIME) return false;
 
-    // Strictly greater than 60 minutes.
-    if (runtime <= MIN_RUNTIME) return false;
+  // Year must be after 1970.
+  if (year <= MIN_YEAR) return false;
 
-    // Strictly after 1970.
-    if (year <= MIN_YEAR) return false;
-
-    // At least 4.0 out of 10.
-    if (rating < MIN_RATING) return false;
-
-    // Strictly greater than 0.5.
-    if (popularity <= MIN_POPULARITY) return false;
-
-    return true;
+  // UNCLASSIFIED EXCEPTION:
+  // Rating = 0, Vote Count = 0, Popularity >= 4.
+  if (category === 'unclassified') {
+    if (
+      rating === 0 &&
+      voteCount === 0 &&
+      popularity >= 4
+    ) {
+      return true;
+    }
   }
+
+  // NORMAL REQUIREMENTS
+  if (rating < MIN_RATING) return false;
+  if (popularity <= MIN_POPULARITY) return false;
+
+  return true;
+}
 
   // WEIGHTED CATEGORY SELECTION
 

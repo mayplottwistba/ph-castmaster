@@ -8,15 +8,11 @@
 
   <meta name="description" content="HulaWho? — Guess a cast member from Filipino films.">
 
-  <title>HulaWho? — A Filipino CastMaster</title>
-
-  <!-- GOOGLE FONTS -->
+  <title>PelikWHOla? — A Pinoy Castmaster</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
-
-  <!-- STYLESHEET -->
   <link rel="stylesheet" href="./style.css">
 </head>
 
@@ -25,17 +21,9 @@
 <div class="site-shell">
 
   <main>
-
-    <!-- ==================================
-         LANDING PAGE
-    =================================== -->
-
     <section id="introScreen" class="intro-screen">
 
       <div class="landing-container">
-
-        <!-- LEFT CONTENT -->
-
         <div class="landing-main">
 
           <h1 class="landing-brand">
@@ -43,8 +31,8 @@
           </h1>
 
           <p class="landing-description">
-            One film, one cast member. 15 seconds.
-            3 strikes and you're out.
+            Isang pelikula, isang kalahok. 15 segundo
+            3 mali at pack-up na!
           </p>
 
           <button
@@ -52,48 +40,37 @@
             class="landing-start"
             type="button"
           >
-            START
+            Simulan
             <span>→</span>
           </button>
 
         </div>
 
-        <!-- RIGHT CONTENT: RULES -->
-
         <div class="landing-rules">
-
           <div class="rule-item">
             <strong>01</strong>
             <p>
-              Identify a cast member. The faster you answer,
-              the more points you get. Each answer is 100 points.
+              Magbigay ng iisang artistang kalahok sa pelikulang ipapakita. Bawat tamang sagot ay katumbas ng 100 puntos.
             </p>
           </div>
 
           <div class="rule-item">
             <strong>02</strong>
             <p>
-              Beat the 15-second timer.
+              Mayroon ka lamang 15 segundo para makasagot. Mas mabilis, mas mataas na marka.
             </p>
           </div>
 
           <div class="rule-item">
             <strong>03</strong>
             <p>
-              Avoid 3 strikes. A pass is a strike.
+              Matatapos ang laro kapag nakatatlong mali. Ang pag-'pass' or pagpaliban ay katumbas sa isang malii.
             </p>
           </div>
 
         </div>
-
       </div>
-
     </section>
-
-
-    <!-- ==================================
-         GAME SCREEN
-    =================================== -->
 
     <section
       id="gameScreen"
@@ -101,27 +78,19 @@
       aria-live="polite"
     >
 
-      <!-- PROGRESS -->
 
       <div id="progressDots" class="progress-dots">
       </div>
 
-
-      <!-- GAME HEADER -->
-
       <div class="game-heading">
 
         <button id="quitButton" class="text-button" type="button">
-          BACK TO HOME
+          Bumalik
         </button>
 
       </div>
 
-
-      <!-- SCOREBOARD -->
-
       <div class="scoreboard">
-
         <div class="score-item">
           <span class="score-label">SCORE</span>
           <strong id="scoreValue">0</strong>
@@ -146,28 +115,23 @@
 
       </div>
 
-
-      <!-- FILM QUESTION -->
-
       <article class="question-card">
-
         <div class="film-title-panel">
-
           <span id="filmType" class="film-type-label">
-            FILM
+            Pelikula
           </span>
 
           <h3 id="filmTitle">
-            FILM TITLE
+            Pamagat
           </h3>
 
           <div class="film-meta">
 
-            <span id="filmYear">YEAR</span>
+            <span id="filmYear">Taon</span>
 
             <span class="meta-dot">•</span>
 
-            <span id="filmOrigin">PHILIPPINES</span>
+            <span id="filmOrigin">Philippines</span>
 
             <span id="castCount" class="cast-count">
             </span>
@@ -176,24 +140,15 @@
 
         </div>
 
-
-        <!-- ANSWER AREA -->
-
         <div class="question-content">
-
-          <p class="question-prompt">
-            NAME ANYONE WHO APPEARED IN THIS FILM.
-          </p>
-
 
           <form id="answerForm" autocomplete="off">
 
             <label class="sr-only" for="castInput">
-              Cast member name
+              Pangalan ng kalahok
             </label>
 
             <div class="autocomplete-wrap">
-
               <input
                 id="castInput"
                 type="text"
@@ -211,35 +166,29 @@
 
             </div>
 
-
             <button
               id="submitButton"
               class="submit-button"
               type="submit"
               disabled
             >
-              SUBMIT
+              Ikasa
             </button>
 
           </form>
 
 
-          <!-- FEEDBACK -->
-
           <div id="feedback" class="feedback" role="status">
-            The clock starts when the film appears.
+            Magsisimula ang oras sa paglabas ng unang pelikula
           </div>
 
 
-          <!-- TIMER -->
-
           <div class="timer-section">
-
             <div class="timer-information">
 
-              <span class="timer-caption">TIME LEFT</span>
+              <span class="timer-caption">Natitirang oras</span>
 
-              <strong id="timerValue">10.0</strong>
+              <strong id="timerValue">15.0</strong>
 
             </div>
 
@@ -250,7 +199,6 @@
           </div>
 
 
-          <!-- MULTIPLIER -->
 
           <div class="multiplier-section">
 
@@ -274,15 +222,13 @@
           </div>
 
 
-          <!-- GAME ACTIONS -->
-
           <div class="game-controls">
   <button id="passButton" class="control-button pass-button" type="button">
-    PASS <span>(COSTS A STRIKE)</span>
+    Pass <span></span>
   </button>
 
   <button id="quitButton" class="control-button quit-button" type="button">
-    END RUN <span>×</span>
+    Quit <span>×</span>
   </button>
 </div>
 
@@ -291,27 +237,12 @@
       </article>
 
 
-      <!-- GAME FOOTER -->
-
-      <div class="game-footer">
-        <span>ONE ANSWER PER FILM</span>
-        <span>WRONG • PASS • TIMEOUT = STRIKE</span>
-      </div>
-
     </section>
-
-
-    <!-- ==================================
-         GAME OVER
-    =================================== -->
 
     <section id="gameOverScreen" class="game-over hidden">
 
-      <p class="game-over-label">GAME OVER</p>
-
       <h2>
-        THREE STRIKES.<br>
-        <em>GAME OVER.</em>
+        <em>PACK-UP NA!</em>
       </h2>
 
       <div class="final-score">
@@ -326,12 +257,12 @@
       <div class="final-results">
 
         <div>
-          <span>FILMS SURVIVED</span>
+          <span>Mga nasagot</span>
           <strong id="finalRounds">0</strong>
         </div>
 
         <div>
-          <span>PERSONAL BEST</span>
+          <span>Pinakamataas na marka</span>
           <strong id="bestScore">0</strong>
         </div>
 
@@ -343,7 +274,7 @@
         class="primary-button"
         type="button"
       >
-        PLAY AGAIN →
+        Maglaro ulit
       </button>
 
       <button
@@ -351,7 +282,7 @@
         class="home-button"
         type="button"
       >
-        BACK TO HOME
+        Bumalik
       </button>
 
     </section>
@@ -360,8 +291,6 @@
 
 </div>
 
-
-<!-- JAVASCRIPT -->
 <script src="./script.js"></script>
 
 </body>

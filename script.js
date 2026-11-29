@@ -522,7 +522,7 @@
 
       // ENABLE START BUTTON
       ui.start.disabled = false;
-      ui.start.textContent = 'START SURVIVING';
+      ui.start.textContent = 'START';
 
     } catch (error) {
 

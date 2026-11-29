@@ -1,288 +1,323 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PelikWHola? — A Pinoy Castmaster. Guess a cast member from Filipino films.">
 
-  <meta name="description" content="HulaWho? — Guess a cast member from Filipino films.">
+  <title>PelikWHola? — A Pinoy Castmaster</title>
 
-  <title>PelikWHOla? — A Pinoy Castmaster</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
+  <div class="site-shell">
+    <main>
 
-<div class="site-shell">
+      <!-- INTRO SCREEN -->
+      <section id="introScreen" class="intro-screen">
+        <div class="landing-container">
 
-  <main>
-    <section id="introScreen" class="intro-screen">
+          <div class="landing-main">
+            <div class="eyebrow">
+              PELIKULARO PRESENTS
+            </div>
 
-      <div class="landing-container">
-        <div class="landing-main">
+            <h1 class="landing-brand">
+              PELIK<span>WHO</span>LA?
+            </h1>
 
-          <h1 class="landing-brand">
-            PELIK<span>WHO</span>LA?
-          </h1>
-
-          <p class="landing-description">
-            Isang pelikula, isang kalahok. 15 segundo.
-            3 mali at pack-up na!
-          </p>
-
-          <button
-            id="startButton"
-            class="landing-start"
-            type="button"
-          >
-            Simulan
-            <span>→</span>
-          </button>
-
-        </div>
-
-        <div class="landing-rules">
-          <div class="rule-item">
-            <strong>01</strong>
-            <p>
-              Magbigay ng iisang artistang kalahok sa pelikulang ipapakita. Bawat tamang sagot ay katumbas ng 100 puntos.
+            <p class="landing-description">
+              A Pinoy Castmaster. How well do you know your Filipino films?
+              Name a cast member, beat the clock, and rack up points.
             </p>
+
+            <button id="startButton" class="landing-start" type="button">
+              <span>MAGSIMULA SA LARO</span>
+              <span class="button-arrow">→</span>
+            </button>
+
+            <div class="landing-note">
+              <span class="note-dot"></span>
+              15 SECONDS PER QUESTION
+            </div>
           </div>
 
-          <div class="rule-item">
-            <strong>02</strong>
-            <p>
-              Mayroon ka lamang 15 segundo para makasagot. Mas mabilis, mas mataas na marka.
-            </p>
-          </div>
+          <div class="landing-rules">
+            <div class="rules-heading">
+              <span>HOW TO PLAY</span>
+              <span class="rules-line"></span>
+            </div>
 
-          <div class="rule-item">
-            <strong>03</strong>
-            <p>
-              Matatapos ang laro kapag nakatatlong mali. Ang pag-'pass' or pagpaliban ay katumbas sa isang malii.
-            </p>
-          </div>
+            <div class="rule-item">
+              <strong>01</strong>
+              <div>
+                <h3>NAME A CAST MEMBER</h3>
+                <p>Identify one actor or actress from the Filipino film shown on screen.</p>
+              </div>
+            </div>
 
-        </div>
-      </div>
-    </section>
+            <div class="rule-item">
+              <strong>02</strong>
+              <div>
+                <h3>BEAT THE CLOCK</h3>
+                <p>You have 15 seconds to submit your answer. Faster answers earn higher multipliers.</p>
+              </div>
+            </div>
 
-    <section
-      id="gameScreen"
-      class="game-screen hidden"
-      aria-live="polite"
-    >
+            <div class="rule-item">
+              <strong>03</strong>
+              <div>
+                <h3>AVOID THREE STRIKES</h3>
+                <p>Wrong answers and passes count as strikes. Three strikes and the game is over.</p>
+              </div>
+            </div>
 
-
-      <div id="progressDots" class="progress-dots">
-      </div>
-
-      <div class="game-heading">
-
-        <button id="quitButton" class="text-button" type="button">
-          Bumalik
-        </button>
-
-      </div>
-
-      <div class="scoreboard">
-        <div class="score-item">
-          <span class="score-label">SCORE</span>
-          <strong id="scoreValue">0</strong>
-        </div>
-
-        <div class="score-item">
-          <span class="score-label">CORRECT</span>
-          <strong id="roundValue">0</strong>
-        </div>
-
-        <div class="score-item strikes-item">
-
-          <span class="score-label">STRIKES</span>
-
-          <div id="strikeIcons" class="strike-icons">
-            <span></span>
-            <span></span>
-            <span></span>
+            <div class="landing-footer">
+              A GAME ABOUT FILIPINO CINEMA
+            </div>
           </div>
 
         </div>
+      </section>
 
-      </div>
 
-      <article class="question-card">
-        <div class="film-title-panel">
-          <span id="companies" class="film-type-label">
-            Production
-          </span>
+      <!-- GAME SCREEN -->
+      <section id="gameScreen" class="game-screen hidden">
 
-          <h3 id="filmTitle">
-            
-          </h3>
+        <div class="game-container">
 
-          <div class="film-meta">
+          <div id="progressDots" class="progress-dots"></div>
 
-            <span id="filmYear"></span>
+          <header class="game-heading">
+            <div class="game-brand">
+              PELIK<span>WHO</span>LA?
+              <small>PINoy CASTMASTER</small>
+            </div>
 
-            <span class="meta-dot">•</span>
+            <button id="quitButton" class="text-button quit-button" type="button">
+              QUIT GAME <span>×</span>
+            </button>
+          </header>
 
-            <span id="filmOrigin"></span>
 
-            <span id="castCount" class="cast-count">
-            </span>
+          <!-- SCOREBOARD -->
+          <div class="scoreboard">
+
+            <div class="score-item">
+              <span class="score-label">SCORE</span>
+              <strong id="scoreValue">0000</strong>
+            </div>
+
+            <div class="score-item">
+              <span class="score-label">ROUND</span>
+              <strong id="roundValue">00</strong>
+            </div>
+
+            <div class="score-item strikes-item">
+              <span class="score-label">STRIKES</span>
+              <div id="strikeIcons" class="strike-icons">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
 
           </div>
 
-        </div>
 
-        <div class="question-content">
+          <!-- QUESTION CARD -->
+          <section class="question-card">
 
-          <form id="answerForm" autocomplete="off">
+            <div class="film-title-panel">
 
-            <label class="sr-only" for="castInput">
-              Pangalan ng kalahok
-            </label>
+              <div class="film-panel-top">
+                <span class="film-panel-label">NOW SHOWING</span>
+                <span class="film-panel-mark">PH CINEMA</span>
+              </div>
 
-            <div class="autocomplete-wrap">
-              <input
-                id="castInput"
-                type="text"
-                placeholder="Type an actor's name"
-                autocomplete="off"
-                spellcheck="false"
-                disabled
-              >
+              <div id="companies" class="film-type-label"></div>
 
-              <div
-                id="suggestions"
-                class="suggestions hidden"
-                role="listbox"
-              ></div>
+              <h3 id="filmTitle">FILM TITLE</h3>
+
+              <div class="film-meta">
+                <span id="filmYear"></span>
+                <span class="meta-divider">/</span>
+                <span id="filmOrigin"></span>
+                <span class="meta-divider">/</span>
+                <span class="castCount"></span>
+              </div>
+
+              <div class="film-panel-bottom">
+                <span>PELIKULARO ARCHIVE</span>
+                <span>GUESS THE CAST</span>
+              </div>
 
             </div>
 
-            <button
-              id="submitButton"
-              class="submit-button"
-              type="submit"
-              disabled
-            >
-              Ikasa
-            </button>
 
-          </form>
+            <div class="question-content">
+
+              <div class="question-prompt">
+                NAME ONE CAST MEMBER FROM THIS FILM.
+              </div>
+
+              <form id="answerForm" autocomplete="off">
+
+                <div class="autocomplete-wrap">
+                  <label for="castInput" class="sr-only">
+                    Enter a cast member's name
+                  </label>
+
+                  <input
+                    id="castInput"
+                    type="text"
+                    placeholder="Type an actor or actress..."
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+
+                  <div id="suggestions" class="suggestions hidden"></div>
+                </div>
+
+                <button
+                  id="submitButton"
+                  class="submit-button"
+                  type="submit"
+                >
+                  SUBMIT ANSWER <span>→</span>
+                </button>
+
+              </form>
+
+              <div id="feedback" class="feedback" aria-live="polite"></div>
+
+            </div>
+
+          </section>
 
 
-          <div id="feedback" class="feedback" role="status">
-            Magsisimula ang oras sa paglabas ng unang pelikula
-          </div>
+          <!-- TIMER -->
+          <section class="timer-section">
 
-
-          <div class="timer-section">
             <div class="timer-information">
-
-              <span class="timer-caption">TIME</span>
-
-              <strong id="timerValue">15.0</strong>
-
+              <span class="timer-caption">TIME LEFT</span>
+              <strong id="timerValue">15</strong>
             </div>
 
             <div class="timer-track">
               <div id="timerBar" class="timer-fill"></div>
             </div>
 
-          </div>
+          </section>
 
 
-
-          <div class="multiplier-section">
+          <!-- MULTIPLIER -->
+          <section class="multiplier-section">
 
             <div class="multiplier-information">
-
-              <span class="multiplier-caption">
-                SPEED BONUS
-              </span>
-
-              <strong id="multiplierValue">
-                1.7×
-                <small>PTS</small>
-              </strong>
-
+              <span class="multiplier-caption">POINT MULTIPLIER</span>
+              <strong id="multiplierValue">1.5x</strong>
             </div>
 
             <div class="multiplier-track">
               <div id="multiplierBar" class="multiplier-fill"></div>
             </div>
 
+          </section>
+
+
+          <!-- CONTROLS -->
+          <div class="game-controls">
+
+            <div class="controls-note">
+              NOT SURE? YOU CAN PASS, BUT IT COUNTS AS A STRIKE.
+            </div>
+
+            <button
+              id="passButton"
+              class="control-button pass-button"
+              type="button"
+            >
+              PASS QUESTION <span>→</span>
+            </button>
+
           </div>
 
 
-          <div class="game-controls">
-  <button id="passButton" class="control-button pass-button" type="button">
-    Pass <span></span>
-  </button>
-</div>
+          <footer class="game-footer">
+            <span>PELIKWHOLA? — A PINOY CASTMASTER</span>
+            <span>MADE FOR FILIPINO FILM LOVERS</span>
+          </footer>
 
         </div>
-
-      </article>
-
-
-    </section>
-
-    <section id="gameOverScreen" class="game-over hidden">
-
-      <h2>
-        <em>PACK-UP NA!</em>
-      </h2>
-
-      <div class="final-score">
-
-        <span>YOUR FINAL SCORE</span>
-
-        <strong id="finalScore">0</strong>
-
-      </div>
+      </section>
 
 
-      <div class="final-results">
+      <!-- GAME OVER SCREEN -->
+      <section id="gameOverScreen" class="game-over hidden">
 
-        <div>
-          <span class="high-score">HIGH SCORE</span>
-          <strong id="bestScore">0</strong>
+        <div class="game-over-container">
+
+          <div class="game-over-label">
+            GAME OVER
+          </div>
+
+          <h2><em>PACK-UP NA!</em></h2>
+
+          <p class="game-over-description">
+            That's a wrap! Here's how you did.
+          </p>
+
+          <div class="final-score">
+            <span>YOUR FINAL SCORE</span>
+            <strong id="finalScore">0</strong>
+          </div>
+
+          <div class="final-results">
+            <div class="high-score">
+              <span>PERSONAL BEST</span>
+              <strong id="bestScore">0</strong>
+            </div>
+          </div>
+
+          <div class="game-over-actions">
+
+            <button
+              id="playAgainButton"
+              class="primary-button"
+              type="button"
+            >
+              PLAY AGAIN <span>↻</span>
+            </button>
+
+            <button
+              id="homeButton"
+              class="home-button"
+              type="button"
+            >
+              BACK TO HOME
+            </button>
+
+          </div>
+
+          <div class="game-over-footer">
+            PELIKULARO PRESENTS · PELIKWHOLA?
+          </div>
+
         </div>
+      </section>
 
-      </div>
+    </main>
+  </div>
 
-
-      <button
-        id="playAgainButton"
-        class="primary-button"
-        type="button"
-      >
-        Maglaro ulit
-      </button>
-
-      <button
-        id="homeButton"
-        class="home-button"
-        type="button"
-      >
-        Bumalik
-      </button>
-
-    </section>
-
-  </main>
-
-</div>
-
-<script src="./script.js"></script>
-
+  <script src="./script.js"></script>
 </body>
 </html>

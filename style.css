@@ -1,26 +1,37 @@
 
 /* =========================================
    HULA WHO?
-   COMPLETE DESIGN SYSTEM
+   COMPLETE CSS — DARK ORANGE EDITION
 ========================================= */
 
 :root {
-  --cyan: #00b9e9;
-  --cyan-dark: #009fc9;
+  --orange: #e0522f;
+  --orange-dark: #b83b22;
+  --orange-light: #ff704d;
+
+  /* Compatibility with old CSS variables */
+  --cyan: #e0522f;
+  --cyan-dark: #b83b22;
 
   --black: #111111;
-  --white: #ffffff;
+  --dark: #191919;
+  --panel: #222222;
+  --white: #f5f1eb;
 
-  --gray: #cccccc;
-  --light-gray: #e8e8e8;
-  --muted: #777777;
-
+  --gray: #777777;
+  --light-gray: #333333;
+  --muted: #999999;
   --red: #ed4545;
+  --green: #36b58b;
 
   --font-display: 'Barlow Condensed', sans-serif;
   --font-body: 'DM Sans', sans-serif;
   --font-serif: 'DM Serif Display', Georgia, serif;
 }
+
+/* =========================================
+   RESET
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -33,8 +44,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--white);
-  color: var(--black);
+  background: var(--black);
+  color: var(--white);
   font-family: var(--font-body);
 }
 
@@ -76,7 +87,6 @@ main {
   border: 0;
 }
 
-
 /* =========================================
    01. LANDING PAGE
 ========================================= */
@@ -84,157 +94,128 @@ main {
 .intro-screen {
   min-height: 100vh;
   width: 100%;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 70px 7%;
-
-  background: #ffffff;
-  color: #111111;
+  background: var(--black);
+  color: var(--white);
 }
 
-.landing-container {
+.intro-screen > * {
   width: 100%;
-  max-width: 1450px;
-
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-
-  align-items: center;
-
-  column-gap: 100px;
 }
 
-
-/* LEFT SIDE */
-
-.landing-main {
+.intro-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.landing-brand {
+.home-title {
   margin: 0;
-
   font-family: var(--font-display);
   font-size: clamp(75px, 8vw, 105px);
   font-weight: 900;
-
   letter-spacing: -2px;
-  line-height: 0.9;
-
-  color: var(--black);
-  white-space: nowrap;
+  line-height: .9;
+  color: var(--white);
 }
 
-.landing-brand span {
-  color: var(--cyan);
+.home-title em {
+  color: var(--orange);
+  font-style: normal;
 }
 
-.landing-description {
-  max-width: 600px;
-
+.intro-description {
+  max-width: 650px;
   margin: 25px 0 35px;
-
   font-size: 17px;
-  font-weight: 400;
   line-height: 1.7;
-
-  color: #555555;
+  color: #cccccc;
 }
 
+/* Landing button */
 
-/* START BUTTON */
-
-.landing-start {
-  width: 280px;
-  min-height: 65px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
+.button {
+  min-height: 52px;
   padding: 0 25px;
-
-  background: var(--cyan);
-  color: var(--black);
-
-  border: 1px solid var(--cyan);
+  border: 1px solid transparent;
   border-radius: 0;
-
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.5px;
-
-  transition: all 0.2s ease;
+  transition: .2s ease;
 }
 
-.landing-start span {
-  font-size: 22px;
+.button-primary {
+  background: var(--orange);
+  color: var(--black);
+  border-color: var(--orange);
 }
 
-.landing-start:hover {
-  background: var(--black);
-  border-color: var(--black);
-  color: var(--white);
+.button-primary:hover:not(:disabled) {
+  background: var(--orange-light);
+  border-color: var(--orange-light);
   transform: translateY(-2px);
 }
 
-
-/* LANDING FOOTER */
-
-.landing-footer {
-  margin-top: 85px;
-
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-
-  color: #999999;
+.button-large {
+  min-width: 280px;
+  min-height: 65px;
 }
 
+.button span {
+  margin-left: 12px;
+  font-size: 20px;
+}
 
-/* RIGHT SIDE: RULES */
+/* Landing rules */
 
-.landing-rules {
+.rules-strip {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 42px;
 }
 
-.rule-item {
+.rules-strip > div {
   display: grid;
   grid-template-columns: 55px 1fr;
-
-  align-items: start;
   gap: 25px;
+  align-items: start;
 }
 
-.rule-item strong {
+.rules-strip strong {
   font-family: var(--font-display);
   font-size: 35px;
   font-weight: 900;
   line-height: 1;
-
-  color: var(--cyan);
+  color: var(--orange);
 }
 
-.rule-item p {
-  max-width: 310px;
-
-  margin: 0;
-
+.rules-strip span {
+  max-width: 320px;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.8;
   letter-spacing: 1px;
-
-  color: #555555;
+  color: #cccccc;
 }
 
+/* Two-column landing layout */
+
+.intro-screen {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.intro-copy,
+.rules-strip {
+  min-width: 0;
+}
 
 /* =========================================
    02. GAME SCREEN
@@ -243,13 +224,10 @@ main {
 .game-screen {
   width: 100%;
   min-height: 100vh;
-
   padding: 25px 4% 35px;
-
-  background: #ffffff;
-  color: var(--black);
+  background: var(--black);
+  color: var(--white);
 }
-
 
 /* =========================================
    03. PROGRESS DOTS
@@ -257,27 +235,21 @@ main {
 
 .progress-dots {
   width: 100%;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
-  gap: 14px;
+  gap: 12px;
   min-height: 14px;
-
   overflow: hidden;
 }
 
 .progress-dots span {
-  width: 12px;
-  height: 12px;
-
-  flex: 0 0 12px;
-
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
   border-radius: 50%;
-  background: var(--cyan);
+  background: var(--orange);
 }
-
 
 /* =========================================
    04. GAME HEADER
@@ -287,49 +259,50 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   margin: 25px 0 15px;
 }
 
 .eyebrow {
   margin: 0 0 5px;
-
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
-
-  color: var(--cyan);
+  color: var(--orange);
 }
 
 .game-heading h2 {
   margin: 0;
-
   font-family: var(--font-display);
   font-size: clamp(35px, 5vw, 55px);
   font-weight: 900;
   line-height: 1;
+  color: var(--white);
 }
 
 .game-heading h2 em {
-  color: var(--cyan);
+  color: var(--orange);
   font-style: normal;
 }
 
+/* Quit button */
+
 .text-button {
-  border: 0;
-  background: none;
-
-  color: var(--black);
-
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #555;
+  background: transparent;
+  color: var(--white);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
+  transition: .2s ease;
 }
 
 .text-button:hover {
-  color: var(--cyan-dark);
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--black);
 }
-
 
 /* =========================================
    05. SCOREBOARD
@@ -338,47 +311,50 @@ main {
 .scoreboard {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-
   min-height: 85px;
-
   margin: 20px 0 25px;
-
-  border-top: 1px solid #eeeeee;
-  border-bottom: 1px solid #eeeeee;
+  border: 1px solid #393939;
+  background: var(--dark);
 }
 
-.score-item {
+.stat-block,
+.score-item,
+.strikes-block,
+.strikes-item {
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   gap: 3px;
-
-  border-right: 2px dotted #d5d5d5;
+  border-right: 1px dotted #555;
 }
 
-.score-item:last-child {
+.stat-block:last-child,
+.score-item:last-child,
+.strikes-block:last-child {
   border-right: 0;
 }
 
+.stat-label,
 .score-label {
-  font-family: var(--font-serif);
-  font-size: 13px;
-  letter-spacing: 1px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--muted);
 }
 
+.stat-block strong,
 .score-item strong {
   font-family: var(--font-display);
-  font-size: 40px;
+  font-size: 38px;
   font-weight: 900;
   line-height: 1.1;
+  color: var(--white);
 }
 
+/* Strikes */
 
-/* STRIKES */
-
+.strikes-block,
 .strikes-item {
   gap: 10px;
 }
@@ -390,34 +366,27 @@ main {
 
 .strike-icons span {
   display: block;
-
-  width: 26px;
-  height: 26px;
-
-  border-radius: 50%;
-  background: var(--gray);
-
   position: relative;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #555;
 }
 
 .strike-icons span.active {
-  background: var(--cyan);
+  background: var(--orange);
 }
 
 .strike-icons span.active::after {
   content: "×";
-
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
   color: white;
   font-size: 18px;
   font-weight: 800;
-
-  position: absolute;
-  inset: 0;
-
-  display: grid;
-  place-items: center;
 }
-
 
 /* =========================================
    06. QUESTION CARD
@@ -425,46 +394,35 @@ main {
 
 .question-card {
   width: 100%;
-
   display: grid;
   grid-template-columns: 40% 60%;
-
   min-height: 390px;
-
-  border: 1px solid #eeeeee;
-  background: white;
+  border: 1px solid #393939;
+  background: var(--dark);
 }
 
-
-/* FILM TITLE PANEL */
+/* Film panel */
 
 .film-title-panel {
   position: relative;
-
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
-  padding: 30px;
-
-  background: var(--black);
-  color: white;
-
+  padding: 35px;
+  background: #22211e;
+  color: var(--white);
   text-align: center;
+  border-top: 3px solid var(--orange);
 }
 
 .film-type-label {
   position: absolute;
   top: 25px;
   left: 25px;
-
   padding: 8px 14px;
-
-  background: var(--cyan);
+  background: var(--orange);
   color: var(--black);
-
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 2px;
@@ -472,33 +430,27 @@ main {
 
 .film-title-panel h3 {
   max-width: 100%;
-
   margin: 0;
-
   font-family: var(--font-serif);
   font-size: clamp(32px, 4vw, 50px);
   font-weight: 400;
   line-height: 1.12;
-
+  color: var(--white);
   overflow-wrap: break-word;
 }
 
 .film-meta {
   position: absolute;
   bottom: 25px;
-
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-
   gap: 12px;
-
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
-
-  color: var(--cyan);
+  color: var(--orange);
 }
 
 .meta-dot {
@@ -509,33 +461,28 @@ main {
   color: white;
 }
 
-
 /* =========================================
    07. QUESTION CONTENT
 ========================================= */
 
 .question-content {
   min-width: 0;
-
   display: flex;
   flex-direction: column;
-
   padding: 25px 30px;
+  background: var(--dark);
 }
 
 .question-prompt {
   margin: 0 0 25px;
-
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   font-size: 15px;
-
-  color: var(--black);
+  color: #cccccc;
 }
 
 .question-prompt b {
-  font-weight: 700;
+  color: var(--white);
 }
-
 
 /* =========================================
    08. ANSWER FORM
@@ -543,10 +490,8 @@ main {
 
 #answerForm {
   width: 100%;
-
   display: grid;
-  grid-template-columns: 1fr 115px;
-
+  grid-template-columns: minmax(0, 1fr) 115px;
   gap: 10px;
 }
 
@@ -558,60 +503,70 @@ main {
 #castInput {
   width: 100%;
   height: 52px;
-
-  border: 1px solid #cccccc;
+  border: 1px solid #555;
   border-radius: 0;
-
   padding: 0 15px;
-
   outline: none;
-
-  font-family: var(--font-serif);
-  font-size: 16px;
-
-  color: var(--black);
-  background: white;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--white);
+  background: var(--black);
 }
 
 #castInput:focus {
-  border: 2px solid var(--cyan);
+  border: 2px solid var(--orange);
+  box-shadow: none;
+  outline: none;
 }
 
 #castInput::placeholder {
-  color: #888888;
+  color: #888;
 }
 
 #castInput:disabled {
-  background: #f5f5f5;
+  background: #292929;
+  color: #777;
 }
 
-
-/* SUBMIT BUTTON */
+/* Submit */
 
 .submit-button {
-  border: 0;
+  border: 1px solid var(--orange);
   border-radius: 0;
-
-  background: var(--black);
-  color: white;
-
-  font-family: var(--font-serif);
-  font-size: 13px;
-  font-weight: 700;
+  background: var(--orange);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 900;
   letter-spacing: 1px;
-
-  transition: all 0.2s ease;
+  transition: .2s ease;
 }
 
 .submit-button:hover:not(:disabled) {
-  background: var(--cyan);
-  color: var(--black);
+  background: var(--orange-light);
+  border-color: var(--orange-light);
 }
 
 .submit-button:disabled {
-  opacity: 0.45;
+  opacity: .45;
 }
 
+/* Answer action row */
+
+.answer-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.answer-actions .submit-button {
+  flex: 1;
+  min-height: 52px;
+}
+
+.answer-actions .pass-button {
+  min-height: 52px;
+}
 
 /* =========================================
    09. AUTOCOMPLETE
@@ -619,46 +574,33 @@ main {
 
 .suggestions {
   position: absolute;
-
   z-index: 100;
-
   top: calc(100% + 2px);
   left: 0;
-
   width: 100%;
   max-height: 240px;
-
   overflow-y: auto;
-
-  background: white;
-  border: 1px solid var(--black);
-
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+  background: #202020;
+  border: 1px solid var(--orange);
+  box-shadow: 0 5px 15px rgba(0,0,0,.3);
 }
 
 .suggestion {
   display: block;
-
   width: 100%;
-
   padding: 13px 15px;
-
   text-align: left;
-
   border: 0;
-  border-bottom: 1px solid #eeeeee;
-
-  background: white;
-  color: var(--black);
-
+  border-bottom: 1px solid #393939;
+  background: #202020;
+  color: var(--white);
   font-size: 14px;
-
   cursor: pointer;
 }
 
 .suggestion:hover,
 .suggestion.active {
-  background: var(--cyan);
+  background: var(--orange);
   color: var(--black);
 }
 
@@ -667,9 +609,8 @@ main {
 }
 
 .suggestions::-webkit-scrollbar-thumb {
-  background: var(--cyan);
+  background: var(--orange);
 }
-
 
 /* =========================================
    10. FEEDBACK
@@ -677,16 +618,13 @@ main {
 
 .feedback {
   min-height: 25px;
-
   margin-top: 9px;
-
   font-size: 12px;
-
   color: var(--muted);
 }
 
 .feedback.good {
-  color: #079b72;
+  color: var(--green);
   font-weight: 700;
 }
 
@@ -694,7 +632,6 @@ main {
   color: var(--red);
   font-weight: 700;
 }
-
 
 /* =========================================
    11. TIMER
@@ -708,7 +645,6 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   margin-bottom: 10px;
 }
 
@@ -716,7 +652,6 @@ main {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
-
   color: var(--muted);
 }
 
@@ -724,8 +659,7 @@ main {
   font-family: var(--font-display);
   font-size: 30px;
   font-weight: 900;
-
-  color: var(--cyan);
+  color: var(--orange);
 }
 
 #timerValue.warning {
@@ -735,23 +669,35 @@ main {
 .timer-track {
   width: 100%;
   height: 9px;
-
-  background: var(--light-gray);
+  background: #383838;
 }
 
 .timer-fill {
   width: 100%;
   height: 100%;
-
-  background: var(--cyan);
-
-  transition: width 0.08s linear;
+  background: var(--orange);
+  transition: width .08s linear;
 }
 
 .timer-fill.warning {
   background: var(--red);
 }
 
+/* Also support original HTML timer layout */
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.timer-row strong {
+  font-family: var(--font-display);
+  font-size: 30px;
+  color: var(--orange);
+}
 
 /* =========================================
    12. SPEED BONUS
@@ -765,7 +711,6 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   margin-bottom: 10px;
 }
 
@@ -773,7 +718,6 @@ main {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
-
   color: var(--muted);
 }
 
@@ -781,70 +725,143 @@ main {
   font-family: var(--font-display);
   font-size: 25px;
   font-weight: 900;
-
-  color: var(--cyan);
+  color: var(--orange);
 }
 
 #multiplierValue small {
   font-family: var(--font-body);
   font-size: 10px;
+  color: var(--muted);
+}
 
+.multiplier-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.multiplier-row strong {
+  color: var(--orange);
+  font-family: var(--font-display);
+  font-size: 25px;
+}
+
+.multiplier-row small {
+  font-family: var(--font-body);
+  font-size: 10px;
   color: var(--muted);
 }
 
 .multiplier-track {
   width: 100%;
   height: 7px;
-
-  background: var(--light-gray);
+  background: #383838;
 }
 
 .multiplier-fill {
   width: 100%;
   height: 100%;
-
-  background: var(--cyan);
-
-  transition: width 0.1s linear;
+  background: var(--orange);
+  transition: width .1s linear;
 }
 
-
 /* =========================================
-   13. GAME ACTIONS
+   13. GAME ACTION BUTTONS
 ========================================= */
 
-.game-actions {
+/* Supports both .game-actions and .game-controls */
+
+.game-actions,
+.game-controls {
   display: flex;
   justify-content: center;
   align-items: center;
-
-  gap: 25px;
-
-  margin-top: 35px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
 }
 
-.game-actions button {
-  padding: 0;
+.game-actions button,
+.game-controls button {
+  min-height: 46px;
+  padding: 0 25px;
+  border: 1px solid #555;
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: .2s ease;
+}
 
-  border: 0;
-  background: none;
-
+.game-actions button:hover:not(:disabled),
+.game-controls button:hover:not(:disabled) {
+  background: var(--orange);
+  border-color: var(--orange);
   color: var(--black);
-
-  font-family: var(--font-serif);
-  font-size: 15px;
-
-  text-decoration: underline;
 }
 
-.game-actions button:hover:not(:disabled) {
-  color: var(--cyan-dark);
+/* Pass button */
+
+.pass-button {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--orange) !important;
+  border-radius: 0 !important;
+  background: var(--orange) !important;
+  color: var(--black) !important;
+  font-family: var(--font-body) !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px;
+  text-decoration: none !important;
+  transition: .2s ease;
 }
 
-.game-actions button:disabled {
-  opacity: 0.45;
+.pass-button span {
+  font-size: 9px;
+  margin-left: 5px;
 }
 
+.pass-button:hover:not(:disabled) {
+  background: var(--orange-light) !important;
+  border-color: var(--orange-light) !important;
+}
+
+/* End run button */
+
+.quit-button {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid #555 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--white) !important;
+  font-family: var(--font-body) !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px;
+  text-decoration: none !important;
+}
+
+.quit-button:hover:not(:disabled) {
+  background: var(--orange) !important;
+  border-color: var(--orange) !important;
+  color: var(--black) !important;
+}
+
+/* Disabled buttons */
+
+.game-actions button:disabled,
+.game-controls button:disabled,
+.pass-button:disabled {
+  opacity: .4;
+}
 
 /* =========================================
    14. GAME FOOTER
@@ -854,16 +871,13 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   margin-top: 15px;
-
+  gap: 15px;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 2px;
-
-  color: #888888;
+  color: #888;
 }
-
 
 /* =========================================
    15. GAME OVER
@@ -872,151 +886,127 @@ main {
 .game-over {
   min-height: 100vh;
   width: 100%;
-
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
   padding: 40px 20px;
-
   text-align: center;
-
-  background: white;
-  color: var(--black);
+  background: var(--black);
+  color: var(--white);
 }
 
+.game-over .eyebrow,
 .game-over-label {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 3px;
-
-  color: var(--cyan);
+  color: var(--orange);
 }
 
 .game-over h2 {
   font-family: var(--font-display);
   font-size: clamp(45px, 7vw, 75px);
   font-weight: 900;
-  line-height: 0.95;
+  line-height: .95;
+  color: var(--white);
 }
 
 .game-over h2 em {
-  color: var(--cyan);
+  color: var(--orange);
   font-style: normal;
 }
 
-
-/* FINAL SCORE */
+/* Final score */
 
 .final-score {
   display: flex;
   flex-direction: column;
-
   gap: 5px;
-
   margin: 20px 0;
 }
 
 .final-score span,
+.results-grid span,
 .final-results span {
   font-size: 11px;
   letter-spacing: 1px;
-
   color: var(--muted);
 }
 
 .final-score strong {
   font-family: var(--font-display);
   font-size: 65px;
+  color: var(--orange);
 }
 
+/* Results */
 
-/* RESULTS */
-
+.results-grid,
 .final-results {
   display: flex;
+  justify-content: center;
   gap: 50px;
-
   margin-bottom: 30px;
 }
 
+.results-grid div,
 .final-results div {
   display: flex;
   flex-direction: column;
-
   gap: 8px;
 }
 
+.results-grid strong,
 .final-results strong {
   font-family: var(--font-display);
   font-size: 35px;
+  color: var(--white);
 }
 
-
-/* PLAY AGAIN */
+/* Play again */
 
 .primary-button {
   min-width: 220px;
   min-height: 55px;
-
   padding: 15px 25px;
-
-  border: 0;
+  border: 1px solid var(--orange);
   border-radius: 0;
-
-  background: var(--cyan);
+  background: var(--orange);
   color: var(--black);
-
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 1.5px;
-
-  transition: all 0.2s ease;
+  transition: .2s ease;
 }
 
 .primary-button:hover {
-  background: var(--black);
-  color: white;
+  background: var(--orange-light);
+  border-color: var(--orange-light);
 }
 
 .home-button {
   margin-top: 20px;
-
-  border: 0;
-  background: none;
-
-  font-family: var(--font-serif);
-  font-size: 14px;
-
-  text-decoration: underline;
 }
-
-.home-button:hover {
-  color: var(--cyan-dark);
-}
-
 
 /* =========================================
-   16. RESPONSIVE: TABLET
+   16. RESPONSIVE TABLET
 ========================================= */
 
 @media (max-width: 900px) {
-
-  .landing-container {
-    column-gap: 50px;
+  .intro-screen {
+    gap: 45px;
   }
 
-  .landing-brand {
+  .home-title {
     font-size: clamp(55px, 8vw, 85px);
   }
 
-  .landing-rules {
+  .rules-strip {
     gap: 35px;
   }
 
-  .rule-item {
+  .rules-strip > div {
     grid-template-columns: 45px 1fr;
     gap: 15px;
   }
@@ -1028,65 +1018,44 @@ main {
   .question-content {
     padding: 22px;
   }
-
 }
 
-
 /* =========================================
-   17. RESPONSIVE: MOBILE
+   17. RESPONSIVE MOBILE
 ========================================= */
 
 @media (max-width: 768px) {
-
-  /* LANDING */
-
   .intro-screen {
+    grid-template-columns: 1fr;
     min-height: 100vh;
     padding: 60px 25px;
-  }
-
-  .landing-container {
-    grid-template-columns: 1fr;
     gap: 60px;
   }
 
-  .landing-brand {
+  .home-title {
     font-size: clamp(55px, 12vw, 80px);
-    letter-spacing: -2px;
   }
 
-  .landing-description {
+  .intro-description {
     font-size: 15px;
     margin: 20px 0 28px;
   }
 
-  .landing-start {
+  .button-large {
     width: 100%;
   }
 
-  .landing-footer {
-    margin-top: 40px;
-  }
-
-  .landing-rules {
+  .rules-strip {
     gap: 30px;
   }
 
-  .rule-item {
-    grid-template-columns: 45px 1fr;
-    gap: 15px;
-  }
-
-  .rule-item strong {
+  .rules-strip strong {
     font-size: 30px;
   }
 
-  .rule-item p {
+  .rules-strip span {
     font-size: 11px;
   }
-
-
-  /* GAME */
 
   .game-screen {
     padding: 20px 16px 30px;
@@ -1111,12 +1080,14 @@ main {
     margin: 20px 0;
   }
 
+  .stat-block strong,
   .score-item strong {
     font-size: 32px;
   }
 
+  .stat-label,
   .score-label {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .strike-icons {
@@ -1134,7 +1105,7 @@ main {
   }
 
   .film-title-panel {
-    min-height: 300px;
+    min-height: 280px;
     padding: 35px 20px;
   }
 
@@ -1151,44 +1122,48 @@ main {
   }
 
   #answerForm {
-    grid-template-columns: 1fr 85px;
+    grid-template-columns: minmax(0, 1fr) 85px;
     gap: 7px;
   }
 
   #castInput {
-    font-size: 15px;
+    font-size: 14px;
     padding: 0 10px;
   }
 
   .submit-button {
-    font-size: 11px;
+    font-size: 10px;
   }
 
-  .game-actions {
-    gap: 15px;
+  .game-actions,
+  .game-controls {
+    gap: 8px;
     margin-top: 25px;
   }
 
-  .game-actions button {
-    font-size: 13px;
+  .game-actions button,
+  .game-controls button {
+    padding: 0 14px;
+    font-size: 10px;
   }
 
   .game-footer {
-    gap: 15px;
     font-size: 8px;
     line-height: 1.5;
   }
 
+  .results-grid,
+  .final-results {
+    gap: 30px;
+  }
 }
 
-
 /* =========================================
-   18. RESPONSIVE: SMALL MOBILE
+   18. SMALL MOBILE
 ========================================= */
 
 @media (max-width: 380px) {
-
-  .landing-brand {
+  .home-title {
     font-size: 53px;
   }
 
@@ -1197,7 +1172,7 @@ main {
   }
 
   .film-title-panel {
-    min-height: 260px;
+    min-height: 250px;
   }
 
   .film-title-panel h3 {
@@ -1205,9 +1180,10 @@ main {
   }
 
   #answerForm {
-    grid-template-columns: 1fr 75px;
+    grid-template-columns: minmax(0, 1fr) 75px;
   }
 
+  .stat-block strong,
   .score-item strong {
     font-size: 27px;
   }
@@ -1215,70 +1191,51 @@ main {
   .game-footer {
     font-size: 7px;
   }
-
 }
 
-
 /* =========================================
-   19. ACCESSIBILITY
+   19. ACCESSIBILITY & COLOR OVERRIDES
 ========================================= */
 
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--orange) !important;
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+::selection {
+  background: var(--orange);
+  color: var(--black);
+}
 
+/* Catch any remaining old cyan styles */
+
+.progress-dots span,
+.eyebrow,
+.game-heading h2 em,
+.rule-item strong,
+.rules-strip strong,
+.landing-brand span,
+.film-type-label,
+.film-meta,
+#timerValue,
+.timer-fill,
+.multiplier-fill,
+#multiplierValue,
+#castInput:focus,
+.suggestion:hover,
+.suggestion.active,
+.suggestions::-webkit-scrollbar-thumb {
+  --cyan: #e0522f;
+  --cyan-dark: #b83b22;
+}
+
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
   }
-
-}
-
-/* CHANGE BLUE/CYAN TO DARK ORANGE */
-
-:root {
-  --accent: #e0522f;
-  --accent-dark: #b83b22;
-}
-
-/* Timer bar */
-.timer-fill {
-  background: #e0522f !important;
-}
-
-/* Multiplier bar */
-.multiplier-fill {
-  background: #e0522f !important;
-}
-
-/* Input focus border */
-#castInput:focus {
-  border-color: #e0522f !important;
-  outline-color: #e0522f !important;
-  box-shadow: 0 0 0 1px #e0522f !important;
-}
-
-/* Submit button */
-#submitButton {
-  background: #e0522f !important;
-  border-color: #e0522f !important;
-}
-
-/* Other active elements */
-button:focus,
-button:active {
-  outline-color: #e0522f;
-}
-
-/* Selection highlight */
-::selection {
-  background: #e0522f;
-  color: #fff;
 }

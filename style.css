@@ -1196,3 +1196,33 @@ body,
   background: #fde8e6;
   color: #171717;
 }
+
+
+/* Logo: black background, black PELIK, orange WHO */
+.landing-brand {
+  background: #000000;
+  color: #ffffff;
+}
+
+.landing-brand span {
+  color: #ff5038;
+}
+
+/* If you want the entire landing page background black */
+.intro-screen {
+  background: #000000;
+}
+
+.intro-screen .landing-brand {
+  color: #ffffff;
+}
+
+.intro-screen .landing-description,
+.intro-screen .rule-item p {
+  color: #ffffff;
+}
+
+.intro-screen .rule-item strong {
+  color: #ff5038;
+}
+

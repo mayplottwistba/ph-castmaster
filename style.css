@@ -1,8 +1,7 @@
 
 /* =========================================
    HULA WHO?
-   FILIPINO FILM CAST CHALLENGE
-   COMPLETE STYLESHEET
+   COMPLETE DESIGN SYSTEM
 ========================================= */
 
 :root {
@@ -16,11 +15,11 @@
   --light-gray: #e8e8e8;
   --muted: #777777;
 
-  --green: #a6ed58;
   --red: #ed4545;
 
-  --font-display: 'DM Serif Display', Georgia, serif;
-  --font-body: 'DM Sans', Arial, sans-serif;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
 }
 
 * {
@@ -56,12 +55,27 @@ button:disabled {
   display: none !important;
 }
 
-.app {
+.site-shell {
   width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 32px 35px;
+  min-height: 100vh;
 }
+
+main {
+  width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 
 /* =========================================
    01. LANDING PAGE
@@ -77,22 +91,24 @@ button:disabled {
 
   padding: 70px 7%;
 
-  background: var(--white);
-  color: var(--black);
+  background: #ffffff;
+  color: #111111;
 }
 
 .landing-container {
   width: 100%;
-  max-width: 1250px;
+  max-width: 1450px;
 
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
 
   align-items: center;
+
   column-gap: 100px;
 }
 
-/* BRAND */
+
+/* LEFT SIDE */
 
 .landing-main {
   display: flex;
@@ -101,11 +117,14 @@ button:disabled {
 }
 
 .landing-brand {
-  font-family: var(--font-body);
-  font-size: clamp(65px, 8vw, 100px);
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(75px, 8vw, 105px);
   font-weight: 900;
-  letter-spacing: -6px;
-  line-height: 0.95;
+
+  letter-spacing: -2px;
+  line-height: 0.9;
 
   color: var(--black);
   white-space: nowrap;
@@ -126,6 +145,7 @@ button:disabled {
 
   color: #555555;
 }
+
 
 /* START BUTTON */
 
@@ -160,9 +180,9 @@ button:disabled {
   background: var(--black);
   border-color: var(--black);
   color: var(--white);
-
   transform: translateY(-2px);
 }
+
 
 /* LANDING FOOTER */
 
@@ -176,7 +196,8 @@ button:disabled {
   color: #999999;
 }
 
-/* GAME RULES */
+
+/* RIGHT SIDE: RULES */
 
 .landing-rules {
   display: flex;
@@ -193,6 +214,7 @@ button:disabled {
 }
 
 .rule-item strong {
+  font-family: var(--font-display);
   font-size: 35px;
   font-weight: 900;
   line-height: 1;
@@ -220,7 +242,12 @@ button:disabled {
 
 .game-screen {
   width: 100%;
-  padding-top: 0;
+  min-height: 100vh;
+
+  padding: 25px 4% 35px;
+
+  background: #ffffff;
+  color: var(--black);
 }
 
 
@@ -229,12 +256,14 @@ button:disabled {
 ========================================= */
 
 .progress-dots {
+  width: 100%;
+
   display: flex;
   justify-content: center;
   align-items: center;
 
-  gap: 15px;
-  height: 13px;
+  gap: 14px;
+  min-height: 14px;
 
   overflow: hidden;
 }
@@ -251,16 +280,71 @@ button:disabled {
 
 
 /* =========================================
-   04. SCOREBOARD
+   04. GAME HEADER
+========================================= */
+
+.game-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 25px 0 15px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  color: var(--cyan);
+}
+
+.game-heading h2 {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(35px, 5vw, 55px);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.game-heading h2 em {
+  color: var(--cyan);
+  font-style: normal;
+}
+
+.text-button {
+  border: 0;
+  background: none;
+
+  color: var(--black);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.text-button:hover {
+  color: var(--cyan-dark);
+}
+
+
+/* =========================================
+   05. SCOREBOARD
 ========================================= */
 
 .scoreboard {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
 
-  margin: 25px 0;
+  min-height: 85px;
 
-  min-height: 78px;
+  margin: 20px 0 25px;
+
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
 }
 
 .score-item {
@@ -280,7 +364,7 @@ button:disabled {
 }
 
 .score-label {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 13px;
   letter-spacing: 1px;
 }
@@ -288,8 +372,10 @@ button:disabled {
 .score-item strong {
   font-family: var(--font-display);
   font-size: 40px;
+  font-weight: 900;
   line-height: 1.1;
 }
+
 
 /* STRIKES */
 
@@ -314,10 +400,8 @@ button:disabled {
   position: relative;
 }
 
-/* Active strike */
-
 .strike-icons span.active {
-  background: var(--red);
+  background: var(--cyan);
 }
 
 .strike-icons span.active::after {
@@ -336,40 +420,26 @@ button:disabled {
 
 
 /* =========================================
-   05. FILM QUESTION CARD
+   06. QUESTION CARD
 ========================================= */
 
-.film-card {
-  position: relative;
-
+.question-card {
   width: 100%;
+
+  display: grid;
+  grid-template-columns: 40% 60%;
+
   min-height: 390px;
 
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  background: var(--black);
-  color: var(--white);
-
-  text-align: center;
-  overflow: hidden;
+  border: 1px solid #eeeeee;
+  background: white;
 }
 
-/* Question */
 
-.film-question {
-  padding: 23px 15px 0;
+/* FILM TITLE PANEL */
 
-  font-family: var(--font-display);
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-/* Film title */
-
-.film-title-area {
-  flex: 1;
+.film-title-panel {
+  position: relative;
 
   display: flex;
   flex-direction: column;
@@ -377,149 +447,93 @@ button:disabled {
   align-items: center;
   justify-content: center;
 
-  padding: 30px 25px;
+  padding: 30px;
+
+  background: var(--black);
+  color: white;
+
+  text-align: center;
 }
 
-.film-type {
-  display: none;
+.film-type-label {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+
+  padding: 8px 14px;
+
+  background: var(--cyan);
+  color: var(--black);
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
-.film-title-area h1 {
-  max-width: 850px;
+.film-title-panel h3 {
+  max-width: 100%;
 
   margin: 0;
 
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 50px);
   font-weight: 400;
-
-  font-size: clamp(36px, 5vw, 54px);
   line-height: 1.12;
 
-  text-align: center;
+  overflow-wrap: break-word;
 }
 
-/* Film information */
+.film-meta {
+  position: absolute;
+  bottom: 25px;
 
-.film-information {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
 
-  gap: 13px;
+  gap: 12px;
 
-  padding: 0 15px 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 
-  font-family: var(--font-display);
-  font-size: 14px;
-}
-
-.separator {
   color: var(--cyan);
 }
 
-
-/* =========================================
-   06. TIMER
-========================================= */
-
-.timer-track {
-  width: 100%;
-  height: 12px;
-
-  background: var(--light-gray);
+.meta-dot {
+  color: white;
 }
 
-.timer-fill {
-  width: 100%;
-  height: 100%;
-
-  background: var(--cyan);
-
-  transition: width 0.08s linear;
-}
-
-.timer-information {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  margin-top: 13px;
-}
-
-#timerValue {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.timer-caption {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-
-  color: var(--muted);
-}
-
-#timerValue.warning {
-  color: var(--red);
-}
-
-.timer-fill.warning {
-  background: var(--red);
+.cast-count {
+  color: white;
 }
 
 
 /* =========================================
-   07. MULTIPLIER / SPEED BONUS
+   07. QUESTION CONTENT
 ========================================= */
 
-.multiplier-information {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.question-content {
+  min-width: 0;
 
-  gap: 10px;
-  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+
+  padding: 25px 30px;
 }
 
-#multiplierValue {
-  font-family: var(--font-display);
-  font-size: 17px;
+.question-prompt {
+  margin: 0 0 25px;
+
+  font-family: var(--font-serif);
+  font-size: 15px;
 
   color: var(--black);
 }
 
-#multiplierValue small {
-  font-family: var(--font-body);
-  font-size: 11px;
-
-  color: var(--muted);
-}
-
-.multiplier-caption {
-  font-size: 11px;
+.question-prompt b {
   font-weight: 700;
-  letter-spacing: 1.5px;
-
-  color: var(--muted);
-}
-
-.multiplier-track {
-  width: 100%;
-  height: 6px;
-
-  background: var(--light-gray);
-
-  margin-top: 10px;
-}
-
-.multiplier-fill {
-  width: 100%;
-  height: 100%;
-
-  background: var(--cyan);
-
-  transition: width 0.1s linear;
 }
 
 
@@ -527,13 +541,13 @@ button:disabled {
    08. ANSWER FORM
 ========================================= */
 
-.answer-form {
+#answerForm {
+  width: 100%;
+
   display: grid;
-  grid-template-columns: 1fr 119px;
+  grid-template-columns: 1fr 115px;
 
   gap: 10px;
-
-  margin-top: 76px;
 }
 
 .autocomplete-wrap {
@@ -541,24 +555,22 @@ button:disabled {
   min-width: 0;
 }
 
-/* Input */
-
 #castInput {
   width: 100%;
-  height: 51px;
+  height: 52px;
 
-  border: 1px solid var(--black);
+  border: 1px solid #cccccc;
   border-radius: 0;
 
   padding: 0 15px;
 
   outline: none;
 
-  font-family: var(--font-display);
-  font-size: 17px;
+  font-family: var(--font-serif);
+  font-size: 16px;
 
   color: var(--black);
-  background: var(--white);
+  background: white;
 }
 
 #castInput:focus {
@@ -571,19 +583,19 @@ button:disabled {
 
 #castInput:disabled {
   background: #f5f5f5;
-  cursor: not-allowed;
 }
 
-/* Submit */
+
+/* SUBMIT BUTTON */
 
 .submit-button {
   border: 0;
   border-radius: 0;
 
   background: var(--black);
-  color: var(--white);
+  color: white;
 
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -602,7 +614,7 @@ button:disabled {
 
 
 /* =========================================
-   09. AUTOCOMPLETE DROPDOWN
+   09. AUTOCOMPLETE
 ========================================= */
 
 .suggestions {
@@ -618,8 +630,7 @@ button:disabled {
 
   overflow-y: auto;
 
-  background: var(--white);
-
+  background: white;
   border: 1px solid var(--black);
 
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
@@ -637,7 +648,7 @@ button:disabled {
   border: 0;
   border-bottom: 1px solid #eeeeee;
 
-  background: var(--white);
+  background: white;
   color: var(--black);
 
   font-size: 14px;
@@ -667,7 +678,7 @@ button:disabled {
 .feedback {
   min-height: 25px;
 
-  margin-top: 8px;
+  margin-top: 9px;
 
   font-size: 12px;
 
@@ -686,7 +697,120 @@ button:disabled {
 
 
 /* =========================================
-   11. GAME ACTIONS
+   11. TIMER
+========================================= */
+
+.timer-section {
+  margin-top: 15px;
+}
+
+.timer-information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 10px;
+}
+
+.timer-caption {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  color: var(--muted);
+}
+
+#timerValue {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 900;
+
+  color: var(--cyan);
+}
+
+#timerValue.warning {
+  color: var(--red);
+}
+
+.timer-track {
+  width: 100%;
+  height: 9px;
+
+  background: var(--light-gray);
+}
+
+.timer-fill {
+  width: 100%;
+  height: 100%;
+
+  background: var(--cyan);
+
+  transition: width 0.08s linear;
+}
+
+.timer-fill.warning {
+  background: var(--red);
+}
+
+
+/* =========================================
+   12. SPEED BONUS
+========================================= */
+
+.multiplier-section {
+  margin-top: 20px;
+}
+
+.multiplier-information {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 10px;
+}
+
+.multiplier-caption {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  color: var(--muted);
+}
+
+#multiplierValue {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 900;
+
+  color: var(--cyan);
+}
+
+#multiplierValue small {
+  font-family: var(--font-body);
+  font-size: 10px;
+
+  color: var(--muted);
+}
+
+.multiplier-track {
+  width: 100%;
+  height: 7px;
+
+  background: var(--light-gray);
+}
+
+.multiplier-fill {
+  width: 100%;
+  height: 100%;
+
+  background: var(--cyan);
+
+  transition: width 0.1s linear;
+}
+
+
+/* =========================================
+   13. GAME ACTIONS
 ========================================= */
 
 .game-actions {
@@ -694,18 +818,20 @@ button:disabled {
   justify-content: center;
   align-items: center;
 
-  gap: 20px;
+  gap: 25px;
 
-  margin-top: 8px;
+  margin-top: 35px;
 }
 
 .game-actions button {
+  padding: 0;
+
   border: 0;
   background: none;
 
   color: var(--black);
 
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 15px;
 
   text-decoration: underline;
@@ -721,7 +847,26 @@ button:disabled {
 
 
 /* =========================================
-   12. GAME OVER SCREEN
+   14. GAME FOOTER
+========================================= */
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 15px;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  color: #888888;
+}
+
+
+/* =========================================
+   15. GAME OVER
 ========================================= */
 
 .game-over {
@@ -734,11 +879,11 @@ button:disabled {
   align-items: center;
   justify-content: center;
 
-  text-align: center;
-
   padding: 40px 20px;
 
-  background: var(--white);
+  text-align: center;
+
+  background: white;
   color: var(--black);
 }
 
@@ -750,14 +895,20 @@ button:disabled {
   color: var(--cyan);
 }
 
-.game-over h1 {
+.game-over h2 {
   font-family: var(--font-display);
-  font-size: 45px;
-  font-weight: 400;
-  line-height: 1.15;
+  font-size: clamp(45px, 7vw, 75px);
+  font-weight: 900;
+  line-height: 0.95;
 }
 
-/* Final score */
+.game-over h2 em {
+  color: var(--cyan);
+  font-style: normal;
+}
+
+
+/* FINAL SCORE */
 
 .final-score {
   display: flex;
@@ -778,10 +929,11 @@ button:disabled {
 
 .final-score strong {
   font-family: var(--font-display);
-  font-size: 55px;
+  font-size: 65px;
 }
 
-/* Results */
+
+/* RESULTS */
 
 .final-results {
   display: flex;
@@ -793,21 +945,26 @@ button:disabled {
 .final-results div {
   display: flex;
   flex-direction: column;
+
   gap: 8px;
 }
 
 .final-results strong {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 35px;
 }
 
-/* Play again */
 
-.game-over .primary-button {
+/* PLAY AGAIN */
+
+.primary-button {
   min-width: 220px;
   min-height: 55px;
 
+  padding: 15px 25px;
+
   border: 0;
+  border-radius: 0;
 
   background: var(--cyan);
   color: var(--black);
@@ -815,20 +972,22 @@ button:disabled {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.5px;
+
+  transition: all 0.2s ease;
 }
 
-.game-over .primary-button:hover {
+.primary-button:hover {
   background: var(--black);
-  color: var(--white);
+  color: white;
 }
 
 .home-button {
-  margin-top: 18px;
+  margin-top: 20px;
 
   border: 0;
   background: none;
 
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 14px;
 
   text-decoration: underline;
@@ -840,17 +999,7 @@ button:disabled {
 
 
 /* =========================================
-   13. HIDDEN SUPPORT ELEMENTS
-========================================= */
-
-#filmPoster,
-#filmOrigin {
-  display: none;
-}
-
-
-/* =========================================
-   14. TABLET RESPONSIVENESS
+   16. RESPONSIVE: TABLET
 ========================================= */
 
 @media (max-width: 900px) {
@@ -860,8 +1009,7 @@ button:disabled {
   }
 
   .landing-brand {
-    font-size: clamp(55px, 8vw, 80px);
-    letter-spacing: -4px;
+    font-size: clamp(55px, 8vw, 85px);
   }
 
   .landing-rules {
@@ -873,34 +1021,38 @@ button:disabled {
     gap: 15px;
   }
 
+  .question-card {
+    grid-template-columns: 35% 65%;
+  }
+
+  .question-content {
+    padding: 22px;
+  }
+
 }
 
 
 /* =========================================
-   15. MOBILE RESPONSIVENESS
+   17. RESPONSIVE: MOBILE
 ========================================= */
 
 @media (max-width: 768px) {
-
-  .app {
-    padding: 0 16px 25px;
-  }
 
   /* LANDING */
 
   .intro-screen {
     min-height: 100vh;
-    padding: 65px 25px;
+    padding: 60px 25px;
   }
 
   .landing-container {
     grid-template-columns: 1fr;
-    gap: 65px;
+    gap: 60px;
   }
 
   .landing-brand {
     font-size: clamp(55px, 12vw, 80px);
-    letter-spacing: -4px;
+    letter-spacing: -2px;
   }
 
   .landing-description {
@@ -933,7 +1085,12 @@ button:disabled {
     font-size: 11px;
   }
 
+
   /* GAME */
+
+  .game-screen {
+    padding: 20px 16px 30px;
+  }
 
   .progress-dots {
     gap: 9px;
@@ -945,7 +1102,12 @@ button:disabled {
     flex-basis: 9px;
   }
 
+  .game-heading h2 {
+    font-size: 38px;
+  }
+
   .scoreboard {
+    min-height: 75px;
     margin: 20px 0;
   }
 
@@ -966,24 +1128,31 @@ button:disabled {
     height: 21px;
   }
 
-  .film-card {
-    min-height: 340px;
+  .question-card {
+    display: flex;
+    flex-direction: column;
   }
 
-  .film-title-area h1 {
+  .film-title-panel {
+    min-height: 300px;
+    padding: 35px 20px;
+  }
+
+  .film-title-panel h3 {
     font-size: 38px;
   }
 
-  .film-information {
-    font-size: 12px;
-    gap: 8px;
+  .question-content {
+    padding: 22px 18px;
   }
 
-  .answer-form {
+  .question-prompt {
+    font-size: 14px;
+  }
+
+  #answerForm {
     grid-template-columns: 1fr 85px;
     gap: 7px;
-
-    margin-top: 55px;
   }
 
   #castInput {
@@ -997,31 +1166,45 @@ button:disabled {
 
   .game-actions {
     gap: 15px;
+    margin-top: 25px;
   }
 
   .game-actions button {
     font-size: 13px;
   }
 
+  .game-footer {
+    gap: 15px;
+    font-size: 8px;
+    line-height: 1.5;
+  }
+
 }
 
 
 /* =========================================
-   16. SMALL MOBILE
+   18. RESPONSIVE: SMALL MOBILE
 ========================================= */
 
 @media (max-width: 380px) {
 
   .landing-brand {
     font-size: 53px;
-    letter-spacing: -3px;
   }
 
-  .film-title-area h1 {
+  .game-heading h2 {
     font-size: 32px;
   }
 
-  .answer-form {
+  .film-title-panel {
+    min-height: 260px;
+  }
+
+  .film-title-panel h3 {
+    font-size: 32px;
+  }
+
+  #answerForm {
     grid-template-columns: 1fr 75px;
   }
 
@@ -1029,15 +1212,15 @@ button:disabled {
     font-size: 27px;
   }
 
-  .film-card {
-    min-height: 310px;
+  .game-footer {
+    font-size: 7px;
   }
 
 }
 
 
 /* =========================================
-   17. ACCESSIBILITY
+   19. ACCESSIBILITY
 ========================================= */
 
 button:focus-visible,
@@ -1057,4 +1240,3 @@ input:focus-visible {
   }
 
 }
-s

@@ -522,7 +522,7 @@
 
       // ENABLE START BUTTON
       ui.start.disabled = false;
-      ui.start.textContent = 'START';
+      ui.start.textContent = 'START GAME';
 
     } catch (error) {
 

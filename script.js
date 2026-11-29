@@ -13,9 +13,9 @@
 
   // CATEGORY WEIGHTS
   const CATEGORY_WEIGHTS = {
-    mainstream: 70,
-    independent: 10,
-    unclassified: 20
+    mainstream: 60,
+    independent: 15,
+    unclassified: 25
   };
 
   // FILM ELIGIBILITY FILTERS

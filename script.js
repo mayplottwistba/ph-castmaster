@@ -22,7 +22,7 @@
   const MIN_RUNTIME = 60;
   const MIN_YEAR = 1970;
   const MIN_RATING = 4;
-  const MIN_POPULARITY = 0.5;
+  const MIN_POPULARITY = 0.7;
 
   const $ = id => document.getElementById(id);
 

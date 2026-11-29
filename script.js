@@ -520,7 +520,7 @@
     );
 
     ui.multiplier.textContent =
-      `${multiplier.toFixed(1)}× ${points} PTS`;
+      `${multiplier.toFixed(1)}× (${points} points)`;
 
     const multiplierProgress =
       (multiplier - MULTIPLIER_FLOOR) /
@@ -533,7 +533,7 @@
     if (remaining <= 0) {
       resolveAnswer(
         false,
-        'TIMEOUT! The clock ran out.',
+        'Time is up!',
         null
       );
     }

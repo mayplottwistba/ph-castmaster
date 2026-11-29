@@ -1,20 +1,10 @@
 
-/* =========================================
-   PELIKWHOLA? — WHITE + NEON PINK
-   ========================================= */
-
 :root {
   --bg: #ffffff;
-  --panel: #ffffff;
-  --panel-light: #f7f7f7;
-
   --pink: #ff2bd6;
   --pink-dark: #e600b8;
-
   --black: #111111;
   --muted: #666666;
-  --light-muted: #999999;
-
   --border: #e5e5e5;
   --green: #198754;
   --red: #dc3545;
@@ -29,18 +19,16 @@
   padding: 0;
 }
 
-html {
+html,
+body {
   min-height: 100%;
   background: var(--bg);
-  scroll-behavior: smooth;
 }
 
 body {
-  min-height: 100vh;
-  background: var(--bg);
   color: var(--black);
   font-family: var(--body-font);
-  font-size: 14px;
+  font-size: 13px;
   overflow-x: hidden;
 }
 
@@ -69,71 +57,51 @@ input:focus-visible {
   display: none !important;
 }
 
-.site-shell {
-  width: 100%;
-  min-height: 100vh;
-}
-
+.site-shell,
 main {
   width: 100%;
   min-height: 100vh;
 }
 
-/* =========================================
-   GLOBAL UTILITIES
-   ========================================= */
-
-.eyebrow,
-.rules-heading,
-.landing-note,
-.landing-footer,
-.score-label,
-.timer-caption,
-.multiplier-caption,
-.film-panel-label,
-.film-panel-mark,
-.film-panel-bottom,
-.question-prompt,
-.controls-note,
-.game-footer,
-.game-over-label,
-.final-score > span,
-.high-score > span,
-.game-over-footer {
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
 
 /* =========================================
    INTRO SCREEN
-   ========================================= */
+========================================= */
 
 .intro-screen {
   width: 100%;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 75px 7%;
+  padding: 65px 7%;
   background: #ffffff;
 }
 
 .landing-container {
   width: 100%;
-  max-width: 1250px;
+  max-width: 1150px;
   margin: 0 auto;
 
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
-  gap: 100px;
+  gap: 85px;
 }
 
 .landing-main {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+}
+
+.eyebrow,
+.rules-heading,
+.landing-note,
+.landing-footer {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .eyebrow {
@@ -143,7 +111,7 @@ main {
 
 .landing-brand {
   font-family: var(--heading-font);
-  font-size: clamp(80px, 10vw, 150px);
+  font-size: clamp(75px, 10vw, 140px);
   font-weight: 900;
   line-height: 0.85;
   letter-spacing: -4px;
@@ -151,27 +119,25 @@ main {
   white-space: nowrap;
 }
 
-.landing-brand span {
+.landing-brand span,
+.game-brand span {
   color: var(--pink);
 }
 
 .landing-description {
-  max-width: 540px;
-  margin-top: 30px;
-
+  max-width: 520px;
+  margin-top: 25px;
   color: #444444;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 14px;
   line-height: 1.8;
 }
 
 .landing-start {
-  width: 350px;
+  width: 330px;
   max-width: 100%;
-  min-height: 68px;
-
-  margin-top: 35px;
-  padding: 20px 25px;
+  min-height: 60px;
+  margin-top: 30px;
+  padding: 17px 22px;
 
   display: flex;
   justify-content: space-between;
@@ -179,35 +145,30 @@ main {
 
   border: 1px solid var(--pink);
   border-radius: 0;
-
   background: var(--pink);
   color: var(--black);
 
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 2px;
-
-  transition: 0.2s ease;
+  transition: 0.2s;
 }
 
 .landing-start:hover {
   background: #ffffff;
-  color: var(--black);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .button-arrow {
-  font-size: 23px;
+  font-size: 21px;
 }
 
 .landing-note {
   display: flex;
   align-items: center;
   gap: 10px;
-
-  margin-top: 30px;
+  margin-top: 25px;
   color: #777777;
-  font-size: 9px;
 }
 
 .note-dot {
@@ -217,20 +178,21 @@ main {
   border-radius: 50%;
 }
 
+
 /* =========================================
    RULES
-   ========================================= */
+========================================= */
 
 .landing-rules {
   display: flex;
   flex-direction: column;
-  gap: 35px;
+  gap: 30px;
 }
 
 .rules-heading {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 15px;
   color: var(--black);
 }
 
@@ -242,61 +204,61 @@ main {
 
 .rule-item {
   display: grid;
-  grid-template-columns: 55px 1fr;
-  gap: 18px;
+  grid-template-columns: 48px 1fr;
+  gap: 15px;
   align-items: start;
 }
 
 .rule-item strong {
   font-family: var(--heading-font);
-  font-size: 43px;
+  font-size: 38px;
   font-weight: 900;
-  line-height: 0.9;
   color: var(--pink);
+  line-height: 0.9;
 }
 
 .rule-item h3 {
-  margin-bottom: 8px;
-  color: var(--black);
-  font-size: 12px;
+  margin-bottom: 7px;
+  font-size: 11px;
   font-weight: 900;
   letter-spacing: 1px;
 }
 
 .rule-item p {
-  max-width: 350px;
+  max-width: 340px;
   color: #666666;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.8;
 }
 
 .landing-footer {
-  padding-top: 25px;
+  padding-top: 20px;
   border-top: 1px solid var(--border);
   color: #999999;
-  font-size: 9px;
 }
+
 
 /* =========================================
    GAME SCREEN
-   ========================================= */
+========================================= */
 
 .game-screen {
   width: 100%;
   min-height: 100vh;
-  padding: 35px 25px 25px;
+  padding: 25px 20px;
   background: #ffffff;
 }
 
 .game-container {
   width: 100%;
-  max-width: 850px;
+  max-width: 780px;
   margin: 0 auto;
 }
 
+
 /* =========================================
-   PROGRESS DOTS
-   ========================================= */
+   PROGRESS
+========================================= */
 
 .progress-dots {
   width: 100%;
@@ -304,13 +266,13 @@ main {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 25px;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
 .progress-dots span {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #dddddd;
 }
@@ -323,37 +285,32 @@ main {
   background: var(--green);
 }
 
+
 /* =========================================
    GAME HEADER
-   ========================================= */
+========================================= */
 
 .game-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .game-brand {
   font-family: var(--heading-font);
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 900;
   line-height: 0.85;
-  letter-spacing: -0.5px;
-  color: var(--black);
-}
-
-.game-brand span {
-  color: var(--pink);
 }
 
 .game-brand small {
   display: block;
-  margin-top: 7px;
+  margin-top: 6px;
   font-family: var(--body-font);
   font-size: 8px;
   font-weight: 900;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   color: #888888;
 }
 
@@ -361,9 +318,9 @@ main {
   border: 0;
   background: transparent;
   color: #666666;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.3px;
   transition: 0.2s;
 }
 
@@ -372,33 +329,30 @@ main {
 }
 
 .quit-button span {
-  margin-left: 7px;
-  font-size: 18px;
+  margin-left: 5px;
+  font-size: 17px;
 }
+
 
 /* =========================================
    SCOREBOARD
-   ========================================= */
+========================================= */
 
 .scoreboard {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-
-  margin-bottom: 22px;
-
+  margin-bottom: 16px;
   border: 1px solid var(--border);
   background: #ffffff;
 }
 
 .score-item {
-  min-height: 95px;
-
+  min-height: 75px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-
+  gap: 5px;
   border-right: 1px solid var(--border);
 }
 
@@ -408,34 +362,35 @@ main {
 
 .score-label {
   color: #777777;
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
 }
 
 .score-item strong {
   font-family: var(--heading-font);
-  font-size: 39px;
+  font-size: 33px;
   font-weight: 900;
   line-height: 1;
   color: var(--black);
 }
 
+
 /* =========================================
    STRIKES
-   ========================================= */
+========================================= */
 
 .strike-icons {
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-height: 39px;
+  gap: 8px;
+  min-height: 33px;
 }
 
 .strike-icons span {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
   display: block;
-
   border: 2px solid var(--red);
   border-radius: 50%;
   background: transparent;
@@ -445,9 +400,10 @@ main {
   background: var(--red);
 }
 
+
 /* =========================================
    QUESTION CARD
-   ========================================= */
+========================================= */
 
 .question-card {
   width: 100%;
@@ -455,28 +411,24 @@ main {
   background: #ffffff;
 }
 
+
 /* =========================================
-   FILM TITLE PANEL
-   ========================================= */
+   FILM PANEL
+========================================= */
 
 .film-title-panel {
-  min-height: 290px;
-  padding: 28px 35px;
+  min-height: 245px;
+  padding: 22px 28px;
 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 
-  position: relative;
-  overflow: hidden;
-
   border-top: 5px solid var(--pink);
   background: #171717;
   color: #ffffff;
-
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
 }
 
 .film-panel-top,
@@ -484,11 +436,12 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
 
   color: #aaaaaa;
-  font-size: 9px;
-  letter-spacing: 2px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
 }
 
 .film-panel-mark {
@@ -497,16 +450,13 @@ main {
 
 .film-type-label {
   align-self: flex-start;
-
-  padding: 6px 10px;
-  margin-top: 20px;
-
+  padding: 5px 9px;
+  margin-top: 15px;
   background: var(--pink);
   color: #111111;
-
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 900;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
@@ -515,15 +465,13 @@ main {
 }
 
 .film-title-panel h3 {
-  margin-top: 15px;
+  margin-top: 12px;
   max-width: 100%;
-
   font-family: var(--heading-font);
-  font-size: clamp(42px, 7vw, 76px);
+  font-size: clamp(38px, 6vw, 66px);
   font-weight: 900;
   line-height: 0.95;
-  letter-spacing: -1px;
-
+  letter-spacing: -0.5px;
   color: #ffffff;
   overflow-wrap: anywhere;
 }
@@ -532,14 +480,12 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-
-  margin-top: 17px;
-
+  gap: 8px;
+  margin-top: 13px;
   color: var(--pink);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.3px;
   text-transform: uppercase;
 }
 
@@ -547,7 +493,8 @@ main {
   color: #777777;
 }
 
-/* Correct / wrong panel states */
+
+/* FILM PANEL FEEDBACK STATES */
 
 .film-title-panel.correct {
   background: #198754;
@@ -560,35 +507,41 @@ main {
 }
 
 .film-title-panel.correct .film-panel-mark,
-.film-title-panel.wrong .film-panel-mark {
-  color: #ffffff;
-}
-
+.film-title-panel.wrong .film-panel-mark,
 .film-title-panel.correct .film-meta,
 .film-title-panel.wrong .film-meta {
   color: #ffffff;
 }
 
+
 /* =========================================
    QUESTION CONTENT
-   ========================================= */
+========================================= */
 
 .question-content {
-  padding: 30px;
+  padding: 20px 22px;
   background: #ffffff;
 }
 
 .question-prompt {
-  margin-bottom: 18px;
+  margin-bottom: 11px;
   color: #555555;
-  font-size: 10px;
-  letter-spacing: 1.7px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
 }
+
+
+/* =========================================
+   ANSWER FORM
+   INPUT + SUBMIT + PASS
+========================================= */
 
 #answerForm {
   display: grid;
-  grid-template-columns: 1fr 190px;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) 125px 75px;
+  align-items: stretch;
+  gap: 7px;
 }
 
 .autocomplete-wrap {
@@ -598,8 +551,8 @@ main {
 
 #castInput {
   width: 100%;
-  min-height: 58px;
-  padding: 15px 18px;
+  min-height: 46px;
+  padding: 10px 13px;
 
   border: 1px solid #cccccc;
   border-radius: 0;
@@ -607,9 +560,8 @@ main {
   background: #ffffff;
   color: #111111;
 
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
-
   transition: 0.2s;
 }
 
@@ -624,9 +576,10 @@ main {
   box-shadow: 0 0 0 1px var(--pink);
 }
 
+
 /* =========================================
    AUTOCOMPLETE
-   ========================================= */
+========================================= */
 
 .suggestions {
   position: absolute;
@@ -635,20 +588,18 @@ main {
   right: 0;
   z-index: 100;
 
-  max-height: 250px;
+  max-height: 220px;
   overflow-y: auto;
 
   border: 1px solid var(--pink);
   background: #ffffff;
-
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
 }
 
 .suggestions > * {
   width: 100%;
-  padding: 13px 15px;
-
   display: block;
+  padding: 11px 13px;
 
   border: 0;
   border-bottom: 1px solid #eeeeee;
@@ -657,9 +608,8 @@ main {
   color: #111111;
 
   text-align: left;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
-
   transition: 0.15s;
 }
 
@@ -674,7 +624,7 @@ main {
 }
 
 .suggestions::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 .suggestions::-webkit-scrollbar-track {
@@ -685,18 +635,19 @@ main {
   background: var(--pink);
 }
 
+
 /* =========================================
-   BUTTONS
-   ========================================= */
+   SUBMIT BUTTON
+========================================= */
 
 .submit-button {
-  min-height: 58px;
-  padding: 12px 16px;
+  min-height: 46px;
+  padding: 9px 10px;
 
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 5px;
 
   border: 1px solid var(--pink);
   border-radius: 0;
@@ -704,35 +655,73 @@ main {
   background: var(--pink);
   color: #111111;
 
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
-  letter-spacing: 1.3px;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
 
   transition: 0.2s;
 }
 
 .submit-button span {
-  font-size: 20px;
+  font-size: 17px;
 }
 
 .submit-button:hover:not(:disabled) {
   background: #ffffff;
-  color: #111111;
 }
 
 .submit-button:disabled {
   opacity: 0.45;
 }
 
+
+/* =========================================
+   PASS BUTTON
+========================================= */
+
+.pass-button {
+  min-height: 46px;
+  padding: 9px 7px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+
+  border: 1px solid #cccccc;
+  border-radius: 0;
+
+  background: #ffffff;
+  color: #333333;
+
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+
+  transition: 0.2s;
+}
+
+.pass-button span {
+  font-size: 16px;
+}
+
+.pass-button:hover:not(:disabled) {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: #111111;
+}
+
+
 /* =========================================
    FEEDBACK
-   ========================================= */
+========================================= */
 
 .feedback {
   min-height: 0;
-  margin-top: 15px;
-
-  font-size: 12px;
+  margin-top: 10px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -742,26 +731,27 @@ main {
 }
 
 .feedback.success {
-  padding: 12px 16px;
+  padding: 10px 13px;
   border-left: 4px solid #0f5132;
   background: #198754;
   color: #ffffff !important;
 }
 
 .feedback.error {
-  padding: 12px 16px;
+  padding: 10px 13px;
   border-left: 4px solid #842029;
   background: #dc3545;
   color: #ffffff !important;
 }
 
+
 /* =========================================
    TIMER
-   ========================================= */
+========================================= */
 
 .timer-section,
 .multiplier-section {
-  margin-top: 22px;
+  margin-top: 13px;
 }
 
 .timer-information,
@@ -769,28 +759,30 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 9px;
+  margin-bottom: 5px;
 }
 
 .timer-caption,
 .multiplier-caption {
   color: #666666;
-  font-size: 9px;
+  font-size: 8px;
+  font-weight: 900;
   letter-spacing: 1.5px;
 }
 
 #timerValue,
 #multiplierValue {
   font-family: var(--heading-font);
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 900;
+  line-height: 1;
   color: var(--pink-dark);
 }
 
 .timer-track,
 .multiplier-track {
   width: 100%;
-  height: 7px;
+  height: 6px;
   overflow: hidden;
   background: #eeeeee;
 }
@@ -803,85 +795,36 @@ main {
   transition: width 0.2s linear;
 }
 
-/* =========================================
-   GAME CONTROLS
-   ========================================= */
-
-.game-controls {
-  margin-top: 28px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.controls-note {
-  max-width: 400px;
-  color: #888888;
-  font-size: 8px;
-  line-height: 1.7;
-  letter-spacing: 1.2px;
-}
-
-.control-button {
-  min-height: 48px;
-  padding: 12px 18px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  border: 1px solid var(--pink);
-  border-radius: 0;
-
-  background: #ffffff;
-  color: var(--pink-dark);
-
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1.2px;
-
-  transition: 0.2s;
-}
-
-.control-button:hover:not(:disabled) {
-  background: var(--pink);
-  color: #111111;
-}
-
-.pass-button span {
-  font-size: 18px;
-}
 
 /* =========================================
-   GAME FOOTER
-   ========================================= */
+   FOOTER
+========================================= */
 
 .game-footer {
-  margin-top: 35px;
-  padding-top: 17px;
+  margin-top: 20px;
+  padding-top: 12px;
 
   display: flex;
   justify-content: space-between;
-  gap: 15px;
+  gap: 12px;
 
   border-top: 1px solid var(--border);
 
   color: #999999;
   font-size: 8px;
-  letter-spacing: 1.3px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
 }
+
 
 /* =========================================
    GAME OVER
-   ========================================= */
+========================================= */
 
 .game-over {
   width: 100%;
   min-height: 100vh;
-  padding: 70px 25px;
+  padding: 60px 22px;
 
   display: flex;
   justify-content: center;
@@ -893,25 +836,24 @@ main {
 
 .game-over-container {
   width: 100%;
-  max-width: 650px;
+  max-width: 600px;
   margin: 0 auto;
   text-align: center;
 }
 
 .game-over-label {
   color: var(--pink-dark);
-  font-size: 10px;
+  font-size: 9px;
+  font-weight: 900;
   letter-spacing: 3px;
 }
 
 .game-over h2 {
-  margin-top: 18px;
-
+  margin-top: 17px;
   font-family: var(--heading-font);
-  font-size: clamp(65px, 10vw, 110px);
+  font-size: clamp(60px, 10vw, 100px);
   font-weight: 900;
   line-height: 0.9;
-
   color: #111111;
 }
 
@@ -921,75 +863,70 @@ main {
 }
 
 .game-over-description {
-  margin-top: 22px;
+  margin-top: 20px;
   color: #666666;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
 .final-score {
-  margin-top: 45px;
-  padding: 35px 20px;
+  margin-top: 35px;
+  padding: 30px 20px;
 
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 
   border: 1px solid var(--border);
   background: #ffffff;
 }
 
-.final-score > span {
+.final-score > span,
+.high-score > span {
   color: #777777;
-  font-size: 9px;
+  font-size: 8px;
+  font-weight: 900;
   letter-spacing: 2px;
 }
 
 .final-score strong {
   font-family: var(--heading-font);
-  font-size: 80px;
+  font-size: 75px;
   font-weight: 900;
   line-height: 1;
   color: var(--pink-dark);
 }
 
 .final-results {
-  margin-top: 15px;
+  margin-top: 12px;
 }
 
 .high-score {
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 7px;
-
   background: #f7f7f7;
-}
-
-.high-score > span {
-  color: #777777;
-  font-size: 9px;
 }
 
 .high-score strong {
   font-family: var(--heading-font);
-  font-size: 35px;
+  font-size: 32px;
   font-weight: 900;
   color: #111111;
 }
 
 .game-over-actions {
-  margin-top: 30px;
-
+  margin-top: 25px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .primary-button {
   width: 100%;
-  min-height: 60px;
-  padding: 15px 22px;
+  min-height: 55px;
+  padding: 13px 20px;
 
   display: flex;
   justify-content: space-between;
@@ -1001,7 +938,7 @@ main {
   background: var(--pink);
   color: #111111;
 
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: 2px;
 
@@ -1009,7 +946,7 @@ main {
 }
 
 .primary-button span {
-  font-size: 22px;
+  font-size: 21px;
 }
 
 .primary-button:hover {
@@ -1017,15 +954,13 @@ main {
 }
 
 .home-button {
-  min-height: 50px;
+  min-height: 45px;
   border: 0;
   background: transparent;
   color: #666666;
-
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
   letter-spacing: 2px;
-
   transition: 0.2s;
 }
 
@@ -1034,15 +969,17 @@ main {
 }
 
 .game-over-footer {
-  margin-top: 50px;
+  margin-top: 40px;
   color: #999999;
   font-size: 8px;
+  font-weight: 900;
   letter-spacing: 1.5px;
 }
 
+
 /* =========================================
    ACCESSIBILITY
-   ========================================= */
+========================================= */
 
 .sr-only {
   position: absolute;
@@ -1056,14 +993,15 @@ main {
   border: 0;
 }
 
+
 /* =========================================
    TABLET
-   ========================================= */
+========================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 850px) {
   .landing-container {
     grid-template-columns: 1fr;
-    gap: 65px;
+    gap: 55px;
   }
 
   .landing-main {
@@ -1085,164 +1023,98 @@ main {
     width: 100%;
     margin: 0 auto;
   }
-
-  .intro-screen {
-    padding: 65px 8%;
-  }
 }
+
 
 /* =========================================
    MOBILE
-   ========================================= */
+========================================= */
 
 @media (max-width: 600px) {
   .intro-screen {
-    padding: 55px 22px;
+    padding: 45px 20px;
   }
 
   .landing-container {
-    gap: 55px;
+    gap: 45px;
   }
 
   .landing-brand {
-    font-size: clamp(58px, 14vw, 85px);
+    font-size: clamp(55px, 13vw, 80px);
     letter-spacing: -2px;
   }
 
   .landing-description {
-    margin-top: 22px;
-    font-size: 14px;
+    margin-top: 20px;
+    font-size: 13px;
   }
 
   .landing-start {
     width: 100%;
-    min-height: 62px;
-  }
-
-  .landing-rules {
-    gap: 27px;
-  }
-
-  .rule-item {
-    grid-template-columns: 45px 1fr;
-    gap: 15px;
-  }
-
-  .rule-item strong {
-    font-size: 34px;
-  }
-
-  .game-screen {
-    padding: 18px 13px 25px;
-  }
-
-  .game-heading {
-    margin-bottom: 15px;
-  }
-
-  .game-brand {
-    font-size: 25px;
-  }
-
-  .text-button {
-    font-size: 9px;
-  }
-
-  .scoreboard {
-    margin-bottom: 15px;
-  }
-
-  .score-item {
-    min-height: 80px;
-  }
-
-  .score-item strong {
-    font-size: 30px;
-  }
-
-  .score-label {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .strike-icons {
-    gap: 6px;
-  }
-
-  .strike-icons span {
-    width: 12px;
-    height: 12px;
-  }
-
-  .film-title-panel {
-    min-height: 230px;
-    padding: 22px 18px;
-  }
-
-  .film-title-panel h3 {
-    font-size: 43px;
-  }
-
-  .film-panel-top,
-  .film-panel-bottom {
-    font-size: 8px;
-  }
-
-  .question-content {
-    padding: 22px 17px;
-  }
-
-  #answerForm {
-    grid-template-columns: 1fr;
-  }
-
-  #castInput {
     min-height: 55px;
   }
 
-  .submit-button {
-    min-height: 52px;
+  .landing-rules {
+    gap: 24px;
   }
 
-  .game-controls {
-    flex-direction: column;
-    align-items: stretch;
+  .rule-item {
+    grid-template-columns: 40px 1fr;
+    gap: 13px;
   }
 
-  .control-button {
-    width: 100%;
+  .rule-item strong {
+    font-size: 32px;
   }
 
-  .game-footer {
-    flex-direction: column;
-    gap: 8px;
-    font-size: 8px;
+  .rule-item h3 {
+    font-size: 10px;
   }
 
-  .game-over {
-    padding: 50px 22px;
+  .rule-item p {
+    font-size: 10px;
   }
 
-  .game-over h2 {
-    font-size: 65px;
+  .game-screen {
+    padding: 15px 12px 20px;
   }
-}
 
-/* =========================================
-   SMALL MOBILE
-   ========================================= */
+  .game-heading {
+    margin-bottom: 13px;
+  }
 
-@media (max-width: 360px) {
-  .landing-brand {
-    font-size: 53px;
+  .game-brand {
+    font-size: 23px;
+  }
+
+  .scoreboard {
+    margin-bottom: 13px;
+  }
+
+  .score-item {
+    min-height: 68px;
   }
 
   .score-item strong {
-    font-size: 26px;
+    font-size: 29px;
+  }
+
+  .strike-icons {
+    gap: 5px;
+  }
+
+  .strike-icons span {
+    width: 11px;
+    height: 11px;
+  }
+
+  .film-title-panel {
+    min-height: 205px;
+    padding: 18px 16px;
   }
 
   .film-title-panel h3 {
-    font-size: 36px;
+    font-size: 40px;
   }
 
   .film-meta {
@@ -1250,7 +1122,104 @@ main {
     gap: 6px;
   }
 
+  .question-content {
+    padding: 16px 12px;
+  }
+
+  #answerForm {
+    grid-template-columns: minmax(0, 1fr) 82px 58px;
+    gap: 5px;
+  }
+
+  #castInput {
+    min-height: 43px;
+    padding: 9px;
+    font-size: 10px;
+  }
+
+  #castInput::placeholder {
+    font-size: 10px;
+  }
+
+  .submit-button,
+  .pass-button {
+    min-height: 43px;
+    padding: 7px 3px;
+    gap: 3px;
+    font-size: 8px;
+    letter-spacing: 0.2px;
+  }
+
+  .submit-button span,
+  .pass-button span {
+    font-size: 13px;
+  }
+
+  .question-prompt {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .timer-section,
+  .multiplier-section {
+    margin-top: 11px;
+  }
+
+  #timerValue,
+  #multiplierValue {
+    font-size: 19px;
+  }
+
+  .timer-track,
+  .multiplier-track {
+    height: 5px;
+  }
+
+  .game-footer {
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 7px;
+  }
+
+  .game-over {
+    padding: 40px 18px;
+  }
+
+  .game-over h2 {
+    font-size: 62px;
+  }
+}
+
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .landing-brand {
+    font-size: 51px;
+  }
+
   .game-brand {
-    font-size: 22px;
+    font-size: 21px;
+  }
+
+  .score-item strong {
+    font-size: 25px;
+  }
+
+  .film-title-panel h3 {
+    font-size: 34px;
+  }
+
+  #answerForm {
+    grid-template-columns: minmax(0, 1fr) 72px 53px;
+    gap: 4px;
+  }
+
+  .submit-button,
+  .pass-button {
+    font-size: 7px;
   }
 }

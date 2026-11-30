@@ -272,6 +272,7 @@
 
   
 
+
 function isEligibleFeature(film) {
   const type = normalize(film.type || '');
 
@@ -304,6 +305,12 @@ function isEligibleFeature(film) {
 
   const currentYear = new Date().getFullYear();
 
+  const companies =
+    film.companies ||
+    film.productionCompanies ||
+    film.production_companies ||
+    [];
+
   // Must be a movie or film
   if (!['movie', 'film'].includes(type)) {
     return false;
@@ -311,6 +318,23 @@ function isEligibleFeature(film) {
 
   // Exclude Chinese-language films
   if (originalLanguage === 'cn') {
+    return false;
+  }
+
+  // Must have at least one production company
+  if (
+    !Array.isArray(companies) ||
+    companies.length === 0 ||
+    !companies.some(company => {
+      const name = typeof company === 'string'
+        ? company
+        : company?.name;
+
+      return Boolean(
+        name && String(name).trim()
+      );
+    })
+  ) {
     return false;
   }
 
@@ -324,9 +348,7 @@ function isEligibleFeature(film) {
     return false;
   }
 
-  // NEW: Current-year mainstream films
-  // Allow zero rating and zero votes
-  // if popularity is greater than 0.2
+  // Current-year mainstream exception
   if (
     category === 'mainstream' &&
     year === currentYear &&
@@ -337,9 +359,7 @@ function isEligibleFeature(film) {
     return true;
   }
 
-  // Existing: Unclassified films
-  // Allow zero rating and zero votes
-  // if popularity is at least 4
+  // Unclassified films exception
   if (category === 'unclassified') {
     if (
       rating === 0 &&
@@ -350,7 +370,7 @@ function isEligibleFeature(film) {
     }
   }
 
-  // Existing standard rating requirements
+  // Standard rating requirements
   if (rating < MIN_RATING) {
     return false;
   }
@@ -361,6 +381,7 @@ function isEligibleFeature(film) {
 
   return true;
 }
+
 
 
   // =========================================

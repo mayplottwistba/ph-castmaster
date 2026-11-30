@@ -271,8 +271,15 @@
   // =========================================
 
   
+
 function isEligibleFeature(film) {
   const type = normalize(film.type || '');
+
+  const originalLanguage = normalize(
+    film.originalLanguage ??
+    film.original_language ??
+    ''
+  );
 
   const year = Number(film.year || 0);
   const runtime = Number(film.runtime || 0);
@@ -297,19 +304,29 @@ function isEligibleFeature(film) {
 
   const currentYear = new Date().getFullYear();
 
+  // Must be a movie or film
   if (!['movie', 'film'].includes(type)) {
     return false;
   }
 
+  // Exclude Chinese-language films
+  if (originalLanguage === 'cn') {
+    return false;
+  }
+
+  // Runtime must be greater than 60 minutes
   if (runtime <= MIN_RUNTIME) {
     return false;
   }
 
+  // Only films released after 1970
   if (year <= MIN_YEAR) {
     return false;
   }
 
-  // NEW: Recent mainstream films with no ratings/votes
+  // NEW: Current-year mainstream films
+  // Allow zero rating and zero votes
+  // if popularity is greater than 0.2
   if (
     category === 'mainstream' &&
     year === currentYear &&
@@ -320,7 +337,9 @@ function isEligibleFeature(film) {
     return true;
   }
 
-  // Existing unclassified exception
+  // Existing: Unclassified films
+  // Allow zero rating and zero votes
+  // if popularity is at least 4
   if (category === 'unclassified') {
     if (
       rating === 0 &&
@@ -331,7 +350,7 @@ function isEligibleFeature(film) {
     }
   }
 
-  // Existing regular rating requirements
+  // Existing standard rating requirements
   if (rating < MIN_RATING) {
     return false;
   }

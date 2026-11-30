@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,287 +5,116 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="PelikWHola? — A Pinoy Castmaster. Guess a cast member from Filipino films.">
-
   <title>PelikuLARO | PelikWHOla?</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
   <div class="site-shell">
-
-    <!-- TOP NAVIGATION -->
     <header class="topbar">
-      <a class="brand" href="./">
-        <span><strong>Pelik</strong>WHO<strong>la?</strong></span>
-      </a>
-
-      <a class="back-button" href="https://mayplottwistba.github.io/pelikularo/">
-        ← BACK TO PELIKULARO
-      </a>
+      <a class="brand" href="./"><span><strong>Pelik</strong>WHO<strong>la?</strong></span></a>
+      <a class="back-button" href="https://mayplottwistba.github.io/pelikularo/">← BACK TO PELIKULARO</a>
     </header>
-
     <main>
-
-      <!-- INTRO SCREEN -->
       <section id="introScreen" class="intro-screen">
         <div class="landing-container">
-
           <div class="landing-main">
-
-            <h1 class="landing-brand">
-              PELIK<span>WHO</span>LA?
-            </h1>
-
+            <h1 class="landing-brand">PELIK<span>WHO</span>LA?</h1>
             <button id="startButton" class="landing-start" type="button">
-              <span>MAGSIMULA SA LARO</span>
-              <span class="button-arrow">→</span>
+              <span>MAGSIMULA SA LARO</span><span class="button-arrow">→</span>
             </button>
-
-            <div class="landing-note">
-              <span class="note-dot"></span>
-              15 SECONDS PER QUESTION
-            </div>
+            <div class="landing-note"><span class="note-dot"></span>15 SECONDS PER QUESTION</div>
           </div>
-
           <div class="landing-rules">
-            <div class="rules-heading">
-              <span>HOW TO PLAY</span>
-              <span class="rules-line"></span>
-            </div>
-
-            <div class="rule-item">
-              <strong>01</strong>
-              <div>
-                <h3>NAME A CAST MEMBER</h3>
-                <p>Identify one actor or actress from the Filipino film shown on screen.</p>
-              </div>
-            </div>
-
-            <div class="rule-item">
-              <strong>02</strong>
-              <div>
-                <h3>BEAT THE CLOCK</h3>
-                <p>You have 15 seconds to submit your answer. Faster answers earn higher multipliers.</p>
-              </div>
-            </div>
-
-            <div class="rule-item">
-              <strong>03</strong>
-              <div>
-                <h3>AVOID THREE STRIKES</h3>
-                <p>Wrong answers and passes count as strikes. Three strikes and the game is over.</p>
-              </div>
-            </div>
-
-            <div class="landing-footer">
-              A GAME ABOUT FILIPINO CINEMA
-            </div>
+            <div class="rules-heading"><span>HOW TO PLAY</span><span class="rules-line"></span></div>
+            <div class="rule-item"><strong>01</strong><div><h3>NAME A CAST MEMBER</h3><p>Identify one actor or actress from the Filipino film shown on screen.</p></div></div>
+            <div class="rule-item"><strong>02</strong><div><h3>BEAT THE CLOCK</h3><p>You have 15 seconds to submit your answer. Faster answers earn higher multipliers.</p></div></div>
+            <div class="rule-item"><strong>03</strong><div><h3>AVOID THREE STRIKES</h3><p>Wrong answers and passes count as strikes. Three strikes and the game is over.</p></div></div>
+            <div class="landing-footer">A GAME ABOUT FILIPINO CINEMA</div>
           </div>
-
         </div>
       </section>
 
-
-      <!-- GAME SCREEN -->
       <section id="gameScreen" class="game-screen hidden">
-
         <div class="game-container">
-
-          <div id="progressDots" class="progress-dots"></div>
-
+          <div id="progressDots" class="progress-dots" aria-label="Round progress"></div>
           <header class="game-heading">
-            <div class="game-brand">
-              PELIK<span>WHO</span>LA?
-            </div>
-
-            <button id="quitButton" class="text-button quit-button" type="button">
-              QUIT GAME <span>×</span>
-            </button>
+            <div class="game-brand">PELIK<span>WHO</span>LA?</div>
+            <button id="quitButton" class="text-button quit-button" type="button">QUIT GAME <span>×</span></button>
           </header>
-
-
-          <!-- SCOREBOARD -->
           <div class="scoreboard">
-
-            <div class="score-item">
-              <span class="score-label">SCORE</span>
-              <strong id="scoreValue">0000</strong>
-            </div>
-
-            <div class="score-item">
-              <span class="score-label">ROUND</span>
-              <strong id="roundValue">00</strong>
-            </div>
-
-            <div class="score-item strikes-item">
-              <span class="score-label">STRIKES</span>
-
-              <div id="strikeIcons" class="strike-icons">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </div>
-
+            <div class="score-item"><span class="score-label">SCORE</span><strong id="scoreValue">0000</strong></div>
+            <div class="score-item"><span class="score-label">ROUND</span><strong id="roundValue">00</strong></div>
+            <div class="score-item strikes-item"><span class="score-label">STRIKES</span><div id="strikeIcons" class="strike-icons"><span></span><span></span><span></span></div></div>
           </div>
-
-
-          <!-- QUESTION CARD -->
           <section class="question-card">
-
             <div class="film-title-panel">
-
               <div id="companies" class="film-type-label"></div>
-
               <h3 id="filmTitle">FILM TITLE</h3>
-
-              <div class="film-meta">
-                <span id="filmYear"></span>
-                <span class="meta-divider">/</span>
-                <span id="filmOrigin"></span>
-                <span class="meta-divider">/</span>
-                <span class="castCount"></span>
-              </div>
-
+              <div class="film-meta"><span id="filmYear"></span><span class="meta-divider">/</span><span id="filmOrigin"></span><span class="meta-divider">/</span><span class="castCount"></span></div>
             </div>
-
-
-            <!-- ANSWER AREA -->
             <div class="question-content">
-
-              <div class="question-prompt">
-                NAME ONE CAST MEMBER FROM THIS FILM.
-              </div>
-
+              <div class="question-prompt">NAME ONE CAST MEMBER FROM THIS FILM.</div>
               <form id="answerForm" autocomplete="off">
-
                 <div class="autocomplete-wrap">
-                  <label for="castInput" class="sr-only">
-                    Enter a cast member's name
-                  </label>
-
-                  <input
-                    id="castInput"
-                    type="text"
-                    placeholder="Type an actor or actress..."
-                    autocomplete="off"
-                    spellcheck="false"
-                  >
-
+                  <label for="castInput" class="sr-only">Enter a cast member's name</label>
+                  <input id="castInput" type="text" placeholder="Type an actor or actress..." autocomplete="off" spellcheck="false">
                   <div id="suggestions" class="suggestions hidden"></div>
                 </div>
-
-                <button
-                  id="submitButton"
-                  class="submit-button"
-                  type="submit"
-                >
-                  SUBMIT <span>→</span>
-                </button>
-
-                <button
-                  id="passButton"
-                  class="control-button pass-button"
-                  type="button"
-                >
-                  PASS <span>→</span>
-                </button>
-
+                <button id="submitButton" class="submit-button" type="submit">SUBMIT <span>→</span></button>
+                <button id="passButton" class="control-button pass-button" type="button">PASS <span>→</span></button>
               </form>
-
               <div id="feedback" class="feedback" aria-live="polite"></div>
-
             </div>
-
           </section>
-
-
-          <!-- TIMER -->
           <section class="timer-section">
-
-            <div class="timer-information">
-              <span class="timer-caption">TIME LEFT</span>
-              <strong id="timerValue">15</strong>
-            </div>
-
-            <div class="timer-track">
-              <div id="timerBar" class="timer-fill"></div>
-            </div>
-
+            <div class="timer-information"><span class="timer-caption">TIME LEFT</span><strong id="timerValue">15</strong></div>
+            <div class="timer-track"><div id="timerBar" class="timer-fill"></div></div>
           </section>
-
-
-          <!-- MULTIPLIER -->
           <section class="multiplier-section">
-
-            <div class="multiplier-information">
-              <span class="multiplier-caption">POINT MULTIPLIER</span>
-              <strong id="multiplierValue">1.5x</strong>
-            </div>
-
-            <div class="multiplier-track">
-              <div id="multiplierBar" class="multiplier-fill"></div>
-            </div>
-
+            <div class="multiplier-information"><span class="multiplier-caption">POINT MULTIPLIER</span><strong id="multiplierValue">1.5x</strong></div>
+            <div class="multiplier-track"><div id="multiplierBar" class="multiplier-fill"></div></div>
           </section>
-
         </div>
       </section>
 
-
-      <!-- GAME OVER SCREEN -->
       <section id="gameOverScreen" class="game-over hidden">
-
         <div class="game-over-container">
-
           <div class="game-over-label">GAME OVER</div>
-
           <h2><em>PACK-UP NA!</em></h2>
+          <div class="final-score"><span>YOUR FINAL SCORE</span><strong id="finalScore">0</strong></div>
 
-          <div class="final-score">
-            <span>YOUR FINAL SCORE</span>
-            <strong id="finalScore">0</strong>
+          <div class="round-stats">
+            <div class="round-stat"><span>FILMS ANSWERED</span><strong id="filmsAnswered">0</strong></div>
+            <div class="round-stat"><span>LONGEST STREAK</span><strong id="longestStreak">0</strong></div>
+          </div>
+
+          <div class="result-breakdown">
+            <div class="result-breakdown-heading">YOUR ROUND</div>
+            <div id="resultDots" class="result-dots" aria-label="Green means correct; white means missed or passed"></div>
+            <div class="result-legend"><span><i class="legend-dot correct-dot"></i> CORRECT</span><span><i class="legend-dot missed-dot"></i> MISSED / PASSED</span></div>
           </div>
 
           <div class="final-results">
-            <div class="high-score">
-              <span>PERSONAL BEST</span>
-              <strong id="bestScore">0</strong>
-            </div>
+            <div class="high-score"><span>PERSONAL BEST</span><strong id="bestScore">0</strong></div>
           </div>
 
+          <div class="share-preview" aria-live="polite">
+            <span class="share-preview-label">SHARE RESULT</span>
+            <pre id="shareTextPreview"></pre>
+          </div>
           <div class="game-over-actions">
-
-            <button
-              id="playAgainButton"
-              class="primary-button"
-              type="button"
-            >
-              PLAY AGAIN <span>↻</span>
-            </button>
-
-            <button
-              id="homeButton"
-              class="home-button"
-              type="button"
-            >
-              BACK TO HOME
-            </button>
-
+            <button id="shareButton" class="primary-button share-button" type="button">COPY RESULT <span>↗</span></button>
+            <button id="playAgainButton" class="primary-button" type="button">PLAY AGAIN <span>↻</span></button>
+            <button id="homeButton" class="home-button" type="button">BACK TO HOME</button>
+            <div id="shareFeedback" class="share-feedback" aria-live="polite"></div>
           </div>
-
         </div>
       </section>
-
     </main>
   </div>
-
   <script src="./script.js"></script>
 </body>
 </html>

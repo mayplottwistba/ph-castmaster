@@ -1277,3 +1277,154 @@ main {
     font-size: 8px !important;
   }
 }
+
+/* =========================================
+   ROUND RESULTS + SHARE
+========================================= */
+
+.progress-dots span.missed {
+  background: #ffffff;
+  border: 1px solid #cfcfcf;
+}
+
+.round-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.round-stat {
+  min-height: 92px;
+  padding: 17px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.round-stat span,
+.result-breakdown-heading,
+.share-preview-label {
+  color: #777;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+}
+
+.round-stat strong {
+  font-family: var(--heading-font);
+  font-size: 38px;
+  line-height: 1;
+}
+
+.result-breakdown {
+  margin-top: 12px;
+  padding: 19px 16px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.result-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.result-dots span,
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  flex: 0 0 12px;
+  border-radius: 50%;
+}
+
+.result-dots .correct,
+.legend-dot.correct-dot {
+  background: #198754;
+}
+
+.result-dots .missed,
+.legend-dot.missed-dot {
+  background: #fff;
+  border: 1px solid #c9c9c9;
+}
+
+.result-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 15px;
+  color: #777;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.result-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.share-preview {
+  margin-top: 12px;
+  padding: 16px;
+  background: #f7f7f7;
+  text-align: left;
+}
+
+.share-preview pre {
+  margin-top: 10px;
+  color: #333;
+  font: 600 11px/1.8 var(--body-font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.share-button {
+  margin-bottom: 2px;
+}
+
+.share-feedback {
+  min-height: 16px;
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  opacity: 0;
+}
+
+.share-feedback.visible {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .round-stat {
+    min-height: 82px;
+    padding: 14px 8px;
+  }
+
+  .round-stat strong {
+    font-size: 33px;
+  }
+
+  .result-breakdown {
+    padding: 16px 12px;
+  }
+
+  .result-dots {
+    gap: 7px;
+  }
+
+  .result-dots span,
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    flex-basis: 10px;
+  }
+}

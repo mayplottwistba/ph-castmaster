@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
 </head>
 <body>
   <div class="site-shell">
@@ -17,6 +17,7 @@
       <a class="brand" href="./"><span><strong>Pelik</strong>WHO<strong>la?</strong></span></a>
       <a class="back-button" href="https://mayplottwistba.github.io/pelikularo/">← BACK TO PELIKULARO</a>
     </header>
+
     <main>
       <section id="introScreen" class="intro-screen">
         <div class="landing-container">
@@ -27,6 +28,7 @@
             </button>
             <div class="landing-note"><span class="note-dot"></span>15 SECONDS PER QUESTION</div>
           </div>
+
           <div class="landing-rules">
             <div class="rules-heading"><span>HOW TO PLAY</span><span class="rules-line"></span></div>
             <div class="rule-item"><strong>01</strong><div><h3>NAME A CAST MEMBER</h3><p>Identify one actor or actress from the Filipino film shown on screen.</p></div></div>
@@ -39,22 +41,27 @@
 
       <section id="gameScreen" class="game-screen hidden">
         <div class="game-container">
+          <div id="streakNotice" class="streak-notice hidden" role="status" aria-live="polite"></div>
           <div id="progressDots" class="progress-dots" aria-label="Round progress"></div>
+
           <header class="game-heading">
             <div class="game-brand">PELIK<span>WHO</span>LA?</div>
             <button id="quitButton" class="text-button quit-button" type="button">QUIT GAME <span>×</span></button>
           </header>
+
           <div class="scoreboard">
             <div class="score-item"><span class="score-label">SCORE</span><strong id="scoreValue">0000</strong></div>
             <div class="score-item"><span class="score-label">ROUND</span><strong id="roundValue">00</strong></div>
             <div class="score-item strikes-item"><span class="score-label">STRIKES</span><div id="strikeIcons" class="strike-icons"><span></span><span></span><span></span></div></div>
           </div>
+
           <section class="question-card">
             <div class="film-title-panel">
               <div id="companies" class="film-type-label"></div>
               <h3 id="filmTitle">FILM TITLE</h3>
               <div class="film-meta"><span id="filmYear"></span><span class="meta-divider">/</span><span id="filmOrigin"></span><span class="meta-divider">/</span><span class="castCount"></span></div>
             </div>
+
             <div class="question-content">
               <div class="question-prompt">NAME ONE CAST MEMBER FROM THIS FILM.</div>
               <form id="answerForm" autocomplete="off">
@@ -69,10 +76,12 @@
               <div id="feedback" class="feedback" aria-live="polite"></div>
             </div>
           </section>
+
           <section class="timer-section">
             <div class="timer-information"><span class="timer-caption">TIME LEFT</span><strong id="timerValue">15</strong></div>
             <div class="timer-track"><div id="timerBar" class="timer-fill"></div></div>
           </section>
+
           <section class="multiplier-section">
             <div class="multiplier-information"><span class="multiplier-caption">POINT MULTIPLIER</span><strong id="multiplierValue">1.5x</strong></div>
             <div class="multiplier-track"><div id="multiplierBar" class="multiplier-fill"></div></div>
@@ -105,6 +114,7 @@
             <span class="share-preview-label">SHARE RESULT</span>
             <pre id="shareTextPreview"></pre>
           </div>
+
           <div class="game-over-actions">
             <button id="shareButton" class="primary-button share-button" type="button">COPY RESULT <span>↗</span></button>
             <button id="playAgainButton" class="primary-button" type="button">PLAY AGAIN <span>↻</span></button>
@@ -115,6 +125,7 @@
       </section>
     </main>
   </div>
+
   <script src="./script.js"></script>
 </body>
 </html>

@@ -196,6 +196,7 @@ main {
   margin-top: 30px;
   padding: 17px 22px;
   display: flex;
+  text-transform: uppercase;
   justify-content: space-between;
   align-items: center;
   border: 1px solid var(--pink);

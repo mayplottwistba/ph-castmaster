@@ -12,7 +12,6 @@
   --body-font: "DM Sans", sans-serif;
 }
 
-/* start of design */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -63,6 +62,66 @@ main {
   min-height: 100vh;
 }
 
+/* =========================================
+   TOP BANNER HEADER
+========================================= */
+
+.topbar {
+  width: 100%;
+  min-height: 64px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #111111;
+  border-bottom: 1px solid #292929;
+  position: relative;
+  z-index: 100;
+}
+
+.topbar .brand {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--heading-font);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.topbar .brand span {
+  color: #ffffff;
+}
+
+.topbar .brand strong {
+  color: var(--pink);
+  font-weight: 900;
+}
+
+.topbar .back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border: 1px solid #555555;
+  color: #ffffff;
+  background: transparent;
+  text-decoration: none;
+  font-family: var(--body-font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.topbar .back-button:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #111111;
+}
 
 /* =========================================
    INTRO SCREEN
@@ -81,7 +140,6 @@ main {
   width: 100%;
   max-width: 1150px;
   margin: 0 auto;
-
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
@@ -138,16 +196,13 @@ main {
   min-height: 60px;
   margin-top: 30px;
   padding: 17px 22px;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   border: 1px solid var(--pink);
   border-radius: 0;
   background: var(--pink);
   color: var(--black);
-
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 2px;
@@ -177,7 +232,6 @@ main {
   background: var(--pink);
   border-radius: 50%;
 }
-
 
 /* =========================================
    RULES
@@ -237,7 +291,6 @@ main {
   color: #999999;
 }
 
-
 /* =========================================
    GAME SCREEN
 ========================================= */
@@ -254,7 +307,6 @@ main {
   max-width: 780px;
   margin: 0 auto;
 }
-
 
 /* =========================================
    PROGRESS
@@ -284,7 +336,6 @@ main {
 .progress-dots span.completed {
   background: var(--green);
 }
-
 
 /* =========================================
    GAME HEADER
@@ -333,7 +384,6 @@ main {
   font-size: 17px;
 }
 
-
 /* =========================================
    SCOREBOARD
 ========================================= */
@@ -375,7 +425,6 @@ main {
   color: var(--black);
 }
 
-
 /* =========================================
    STRIKES
 ========================================= */
@@ -400,7 +449,6 @@ main {
   background: var(--red);
 }
 
-
 /* =========================================
    QUESTION CARD
 ========================================= */
@@ -411,7 +459,6 @@ main {
   background: #ffffff;
 }
 
-
 /* =========================================
    FILM PANEL
 ========================================= */
@@ -419,11 +466,9 @@ main {
 .film-title-panel {
   min-height: 245px;
   padding: 22px 28px;
-
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-
   border-top: 5px solid var(--pink);
   background: #171717;
   color: #ffffff;
@@ -437,7 +482,6 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-
   color: #aaaaaa;
   font-size: 8px;
   font-weight: 900;
@@ -493,9 +537,6 @@ main {
   color: #777777;
 }
 
-
-/* FILM PANEL FEEDBACK STATES */
-
 .film-title-panel.correct {
   background: #198754;
   border-top-color: #65d98b;
@@ -512,7 +553,6 @@ main {
 .film-title-panel.wrong .film-meta {
   color: #ffffff;
 }
-
 
 /* =========================================
    QUESTION CONTENT
@@ -531,10 +571,8 @@ main {
   letter-spacing: 1.5px;
 }
 
-
 /* =========================================
    ANSWER FORM
-   INPUT + SUBMIT + PASS
 ========================================= */
 
 #answerForm {
@@ -553,13 +591,10 @@ main {
   width: 100%;
   min-height: 46px;
   padding: 10px 13px;
-
   border: 1px solid #cccccc;
   border-radius: 0;
-
   background: #ffffff;
   color: #111111;
-
   font-size: 12px;
   font-weight: 600;
   transition: 0.2s;
@@ -576,7 +611,6 @@ main {
   box-shadow: 0 0 0 1px var(--pink);
 }
 
-
 /* =========================================
    AUTOCOMPLETE
 ========================================= */
@@ -587,10 +621,8 @@ main {
   left: 0;
   right: 0;
   z-index: 100;
-
   max-height: 220px;
   overflow-y: auto;
-
   border: 1px solid var(--pink);
   background: #ffffff;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
@@ -600,13 +632,10 @@ main {
   width: 100%;
   display: block;
   padding: 11px 13px;
-
   border: 0;
   border-bottom: 1px solid #eeeeee;
-
   background: #ffffff;
   color: #111111;
-
   text-align: left;
   font-size: 11px;
   font-weight: 600;
@@ -635,7 +664,6 @@ main {
   background: var(--pink);
 }
 
-
 /* =========================================
    SUBMIT BUTTON
 ========================================= */
@@ -643,23 +671,18 @@ main {
 .submit-button {
   min-height: 46px;
   padding: 9px 10px;
-
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 5px;
-
   border: 1px solid var(--pink);
   border-radius: 0;
-
   background: var(--pink);
   color: #111111;
-
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.8px;
   white-space: nowrap;
-
   transition: 0.2s;
 }
 
@@ -675,7 +698,6 @@ main {
   opacity: 0.45;
 }
 
-
 /* =========================================
    PASS BUTTON
 ========================================= */
@@ -683,23 +705,18 @@ main {
 .pass-button {
   min-height: 46px;
   padding: 9px 7px;
-
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 4px;
-
   border: 1px solid #cccccc;
   border-radius: 0;
-
   background: #ffffff;
   color: #333333;
-
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.8px;
   white-space: nowrap;
-
   transition: 0.2s;
 }
 
@@ -712,7 +729,6 @@ main {
   background: var(--pink);
   color: #111111;
 }
-
 
 /* =========================================
    FEEDBACK
@@ -743,7 +759,6 @@ main {
   background: #dc3545;
   color: #ffffff !important;
 }
-
 
 /* =========================================
    TIMER
@@ -795,7 +810,6 @@ main {
   transition: width 0.2s linear;
 }
 
-
 /* =========================================
    FOOTER
 ========================================= */
@@ -803,19 +817,15 @@ main {
 .game-footer {
   margin-top: 20px;
   padding-top: 12px;
-
   display: flex;
   justify-content: space-between;
   gap: 12px;
-
   border-top: 1px solid var(--border);
-
   color: #999999;
   font-size: 8px;
   font-weight: 900;
   letter-spacing: 1.2px;
 }
-
 
 /* =========================================
    GAME OVER
@@ -825,11 +835,9 @@ main {
   width: 100%;
   min-height: 100vh;
   padding: 60px 22px;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   background: #ffffff;
   color: #111111;
 }
@@ -872,11 +880,9 @@ main {
 .final-score {
   margin-top: 35px;
   padding: 30px 20px;
-
   display: flex;
   flex-direction: column;
   gap: 9px;
-
   border: 1px solid var(--border);
   background: #ffffff;
 }
@@ -927,21 +933,16 @@ main {
   width: 100%;
   min-height: 55px;
   padding: 13px 20px;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   border: 1px solid var(--pink);
   border-radius: 0;
-
   background: var(--pink);
   color: #111111;
-
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 2px;
-
   transition: 0.2s;
 }
 
@@ -976,7 +977,6 @@ main {
   letter-spacing: 1.5px;
 }
 
-
 /* =========================================
    ACCESSIBILITY
 ========================================= */
@@ -992,7 +992,6 @@ main {
   white-space: nowrap;
   border: 0;
 }
-
 
 /* =========================================
    TABLET
@@ -1025,12 +1024,26 @@ main {
   }
 }
 
-
 /* =========================================
    MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
+  .topbar {
+    min-height: 58px;
+    padding: 0 18px;
+  }
+
+  .topbar .brand {
+    font-size: 22px;
+  }
+
+  .topbar .back-button {
+    padding: 8px 10px;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
   .intro-screen {
     padding: 45px 20px;
   }
@@ -1191,7 +1204,6 @@ main {
   }
 }
 
-
 /* =========================================
    EXTRA SMALL MOBILE
 ========================================= */
@@ -1224,8 +1236,10 @@ main {
   }
 }
 
+/* =========================================
+   FORCE INPUT, SUBMIT AND PASS ON ONE ROW
+========================================= */
 
-/* FORCE INPUT, SUBMIT AND PASS ON ONE ROW */
 #answerForm {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) 145px 90px !important;
@@ -1263,7 +1277,8 @@ main {
   align-items: center !important;
 }
 
-/* MOBILE */
+/* MOBILE ANSWER FORM */
+
 @media (max-width: 600px) {
   #answerForm {
     grid-template-columns: minmax(0, 1fr) 82px 58px !important;
@@ -1430,79 +1445,55 @@ main {
 }
 
 /* =========================================
-   TOP BANNER HEADER
+   STREAK LIFE REWARD NOTICE
 ========================================= */
 
-.topbar {
-  width: 100%;
-  min-height: 64px;
-  padding: 0 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  background: #111111;
-  border-bottom: 1px solid #292929;
-  position: relative;
-  z-index: 100;
-}
-
-.topbar .brand {
-  display: inline-flex;
-  align-items: center;
-  color: #ffffff;
-  text-decoration: none;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: -0.5px;
-  line-height: 1;
-}
-
-.topbar .brand span {
-  color: #ffffff;
-}
-
-.topbar .brand strong {
-  color: #ff28c9;
-  font-weight: 900;
-}
-
-.topbar .back-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 15px;
-  border: 1px solid #555555;
-  color: #ffffff;
-  background: transparent;
-  text-decoration: none;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.topbar .back-button:hover {
+.streak-notice {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 14px;
+  padding: 11px 22px;
   background: #ff28c9;
-  border-color: #ff28c9;
   color: #111111;
+  border: 2px solid #111111;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  text-align: center;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.streak-notice.hidden {
+  display: none !important;
+}
+
+.streak-notice.streak-pop {
+  animation: streakRewardPop 0.32s ease-out;
+}
+
+@keyframes streakRewardPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.94);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (max-width: 600px) {
-  .topbar {
-    min-height: 58px;
-    padding: 0 18px;
-  }
-
-  .topbar .brand {
-    font-size: 22px;
-  }
-
-  .topbar .back-button {
-    padding: 8px 10px;
-    font-size: 8px;
-    letter-spacing: 0.7px;
+  .streak-notice {
+    margin-bottom: 10px;
+    padding: 9px 16px;
+    font-size: 18px;
   }
 }

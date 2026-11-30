@@ -834,7 +834,7 @@ main {
 .game-over {
   width: 100%;
   min-height: 100vh;
-  padding: 60px 22px;
+  padding: 10px 22px !IMPORTANT;
   display: flex;
   justify-content: center;
   align-items: center;

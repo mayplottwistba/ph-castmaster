@@ -1,6 +1,6 @@
 (() => {
   'use strict';
- 
+
   // =========================================
   // PELIKWHOLA? — GAME CONFIGURATION
   // =========================================
@@ -15,14 +15,12 @@
   const BEST_KEY = 'ffs-best-score-v1';
   const MAX_SUGGESTIONS = 10;
 
-  // Film appearance weights
   const CATEGORY_WEIGHTS = {
     mainstream: 60,
     independent: 15,
     unclassified: 25
   };
 
-  // Film filters
   const MIN_RUNTIME = 60;
   const MIN_YEAR = 1970;
   const MIN_RATING = 4;
@@ -45,7 +43,6 @@
     quit: $('quitButton'),
     again: $('playAgainButton'),
     home: $('homeButton'),
-
     pass: $('passButton'),
 
     score: $('scoreValue'),
@@ -78,7 +75,8 @@
     resultDots: $('resultDots'),
     shareButton: $('shareButton'),
     shareTextPreview: $('shareTextPreview'),
-    shareFeedback: $('shareFeedback')
+    shareFeedback: $('shareFeedback'),
+    streakNotice: $('streakNotice')
   };
 
   // =========================================
@@ -115,7 +113,8 @@
     'resultDots',
     'shareButton',
     'shareTextPreview',
-    'shareFeedback'
+    'shareFeedback',
+    'streakNotice'
   ];
 
   const missingElements = requiredElements.filter(
@@ -132,7 +131,6 @@
       'Missing HTML elements:',
       missingElements
     );
-
     return;
   }
 
@@ -149,6 +147,7 @@
   let score = 0;
   let rounds = 0;
   let strikes = 0;
+
   let filmsAnswered = 0;
   let currentStreak = 0;
   let longestStreak = 0;
@@ -167,6 +166,7 @@
   let loading = false;
 
   let transitionId = null;
+  let streakNoticeTimer = null;
 
   // =========================================
   // SCREEN MANAGEMENT
@@ -294,22 +294,18 @@
 
     const category = filmCategory(film);
 
-    // Movies only. Exclude TV shows.
     if (!['movie', 'film'].includes(type)) {
       return false;
     }
 
-    // Must be longer than 60 minutes.
     if (runtime <= MIN_RUNTIME) {
       return false;
     }
 
-    // 1970 onwards.
     if (year <= MIN_YEAR) {
       return false;
     }
 
-    // Special rule for unclassified films.
     if (category === 'unclassified') {
       if (
         rating === 0 &&
@@ -320,7 +316,6 @@
       }
     }
 
-    // Normal rating and popularity filters.
     if (rating < MIN_RATING) {
       return false;
     }
@@ -372,7 +367,6 @@
       film => !isVivamaxFilm(film)
     );
 
-    // 5% chance of a Vivamax film.
     if (
       vivamaxFilms.length &&
       Math.random() < 0.05
@@ -384,7 +378,6 @@
       return randomItem(vivamaxFilms);
     }
 
-    // Group films by category.
     const categories = {
       mainstream: regularFilms.filter(
         film => film.category === 'mainstream'
@@ -449,6 +442,126 @@
     );
 
     return selected;
+  }
+
+  // =========================================
+  // STREAK LIFE REWARD + ROUND PROGRESS
+  // =========================================
+
+  function showStreakNotice() {
+    if (!ui.streakNotice) return;
+
+    if (streakNoticeTimer !== null) {
+      clearTimeout(streakNoticeTimer);
+    }
+
+    ui.streakNotice.textContent = 'STR3AK! +1 LIFE';
+    ui.streakNotice.classList.remove('hidden');
+    ui.streakNotice.classList.remove('streak-pop');
+
+    void ui.streakNotice.offsetWidth;
+
+    ui.streakNotice.classList.add('streak-pop');
+
+    streakNoticeTimer = window.setTimeout(() => {
+      hideStreakNotice();
+    }, 2400);
+  }
+
+  function hideStreakNotice() {
+    if (streakNoticeTimer !== null) {
+      clearTimeout(streakNoticeTimer);
+      streakNoticeTimer = null;
+    }
+
+    if (ui.streakNotice) {
+      ui.streakNotice.classList.add('hidden');
+      ui.streakNotice.classList.remove('streak-pop');
+    }
+  }
+
+  function renderProgressDots() {
+    const container = $('progressDots');
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    roundResults.forEach((correct, index) => {
+      const dot = document.createElement('span');
+
+      dot.className = correct ? 'correct' : 'missed';
+
+      dot.title = `Question ${index + 1}: ${correct ? 'Correct' : 'Missed / passed'}`;
+
+      container.appendChild(dot);
+    });
+  }
+
+  // =========================================
+  // SHARE RESULT
+  // =========================================
+
+  function buildShareText() {
+    const date = new Date().toLocaleDateString('en-PH', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+
+    const circles = roundResults
+      .map(correct => correct ? '🟢' : '⚪')
+      .join('');
+
+    return `PelikuLARO | PelikWHOla? - ${date}
+
+${circles}
+
+Scored ${score.toLocaleString()} in ${roundResults.length} rounds.
+Streak: ${longestStreak}
+
+${window.location.href}`;
+  }
+
+  async function copyShareResult() {
+    const shareText = buildShareText();
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(shareText);
+      } else {
+        const field = document.createElement('textarea');
+
+        field.value = shareText;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+
+        document.body.appendChild(field);
+
+        field.select();
+
+        const copied = document.execCommand('copy');
+
+        field.remove();
+
+        if (!copied) {
+          throw new Error('Clipboard copy failed');
+        }
+      }
+
+      ui.shareFeedback.textContent = 'RESULT COPIED!';
+      ui.shareFeedback.classList.add('visible');
+      ui.shareButton.textContent = 'COPIED ✓';
+
+    } catch (error) {
+      console.error('Could not copy result:', error);
+
+      ui.shareFeedback.textContent =
+        'COPY FAILED. PLEASE COPY THE TEXT ABOVE.';
+
+      ui.shareFeedback.classList.add('visible');
+    }
   }
 
   // =========================================
@@ -545,7 +658,6 @@
     ui.multiplierBar.style.width =
       `${Math.max(0, multiplierProgress) * 100}%`;
 
-    // Time is up.
     if (remaining <= 0) {
       resolveAnswer(
         false,
@@ -619,7 +731,6 @@
       return;
     }
 
-    // Search all cast members from the database.
     const matches = allCast
       .filter(person =>
         person.searchName.includes(query)
@@ -686,7 +797,6 @@
         normalize(person.name);
 
       return sameId || sameName;
-
     }) || null;
   }
 
@@ -726,12 +836,8 @@
   function loadQuestion() {
     currentFilm = pickFilm();
 
-    // No more films available.
     if (!currentFilm) {
-      endGame(
-        'No more films available!'
-      );
-
+      endGame('No more films available!');
       return;
     }
 
@@ -749,7 +855,6 @@
     ui.submit.disabled = true;
     ui.pass.disabled = false;
 
-    // Production companies.
     ui.companies.textContent = (
       currentFilm.companies || []
     )
@@ -761,14 +866,11 @@
       .filter(Boolean)
       .join(', ');
 
-    // Film year.
     ui.year.textContent =
       currentFilm.year || 'YEAR UNKNOWN';
 
-    // Film origin.
     ui.origin.textContent = 'PHILIPPINES';
 
-    // Original title first.
     ui.title.textContent =
       currentFilm.originalTitle ||
       currentFilm.title ||
@@ -789,7 +891,7 @@
   // START GAME
   // =========================================
 
-    function startGame() {
+  function startGame() {
     if (!films.length || loading) return;
 
     if (transitionId !== null) {
@@ -808,12 +910,14 @@
     longestStreak = 0;
     roundResults = [];
 
+    hideStreakNotice();
+    renderProgressDots();
+
     pool = shuffle(films);
 
     answered = false;
 
     updateStats();
-    renderProgressDots();
 
     showScreen('game');
 
@@ -829,7 +933,6 @@
 
     answered = true;
 
-    // Change film panel color.
     ui.panel.classList.remove(
       'correct',
       'wrong'
@@ -848,10 +951,30 @@
     ui.pass.disabled = true;
 
     roundResults.push(Boolean(correct));
+
     if (correct) {
       filmsAnswered += 1;
       currentStreak += 1;
-      longestStreak = Math.max(longestStreak, currentStreak);
+
+      longestStreak = Math.max(
+        longestStreak,
+        currentStreak
+      );
+
+      // Every three consecutive correct answers trigger a life reward.
+      // A life removes one existing mistake.
+      // Strikes can never go below zero.
+      if (currentStreak === 3) {
+        if (strikes > 0) {
+          strikes = Math.max(0, strikes - 1);
+          showStreakNotice();
+        }
+
+        // Reset even if there are no strikes.
+        // Another reward requires another three consecutive correct answers.
+        currentStreak = 0;
+      }
+
       const elapsed =
         GAME_SECONDS -
         Math.max(
@@ -887,7 +1010,6 @@
     updateStats();
     renderProgressDots();
 
-    // Three strikes = game over.
     if (strikes >= 3) {
       transitionId = window.setTimeout(
         () => {
@@ -955,96 +1077,6 @@
     );
   }
 
-    // =========================================
-  // SHARE RESULT
-  // =========================================
-
-  function buildShareText() {
-    const date = new Date().toLocaleDateString('en-PH', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-
-    const circles = roundResults
-      .map(correct => correct ? '🟢' : '⚪')
-      .join('');
-
-    return `PelikuLARO | PelikWHOla? - ${date}
-
-${circles}
-
-Scored ${score.toLocaleString()} in ${roundResults.length} rounds.
-Streak: ${longestStreak}
-
-${window.location.href}`;
-  }
-
-  async function copyShareResult() {
-    const shareText = buildShareText();
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(shareText);
-      } else {
-        const textArea = document.createElement('textarea');
-
-        textArea.value = shareText;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-9999px';
-        textArea.style.top = '0';
-
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-
-        const copied = document.execCommand('copy');
-        textArea.remove();
-
-        if (!copied) {
-          throw new Error('Copy failed.');
-        }
-      }
-
-      ui.shareFeedback.textContent = 'RESULT COPIED!';
-      ui.shareFeedback.classList.add('visible');
-      ui.shareButton.textContent = 'COPIED ✓';
-
-    } catch (error) {
-      console.error('Copy error:', error);
-
-      ui.shareFeedback.textContent =
-        'COPY FAILED. PLEASE COPY THE TEXT ABOVE.';
-
-      ui.shareFeedback.classList.add('visible');
-    }
-  }
-
-
-  // =========================================
-  // ROUND PROGRESS DOTS
-  // =========================================
-
-  function renderProgressDots() {
-    const container = $('progressDots');
-
-    if (!container) return;
-
-    container.replaceChildren();
-
-    roundResults.forEach(correct => {
-      const dot = document.createElement('span');
-
-      dot.className = correct ? 'correct' : 'missed';
-
-      dot.title = correct
-        ? 'Correct answer'
-        : 'Missed or passed';
-
-      container.appendChild(dot);
-    });
-  }
-  
   // =========================================
   // END GAME
   // =========================================
@@ -1060,7 +1092,6 @@ ${window.location.href}`;
       setFeedback(reason);
     }
 
-    // Retrieve previous high score safely.
     let previousBest = 0;
 
     try {
@@ -1079,7 +1110,6 @@ ${window.location.href}`;
       score
     );
 
-    // Save new high score.
     try {
       localStorage.setItem(
         BEST_KEY,
@@ -1092,27 +1122,35 @@ ${window.location.href}`;
       );
     }
 
-    // Final results.
     ui.finalScore.textContent =
       score.toLocaleString();
 
     ui.best.textContent =
       best.toLocaleString();
 
-    ui.filmsAnswered.textContent = filmsAnswered.toLocaleString();
-    ui.longestStreak.textContent = longestStreak.toLocaleString();
+    ui.filmsAnswered.textContent =
+      filmsAnswered.toLocaleString();
+
+    ui.longestStreak.textContent =
+      longestStreak.toLocaleString();
 
     ui.resultDots.replaceChildren();
+
     roundResults.forEach(correct => {
       const dot = document.createElement('span');
+
       dot.className = correct ? 'correct' : 'missed';
       dot.title = correct ? 'Correct' : 'Missed or passed';
+
       ui.resultDots.appendChild(dot);
     });
 
-    ui.shareTextPreview.textContent = buildShareText();
+    ui.shareTextPreview.textContent =
+      buildShareText();
+
     ui.shareFeedback.textContent = '';
     ui.shareFeedback.classList.remove('visible');
+
     ui.shareButton.textContent = 'COPY RESULT ↗';
 
     showScreen('over');
@@ -1176,7 +1214,6 @@ ${window.location.href}`;
 
       const data = await response.json();
 
-      // Supports both array and object formats.
       const source = Array.isArray(data)
         ? data
         : data.films;
@@ -1197,26 +1234,22 @@ ${window.location.href}`;
         )
         .map((film, index) => {
 
-          // Original title.
           const originalTitle = String(
             film.originalTitle ||
             film.original_title ||
             ''
           ).trim();
 
-          // Regular title.
           const regularTitle = String(
             film.title || ''
           ).trim();
 
-          // Production companies.
           const companies =
             film.companies ||
             film.productionCompanies ||
             film.production_companies ||
             [];
 
-          // Film ID.
           const filmId = String(
             film.id ??
             film.tmdb_id ??
@@ -1224,7 +1257,6 @@ ${window.location.href}`;
             `film-${index}`
           );
 
-          // Runtime.
           const runtime = Number(
             film.runtime ||
             film.runtimeMinutes ||
@@ -1232,19 +1264,16 @@ ${window.location.href}`;
             0
           );
 
-          // Rating.
           const rating = Number(
             film.rating ??
             film.vote_average ??
             0
           );
 
-          // Popularity.
           const popularity = Number(
             film.popularity ?? 0
           );
 
-          // Cast.
           const cast = (
             Array.isArray(film.cast)
               ? film.cast
@@ -1313,7 +1342,6 @@ ${window.location.href}`;
           };
         })
 
-        // Apply eligibility filters.
         .filter(film =>
           film.title &&
           film.id &&
@@ -1404,7 +1432,6 @@ ${window.location.href}`;
       );
 
     } catch (error) {
-      // Database loading failed.
       films = [];
       allCast = [];
 
@@ -1518,7 +1545,6 @@ ${window.location.href}`;
     'keydown',
     event => {
 
-      // Arrow down.
       if (
         event.key === 'ArrowDown' &&
         suggestionItems.length
@@ -1539,7 +1565,6 @@ ${window.location.href}`;
           }
         );
 
-      // Arrow up.
       } else if (
         event.key === 'ArrowUp' &&
         suggestionItems.length
@@ -1560,7 +1585,6 @@ ${window.location.href}`;
           }
         );
 
-      // Enter.
       } else if (
         event.key === 'Enter' &&
         activeSuggestion >= 0
@@ -1569,7 +1593,6 @@ ${window.location.href}`;
 
         chooseSuggestion(activeSuggestion);
 
-      // Escape.
       } else if (
         event.key === 'Escape'
       ) {

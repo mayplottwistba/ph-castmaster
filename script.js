@@ -789,7 +789,7 @@
   // START GAME
   // =========================================
 
-  function startGame() {
+    function startGame() {
     if (!films.length || loading) return;
 
     if (transitionId !== null) {
@@ -803,11 +803,17 @@
     rounds = 0;
     strikes = 0;
 
+    filmsAnswered = 0;
+    currentStreak = 0;
+    longestStreak = 0;
+    roundResults = [];
+
     pool = shuffle(films);
 
     answered = false;
 
     updateStats();
+    renderProgressDots();
 
     showScreen('game');
 
@@ -949,6 +955,96 @@
     );
   }
 
+    // =========================================
+  // SHARE RESULT
+  // =========================================
+
+  function buildShareText() {
+    const date = new Date().toLocaleDateString('en-PH', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+
+    const circles = roundResults
+      .map(correct => correct ? '🟢' : '⚪')
+      .join('');
+
+    return `PelikuLARO | PelikWHOla? - ${date}
+
+${circles}
+
+Scored ${score.toLocaleString()} in ${roundResults.length} rounds.
+Streak: ${longestStreak}
+
+${window.location.href}`;
+  }
+
+  async function copyShareResult() {
+    const shareText = buildShareText();
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(shareText);
+      } else {
+        const textArea = document.createElement('textarea');
+
+        textArea.value = shareText;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        textArea.style.top = '0';
+
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        const copied = document.execCommand('copy');
+        textArea.remove();
+
+        if (!copied) {
+          throw new Error('Copy failed.');
+        }
+      }
+
+      ui.shareFeedback.textContent = 'RESULT COPIED!';
+      ui.shareFeedback.classList.add('visible');
+      ui.shareButton.textContent = 'COPIED ✓';
+
+    } catch (error) {
+      console.error('Copy error:', error);
+
+      ui.shareFeedback.textContent =
+        'COPY FAILED. PLEASE COPY THE TEXT ABOVE.';
+
+      ui.shareFeedback.classList.add('visible');
+    }
+  }
+
+
+  // =========================================
+  // ROUND PROGRESS DOTS
+  // =========================================
+
+  function renderProgressDots() {
+    const container = $('progressDots');
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    roundResults.forEach(correct => {
+      const dot = document.createElement('span');
+
+      dot.className = correct ? 'correct' : 'missed';
+
+      dot.title = correct
+        ? 'Correct answer'
+        : 'Missed or passed';
+
+      container.appendChild(dot);
+    });
+  }
+  
   // =========================================
   // END GAME
   // =========================================

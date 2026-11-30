@@ -1428,3 +1428,81 @@ main {
     flex-basis: 10px;
   }
 }
+
+/* =========================================
+   TOP BANNER HEADER
+========================================= */
+
+.topbar {
+  width: 100%;
+  min-height: 64px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #111111;
+  border-bottom: 1px solid #292929;
+  position: relative;
+  z-index: 100;
+}
+
+.topbar .brand {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.topbar .brand span {
+  color: #ffffff;
+}
+
+.topbar .brand strong {
+  color: #ff28c9;
+  font-weight: 900;
+}
+
+.topbar .back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border: 1px solid #555555;
+  color: #ffffff;
+  background: transparent;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.topbar .back-button:hover {
+  background: #ff28c9;
+  border-color: #ff28c9;
+  color: #111111;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    min-height: 58px;
+    padding: 0 18px;
+  }
+
+  .topbar .brand {
+    font-size: 22px;
+  }
+
+  .topbar .back-button {
+    padding: 8px 10px;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+}

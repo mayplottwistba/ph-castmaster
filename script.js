@@ -72,7 +72,13 @@
     multiplierBar: $('multiplierBar'),
 
     finalScore: $('finalScore'),
-    best: $('bestScore')
+    best: $('bestScore'),
+    filmsAnswered: $('filmsAnswered'),
+    longestStreak: $('longestStreak'),
+    resultDots: $('resultDots'),
+    shareButton: $('shareButton'),
+    shareTextPreview: $('shareTextPreview'),
+    shareFeedback: $('shareFeedback')
   };
 
   // =========================================
@@ -103,7 +109,13 @@
     'multiplier',
     'multiplierBar',
     'finalScore',
-    'best'
+    'best',
+    'filmsAnswered',
+    'longestStreak',
+    'resultDots',
+    'shareButton',
+    'shareTextPreview',
+    'shareFeedback'
   ];
 
   const missingElements = requiredElements.filter(
@@ -137,6 +149,10 @@
   let score = 0;
   let rounds = 0;
   let strikes = 0;
+  let filmsAnswered = 0;
+  let currentStreak = 0;
+  let longestStreak = 0;
+  let roundResults = [];
 
   let remaining = GAME_SECONDS;
 
@@ -825,7 +841,11 @@
     ui.submit.disabled = true;
     ui.pass.disabled = true;
 
+    roundResults.push(Boolean(correct));
     if (correct) {
+      filmsAnswered += 1;
+      currentStreak += 1;
+      longestStreak = Math.max(longestStreak, currentStreak);
       const elapsed =
         GAME_SECONDS -
         Math.max(
@@ -849,6 +869,7 @@
       );
 
     } else {
+      currentStreak = 0;
       strikes += 1;
 
       setFeedback(
@@ -858,6 +879,7 @@
     }
 
     updateStats();
+    renderProgressDots();
 
     // Three strikes = game over.
     if (strikes >= 3) {
@@ -981,8 +1003,21 @@
     ui.best.textContent =
       best.toLocaleString();
 
-    // No finalRounds element in the HTML.
-    // Do not attempt to access it.
+    ui.filmsAnswered.textContent = filmsAnswered.toLocaleString();
+    ui.longestStreak.textContent = longestStreak.toLocaleString();
+
+    ui.resultDots.replaceChildren();
+    roundResults.forEach(correct => {
+      const dot = document.createElement('span');
+      dot.className = correct ? 'correct' : 'missed';
+      dot.title = correct ? 'Correct' : 'Missed or passed';
+      ui.resultDots.appendChild(dot);
+    });
+
+    ui.shareTextPreview.textContent = buildShareText();
+    ui.shareFeedback.textContent = '';
+    ui.shareFeedback.classList.remove('visible');
+    ui.shareButton.textContent = 'COPY RESULT ↗';
 
     showScreen('over');
   }
@@ -1357,6 +1392,11 @@
   ui.home.addEventListener(
     'click',
     returnHome
+  );
+
+  ui.shareButton.addEventListener(
+    'click',
+    copyShareResult
   );
 
   ui.form.addEventListener(

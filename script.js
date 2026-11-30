@@ -270,62 +270,79 @@
   // FILM ELIGIBILITY FILTER
   // =========================================
 
-  function isEligibleFeature(film) {
-    const type = normalize(film.type || '');
+  
+function isEligibleFeature(film) {
+  const type = normalize(film.type || '');
 
-    const year = Number(film.year || 0);
-    const runtime = Number(film.runtime || 0);
+  const year = Number(film.year || 0);
+  const runtime = Number(film.runtime || 0);
 
-    const rating = Number(
-      film.rating ??
-      film.vote_average ??
-      0
-    );
+  const rating = Number(
+    film.rating ??
+    film.vote_average ??
+    0
+  );
 
-    const voteCount = Number(
-      film.voteCount ??
-      film.vote_count ??
-      0
-    );
+  const voteCount = Number(
+    film.voteCount ??
+    film.vote_count ??
+    0
+  );
 
-    const popularity = Number(
-      film.popularity || 0
-    );
+  const popularity = Number(
+    film.popularity || 0
+  );
 
-    const category = filmCategory(film);
+  const category = filmCategory(film);
 
-    if (!['movie', 'film'].includes(type)) {
-      return false;
-    }
+  const currentYear = new Date().getFullYear();
 
-    if (runtime <= MIN_RUNTIME) {
-      return false;
-    }
+  if (!['movie', 'film'].includes(type)) {
+    return false;
+  }
 
-    if (year <= MIN_YEAR) {
-      return false;
-    }
+  if (runtime <= MIN_RUNTIME) {
+    return false;
+  }
 
-    if (category === 'unclassified') {
-      if (
-        rating === 0 &&
-        voteCount === 0 &&
-        popularity >= 4
-      ) {
-        return true;
-      }
-    }
+  if (year <= MIN_YEAR) {
+    return false;
+  }
 
-    if (rating < MIN_RATING) {
-      return false;
-    }
-
-    if (popularity <= MIN_POPULARITY) {
-      return false;
-    }
-
+  // NEW: Recent mainstream films with no ratings/votes
+  if (
+    category === 'mainstream' &&
+    year === currentYear &&
+    rating === 0 &&
+    voteCount === 0 &&
+    popularity > 0.2
+  ) {
     return true;
   }
+
+  // Existing unclassified exception
+  if (category === 'unclassified') {
+    if (
+      rating === 0 &&
+      voteCount === 0 &&
+      popularity >= 4
+    ) {
+      return true;
+    }
+  }
+
+  // Existing regular rating requirements
+  if (rating < MIN_RATING) {
+    return false;
+  }
+
+  if (popularity <= MIN_POPULARITY) {
+    return false;
+  }
+
+  return true;
+}
+
 
   // =========================================
   // VIVAMAX DETECTION

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,7 +37,6 @@
         <div class="landing-container">
 
           <div class="landing-main">
-
             <h1 class="landing-brand">
               PELIK<span>WHO</span>LA?
             </h1>
@@ -92,10 +90,8 @@
         </div>
       </section>
 
-
       <!-- GAME SCREEN -->
       <section id="gameScreen" class="game-screen hidden">
-
         <div class="game-container">
 
           <div id="progressDots" class="progress-dots"></div>
@@ -110,10 +106,8 @@
             </button>
           </header>
 
-
           <!-- SCOREBOARD -->
           <div class="scoreboard">
-
             <div class="score-item">
               <span class="score-label">SCORE</span>
               <strong id="scoreValue">0000</strong>
@@ -126,22 +120,17 @@
 
             <div class="score-item strikes-item">
               <span class="score-label">STRIKES</span>
-
               <div id="strikeIcons" class="strike-icons">
                 <span></span>
                 <span></span>
                 <span></span>
               </div>
             </div>
-
           </div>
-
 
           <!-- QUESTION CARD -->
           <section class="question-card">
-
             <div class="film-title-panel">
-
               <div id="companies" class="film-type-label"></div>
 
               <h3 id="filmTitle">FILM TITLE</h3>
@@ -153,19 +142,15 @@
                 <span class="meta-divider">/</span>
                 <span class="castCount"></span>
               </div>
-
             </div>
-
 
             <!-- ANSWER AREA -->
             <div class="question-content">
-
               <div class="question-prompt">
                 NAME ONE CAST MEMBER FROM THIS FILM.
               </div>
 
               <form id="answerForm" autocomplete="off">
-
                 <div class="autocomplete-wrap">
                   <label for="castInput" class="sr-only">
                     Enter a cast member's name
@@ -182,34 +167,21 @@
                   <div id="suggestions" class="suggestions hidden"></div>
                 </div>
 
-                <button
-                  id="submitButton"
-                  class="submit-button"
-                  type="submit"
-                >
+                <button id="submitButton" class="submit-button" type="submit">
                   SUBMIT <span>→</span>
                 </button>
 
-                <button
-                  id="passButton"
-                  class="control-button pass-button"
-                  type="button"
-                >
+                <button id="passButton" class="control-button pass-button" type="button">
                   PASS <span>→</span>
                 </button>
-
               </form>
 
               <div id="feedback" class="feedback" aria-live="polite"></div>
-
             </div>
-
           </section>
-
 
           <!-- TIMER -->
           <section class="timer-section">
-
             <div class="timer-information">
               <span class="timer-caption">TIME LEFT</span>
               <strong id="timerValue">15</strong>
@@ -218,13 +190,10 @@
             <div class="timer-track">
               <div id="timerBar" class="timer-fill"></div>
             </div>
-
           </section>
-
 
           <!-- MULTIPLIER -->
           <section class="multiplier-section">
-
             <div class="multiplier-information">
               <span class="multiplier-caption">POINT MULTIPLIER</span>
               <strong id="multiplierValue">1.5x</strong>
@@ -233,16 +202,13 @@
             <div class="multiplier-track">
               <div id="multiplierBar" class="multiplier-fill"></div>
             </div>
-
           </section>
 
         </div>
       </section>
 
-
       <!-- GAME OVER SCREEN -->
       <section id="gameOverScreen" class="game-over hidden">
-
         <div class="game-over-container">
 
           <div class="game-over-label">GAME OVER</div>
@@ -262,24 +228,16 @@
           </div>
 
           <div class="game-over-actions">
-
-            <button
-              id="playAgainButton"
-              class="primary-button"
-              type="button"
-            >
+            <button id="playAgainButton" class="primary-button" type="button">
               PLAY AGAIN <span>↻</span>
             </button>
 
-            <button
-              id="homeButton"
-              class="home-button"
-              type="button"
-            >
+            <button id="homeButton" class="home-button" type="button">
               BACK TO HOME
             </button>
-
           </div>
+
+          <!-- SHARE RESULTS IS INSERTED HERE BY JAVASCRIPT -->
 
         </div>
       </section>

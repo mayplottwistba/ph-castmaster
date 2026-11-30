@@ -138,6 +138,9 @@
   let rounds = 0;
   let strikes = 0;
 
+  // Shareable result history: true = correct, false = missed.
+  let resultHistory = [];
+
   let remaining = GAME_SECONDS;
 
   let timerId = null;
@@ -413,8 +416,7 @@
       ]
     );
   }
-
-  // =========================================
+    // =========================================
   // PICK FILM
   // =========================================
 
@@ -786,6 +788,7 @@
     score = 0;
     rounds = 0;
     strikes = 0;
+    resultHistory = [];
 
     pool = shuffle(films);
 
@@ -806,6 +809,9 @@
     if (answered) return;
 
     answered = true;
+
+    // Save this question's result for the share card.
+    resultHistory.push(Boolean(correct));
 
     // Change film panel color.
     ui.panel.classList.remove(
@@ -879,8 +885,7 @@
       );
     }
   }
-
-  // =========================================
+    // =========================================
   // SUBMIT ANSWER
   // =========================================
 
@@ -925,6 +930,120 @@
       'PASSED! That counts as one strike.',
       null
     );
+  }
+
+  // =========================================
+  // SHARE RESULTS
+  // =========================================
+
+  function createShareResults() {
+    const container = document.querySelector('.game-over-container');
+
+    if (!container) return;
+
+    let section = document.getElementById('shareResultsSection');
+
+    if (!section) {
+      section = document.createElement('section');
+      section.id = 'shareResultsSection';
+      section.className = 'share-results';
+      section.setAttribute('aria-label', 'Share your results');
+
+      // Place the share panel after the existing game-over actions.
+      const actions = container.querySelector('.game-over-actions');
+
+      if (actions) {
+        actions.insertAdjacentElement('afterend', section);
+      } else {
+        container.appendChild(section);
+      }
+    }
+
+    const date = new Date().toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric'
+    });
+
+    const resultLine = resultHistory
+      .map(correct => correct ? '🟢' : '⚪')
+      .join('');
+
+    const shareText = [
+      `PelikuLARO | PelikWHOla? - ${date}`,
+      '',
+      resultLine,
+      '',
+      `Score: ${score.toLocaleString()}`,
+      '',
+      'https://mayplottwistba.github.io/ph-castmaster/'
+    ].join('\n');
+
+    section.replaceChildren();
+
+    const heading = document.createElement('div');
+    heading.className = 'share-results-heading';
+
+    const eyebrow = document.createElement('span');
+    eyebrow.textContent = 'SHOW OFF YOUR RESULTS';
+
+    const title = document.createElement('h3');
+    title.textContent = 'Share Results';
+
+    const description = document.createElement('p');
+    description.textContent = 'Copy your results and challenge your friends!';
+
+    heading.append(eyebrow, title, description);
+
+    const preview = document.createElement('div');
+    preview.className = 'share-results-preview';
+
+    const previewText = document.createElement('pre');
+    previewText.textContent = shareText;
+    preview.appendChild(previewText);
+
+    const copyButton = document.createElement('button');
+    copyButton.type = 'button';
+    copyButton.className = 'share-results-button';
+    copyButton.id = 'copyResultsButton';
+    copyButton.innerHTML = '<span aria-hidden="true">▣</span> COPY RESULTS';
+
+    const status = document.createElement('p');
+    status.className = 'share-results-status';
+    status.id = 'shareResultsStatus';
+    status.setAttribute('aria-live', 'polite');
+    status.textContent = 'Ready to copy!';
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(shareText);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = shareText;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+
+          const copied = document.execCommand('copy');
+          textarea.remove();
+
+          if (!copied) {
+            throw new Error('Copy command was unsuccessful.');
+          }
+        }
+
+        status.textContent = 'Copied! Share your results with your friends.';
+        copyButton.innerHTML = '<span aria-hidden="true">✓</span> COPIED!';
+      } catch (error) {
+        status.textContent = 'Unable to copy automatically. Please select and copy the result text.';
+        console.error('Could not copy results:', error);
+      }
+    });
+
+    section.append(heading, preview, copyButton, status);
   }
 
   // =========================================
@@ -980,6 +1099,9 @@
 
     ui.best.textContent =
       best.toLocaleString();
+
+    // Build the shareable result after final score is calculated.
+    createShareResults();
 
     // No finalRounds element in the HTML.
     // Do not attempt to access it.
@@ -1211,6 +1333,7 @@
           'No cast members were found in the film database.'
         );
       }
+            }
 
       // =====================================
       // CATEGORY COUNTS

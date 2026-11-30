@@ -649,7 +649,7 @@ ${window.location.href}`;
     );
 
     ui.multiplier.textContent =
-      `${multiplier.toFixed(1)}× (${points} points)`;
+      `${points} points`;
 
     const multiplierProgress =
       (multiplier - MULTIPLIER_FLOOR) /

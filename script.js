@@ -1270,272 +1270,336 @@ ${window.location.href}`;
   // LOAD FILM DATABASE
   // =========================================
 
-  async function loadDatabase() {
-    loading = true;
+  
+async function loadDatabase() {
+  loading = true;
+
+  ui.start.disabled = true;
+
+  ui.start.textContent =
+    'LOADING FILM DATABASE…';
+
+  setFeedback('Loading film database...');
+
+  try {
+    const response = await fetch(
+      './data/films.json',
+      {
+        cache: 'no-store'
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        `Could not load data/films.json (${response.status}).`
+      );
+    }
+
+    const data = await response.json();
+
+    const source = Array.isArray(data)
+      ? data
+      : data.films;
+
+    if (!Array.isArray(source)) {
+      throw new Error(
+        'Invalid database format. Expected an array of films or an object containing a films array.'
+      );
+    }
+
+    // =====================================
+    // NORMALIZE FILM DATABASE
+    // =====================================
+
+    films = source
+      .filter(film =>
+        film && typeof film === 'object'
+      )
+      .map((film, index) => {
+
+        const originalTitle = String(
+          film.originalTitle ||
+          film.original_title ||
+          ''
+        ).trim();
+
+        const regularTitle = String(
+          film.title || ''
+        ).trim();
+
+        const companies =
+          film.companies ||
+          film.productionCompanies ||
+          film.production_companies ||
+          [];
+
+        const filmId = String(
+          film.id ??
+          film.tmdb_id ??
+          film.imdb_id ??
+          `film-${index}`
+        );
+
+        const runtime = Number(
+          film.runtime ||
+          film.runtimeMinutes ||
+          film.duration ||
+          0
+        );
+
+        const rating = Number(
+          film.rating ??
+          film.vote_average ??
+          0
+        );
+
+        const popularity = Number(
+          film.popularity ?? 0
+        );
+
+        // ORIGINAL LANGUAGE
+        const originalLanguage = String(
+          film.originalLanguage ??
+          film.original_language ??
+          ''
+        ).toLowerCase().trim();
+
+        // SPOKEN LANGUAGES
+        const spokenLanguages =
+          Array.isArray(
+            film.spokenLanguages ??
+            film.spoken_languages ??
+            film.languages
+          )
+            ? (
+                film.spokenLanguages ??
+                film.spoken_languages ??
+                film.languages
+              )
+            : [];
+
+        // CAST
+        const cast = (
+          Array.isArray(film.cast)
+            ? film.cast
+            : []
+        )
+          .filter(person =>
+            person &&
+            person.name &&
+            String(person.name).trim()
+          )
+          .map(person => ({
+            id: String(
+              person.id ||
+              normalize(person.name)
+            ),
+
+            name: String(
+              person.name
+            ).trim()
+          }));
+
+        return {
+          id: filmId,
+
+          source: normalize(
+            film.source || 'movie'
+          ),
+
+          title:
+            originalTitle || regularTitle,
+
+          originalTitle,
+
+          year:
+            Number(film.year) || null,
+
+          runtime,
+
+          rating,
+
+          voteCount: Number(
+            film.voteCount ??
+            film.vote_count ??
+            0
+          ),
+
+          popularity,
+
+          companies,
+
+          distributor:
+            film.distributor || '',
+
+          productionCompany:
+            film.productionCompany ||
+            film.production_company ||
+            '',
+
+          type: normalize(
+            film.type || 'movie'
+          ),
+
+          category: filmCategory(film),
+
+          // NEW: LANGUAGE FIELDS
+          originalLanguage,
+
+          spokenLanguages,
+
+          cast
+        };
+      })
+
+      // =====================================
+      // APPLY ELIGIBILITY FILTERS
+      // =====================================
+
+      .filter(film =>
+        film.title &&
+        film.id &&
+        film.cast.length > 0 &&
+        isEligibleFeature(film)
+      );
+
+    // =====================================
+    // CHECK DATABASE
+    // =====================================
+
+    if (!films.length) {
+      throw new Error(
+        'No eligible films found. Check runtime, year, language, production company, rating, popularity, type, and cast fields in films.json.'
+      );
+    }
+
+    // =====================================
+    // BUILD CAST AUTOCOMPLETE
+    // =====================================
+
+    allCast = buildGlobalCastIndex(films);
+
+    if (!allCast.length) {
+      throw new Error(
+        'No cast members were found in the film database.'
+      );
+    }
+
+    // =====================================
+    // CATEGORY COUNTS
+    // =====================================
+
+    const categoryCounts = {
+      mainstream: films.filter(
+        film => film.category === 'mainstream'
+      ).length,
+
+      independent: films.filter(
+        film => film.category === 'independent'
+      ).length,
+
+      unclassified: films.filter(
+        film => film.category === 'unclassified'
+      ).length
+    };
+
+    // =====================================
+    // LANGUAGE COUNTS
+    // =====================================
+
+    const languageCounts = {
+      tagalog: films.filter(
+        film => film.originalLanguage === 'tl'
+      ).length,
+
+      englishWithTagalog: films.filter(
+        film =>
+          film.originalLanguage === 'en' &&
+          film.spokenLanguages.some(language => {
+            const code = typeof language === 'string'
+              ? language
+              : language?.iso_639_1 ||
+                language?.iso639_1 ||
+                language?.code ||
+                '';
+
+            return normalize(code) === 'tl';
+          })
+      ).length
+    };
+
+    // =====================================
+    // ENABLE START BUTTON
+    // =====================================
+
+    ui.start.disabled = false;
+
+    ui.start.textContent =
+      'Magsimula sa laro';
+
+    setFeedback(
+      `Database loaded: ${films.length} eligible films. Mainstream: ${categoryCounts.mainstream} | Independent: ${categoryCounts.independent} | Unclassified: ${categoryCounts.unclassified}.`,
+      'success'
+    );
+
+    // =====================================
+    // CONSOLE INFORMATION
+    // =====================================
+
+    console.info(
+      'HulaWho database loaded:',
+      {
+        eligibleFilms: films.length,
+
+        uniqueCastMembers: allCast.length,
+
+        categories: categoryCounts,
+
+        languages: languageCounts,
+
+        filters: {
+          runtimeGreaterThan: MIN_RUNTIME,
+          yearGreaterThan: MIN_YEAR,
+          allowedOriginalLanguages: ['tl', 'en'],
+          englishRequiresTagalog: true,
+          requiresProductionCompany: true,
+          ratingAtLeast: MIN_RATING,
+          popularityGreaterThan: MIN_POPULARITY,
+          currentYearMainstreamZeroRatingPopularityAbove: 0.2
+        },
+
+        titleDisplayPriority: [
+          'originalTitle',
+          'original_title',
+          'title'
+        ]
+      }
+    );
+
+  } catch (error) {
+    films = [];
+    allCast = [];
 
     ui.start.disabled = true;
 
     ui.start.textContent =
-      'LOADING FILM DATABASE…';
+      'DATABASE NOT FOUND';
 
-    setFeedback('Loading film database...');
+    setFeedback(
+      `DATABASE ERROR: ${error.message}`,
+      'error'
+    );
 
-    try {
-      const response = await fetch(
-        './data/films.json',
-        {
-          cache: 'no-store'
-        }
-      );
+    console.error(
+      'HulaWho database error:',
+      error
+    );
 
-      if (!response.ok) {
-        throw new Error(
-          `Could not load data/films.json (${response.status}).`
-        );
-      }
-
-      const data = await response.json();
-
-      const source = Array.isArray(data)
-        ? data
-        : data.films;
-
-      if (!Array.isArray(source)) {
-        throw new Error(
-          'Invalid database format. Expected an array of films or an object containing a films array.'
-        );
-      }
-
-      // =====================================
-      // NORMALIZE FILM DATABASE
-      // =====================================
-
-      films = source
-        .filter(film =>
-          film && typeof film === 'object'
-        )
-        .map((film, index) => {
-
-          const originalTitle = String(
-            film.originalTitle ||
-            film.original_title ||
-            ''
-          ).trim();
-
-          const regularTitle = String(
-            film.title || ''
-          ).trim();
-
-          const companies =
-            film.companies ||
-            film.productionCompanies ||
-            film.production_companies ||
-            [];
-
-          const filmId = String(
-            film.id ??
-            film.tmdb_id ??
-            film.imdb_id ??
-            `film-${index}`
-          );
-
-          const runtime = Number(
-            film.runtime ||
-            film.runtimeMinutes ||
-            film.duration ||
-            0
-          );
-
-          const rating = Number(
-            film.rating ??
-            film.vote_average ??
-            0
-          );
-
-          const popularity = Number(
-            film.popularity ?? 0
-          );
-
-          const cast = (
-            Array.isArray(film.cast)
-              ? film.cast
-              : []
-          )
-            .filter(person =>
-              person &&
-              person.name &&
-              String(person.name).trim()
-            )
-            .map(person => ({
-              id: String(
-                person.id ||
-                normalize(person.name)
-              ),
-
-              name: String(
-                person.name
-              ).trim()
-            }));
-
-          return {
-            id: filmId,
-
-            source: normalize(
-              film.source || 'movie'
-            ),
-
-            title:
-              originalTitle || regularTitle,
-
-            originalTitle,
-
-            year:
-              Number(film.year) || null,
-
-            runtime,
-
-            rating,
-
-            voteCount: Number(
-              film.voteCount ??
-              film.vote_count ??
-              0
-            ),
-
-            popularity,
-
-            companies,
-
-            distributor:
-              film.distributor || '',
-
-            productionCompany:
-              film.productionCompany ||
-              film.production_company ||
-              '',
-
-            type: normalize(
-              film.type || 'movie'
-            ),
-
-            category: filmCategory(film),
-
-            cast
-          };
-        })
-
-        .filter(film =>
-          film.title &&
-          film.id &&
-          film.cast.length > 0 &&
-          isEligibleFeature(film)
-        );
-
-      // =====================================
-      // CHECK DATABASE
-      // =====================================
-
-      if (!films.length) {
-        throw new Error(
-          'No eligible films found. Check runtime, year, rating, popularity, type, and cast fields in films.json.'
-        );
-      }
-
-      // =====================================
-      // BUILD CAST AUTOCOMPLETE
-      // =====================================
-
-      allCast = buildGlobalCastIndex(films);
-
-      if (!allCast.length) {
-        throw new Error(
-          'No cast members were found in the film database.'
-        );
-      }
-
-      // =====================================
-      // CATEGORY COUNTS
-      // =====================================
-
-      const categoryCounts = {
-        mainstream: films.filter(
-          film => film.category === 'mainstream'
-        ).length,
-
-        independent: films.filter(
-          film => film.category === 'independent'
-        ).length,
-
-        unclassified: films.filter(
-          film => film.category === 'unclassified'
-        ).length
-      };
-
-      // =====================================
-      // ENABLE START BUTTON
-      // =====================================
-
-      ui.start.disabled = false;
-
-      ui.start.textContent =
-        'Magsimula sa laro';
-
-      setFeedback(
-        `Database loaded: ${films.length} eligible films. Mainstream: ${categoryCounts.mainstream} | Independent: ${categoryCounts.independent} | Unclassified: ${categoryCounts.unclassified}.`,
-        'success'
-      );
-
-      // =====================================
-      // CONSOLE INFORMATION
-      // =====================================
-
-      console.info(
-        'HulaWho database loaded:',
-        {
-          eligibleFilms: films.length,
-
-          uniqueCastMembers: allCast.length,
-
-          categories: categoryCounts,
-
-          filters: {
-            runtimeGreaterThan: MIN_RUNTIME,
-            yearGreaterThan: MIN_YEAR,
-            ratingAtLeast: MIN_RATING,
-            popularityGreaterThan: MIN_POPULARITY
-          },
-
-          titleDisplayPriority: [
-            'originalTitle',
-            'original_title',
-            'title'
-          ]
-        }
-      );
-
-    } catch (error) {
-      films = [];
-      allCast = [];
-
-      ui.start.disabled = true;
-
-      ui.start.textContent =
-        'DATABASE NOT FOUND';
-
-      setFeedback(
-        `DATABASE ERROR: ${error.message}`,
-        'error'
-      );
-
-      console.error(
-        'HulaWho database error:',
-        error
-      );
-
-    } finally {
-      loading = false;
-    }
+  } finally {
+    loading = false;
   }
+}
+
 
   // =========================================
   // QUIT GAME

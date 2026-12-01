@@ -273,6 +273,7 @@
   
 
 
+
 function isEligibleFeature(film) {
   const type = normalize(film.type || '');
 
@@ -281,6 +282,35 @@ function isEligibleFeature(film) {
     film.original_language ??
     ''
   );
+
+  // Get additional spoken languages
+  const spokenLanguages =
+    film.spokenLanguages ||
+    film.spoken_languages ||
+    film.languages ||
+    [];
+
+  const hasTagalog = Array.isArray(spokenLanguages) &&
+    spokenLanguages.some(language => {
+      const code = typeof language === 'string'
+        ? language
+        : language?.iso_639_1 ||
+          language?.iso639_1 ||
+          language?.code ||
+          '';
+
+      return normalize(code) === 'tl';
+    });
+
+  // Language eligibility:
+  // Accept Tagalog original language
+  // Accept English only if Tagalog is also spoken
+  if (
+    originalLanguage !== 'tl' &&
+    !(originalLanguage === 'en' && hasTagalog)
+  ) {
+    return false;
+  }
 
   const year = Number(film.year || 0);
   const runtime = Number(film.runtime || 0);
@@ -313,11 +343,6 @@ function isEligibleFeature(film) {
 
   // Must be a movie or film
   if (!['movie', 'film'].includes(type)) {
-    return false;
-  }
-
-  // Exclude Chinese-language films
-  if (originalLanguage === 'cn') {
     return false;
   }
 
